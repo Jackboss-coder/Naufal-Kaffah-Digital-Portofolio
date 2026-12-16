@@ -176,10 +176,10 @@ window.PROJECTS = [
     id: "ai-agent-office",
     title: { en: "AI Agent Office Visualization", id: "Visualisasi Kantor AI Agent" },
     category: "AI & Automation",
-    image: "assets/img/projects/ai-agent-office.jpg",
+    image: "assets/img/projects/ai-agent-office.jpg?v=20261216",
     imageAlt: {
-      en: "3D yacht scene where labelled AI subagents work, rest and fish on deck, with an activity log beside it",
-      id: "Adegan kapal pesiar 3D tempat subagent AI berlabel bekerja, beristirahat, dan memancing di dek, dengan log aktivitas di sampingnya"
+      en: "Realistic 3D meeting room where labelled AI subagents sit at laptops around a long table, with a dashboard of active agents and an activity log on the right",
+      id: "Ruang rapat 3D realistis tempat subagent AI berlabel duduk di depan laptop mengelilingi meja panjang, dengan dashboard agen aktif dan riwayat aktivitas di kanan"
     },
     video: {
       src: "assets/video/ai-agent-office.mp4?v=20261216",
@@ -188,8 +188,8 @@ window.PROJECTS = [
       url: "https://www.canva.com/design/DAHY5S9mF4s/xfzfJbRMrVx1E3NxDQkUtg/view"
     },
     summary: {
-      en: "It is hard to see what AI subagents are doing while they work. I built a real-time isometric visualization where each subagent walks to its desk and starts typing the moment it receives a task.",
-      id: "Sulit melihat apa yang dikerjakan subagent AI saat mereka bekerja. Saya membangun visualisasi isometrik real-time: setiap subagent berjalan ke mejanya dan mulai mengetik begitu menerima tugas."
+      en: "It is hard to see what AI subagents are doing while they work. I built a realistic 3D meeting room where each subagent has its own seat and laptop: the moment it gets a task its laptop lights up and it starts typing, and when it finishes it carries the file to the next agent.",
+      id: "Sulit melihat apa yang dikerjakan subagent AI saat mereka bekerja. Saya membangun ruang rapat 3D realistis tempat setiap subagent punya kursi dan laptop sendiri: begitu menerima tugas, laptopnya menyala dan ia mulai mengetik, lalu setelah selesai ia membawa berkasnya ke agent berikutnya."
     },
     problem: {
       en: "Multi-agent work in Claude Code happens out of sight in the terminal, which makes it difficult to explain to others how the agents divide and hand over tasks.",
@@ -197,21 +197,23 @@ window.PROJECTS = [
     },
     approach: {
       en: [
-        "Mapped every subagent to a room by function: social media, trading, accounting and a manager's cabin for the main session.",
-        "Used Claude Code hooks to stream agent activity to a small local Node.js server.",
-        "Rendered the scene in the browser with Three.js, with idle behaviours between tasks and an activity log.",
+        "Gave each of the 17 subagents in my four divisions (Canva content, business development, accounting and trading) a fixed seat with a laptop and name plate; agents from outside those divisions walk in through the door and work standing.",
+        "Used Claude Code hooks to stream agent activity to a small, dependency-free Node.js server that pushes updates to the browser.",
+        "Rendered the room in the browser with Three.js, using free realistic avatars and furniture, with typing and file-handover animations.",
+        "Added a side dashboard (active agents per division, live task cards and an activity log), a profile card for each agent, and a Demo mode that replays sample workflows without touching real data.",
         "Kept everything local: the server listens only on 127.0.0.1."
       ],
       id: [
-        "Memetakan setiap subagent ke ruangan sesuai fungsinya: media sosial, trading, akuntansi, serta kabin manajer untuk sesi utama.",
-        "Memakai hook Claude Code untuk mengalirkan aktivitas agent ke server Node.js lokal yang ringan.",
-        "Merender adegan di browser dengan Three.js, lengkap dengan perilaku saat menganggur di antara tugas dan log aktivitas.",
+        "Memberi setiap 17 subagent di empat divisi saya (konten Canva, business development, akuntansi, dan trading) kursi tetap lengkap dengan laptop dan papan nama; agent di luar divisi itu masuk lewat pintu dan bekerja sambil berdiri.",
+        "Memakai hook Claude Code untuk mengalirkan aktivitas agent ke server Node.js lokal tanpa dependensi, yang meneruskan pembaruan ke browser.",
+        "Merender ruangan di browser dengan Three.js, memakai avatar dan perabot realistis yang gratis, lengkap dengan animasi mengetik dan serah terima berkas.",
+        "Menambahkan dashboard samping (agen aktif per divisi, kartu tugas yang berjalan, dan riwayat aktivitas), kartu profil tiap agent, serta mode Demo yang memutar contoh alur kerja tanpa menyentuh data asli.",
         "Semuanya tetap lokal: server hanya mendengarkan di 127.0.0.1."
       ]
     },
     result: {
-      en: "A live, visual explanation of how ten subagents and the main session collaborate — useful for demos and for explaining AI workflows to non-technical colleagues.",
-      id: "Penjelasan visual secara langsung tentang cara sepuluh subagent dan sesi utama berkolaborasi — berguna untuk demo dan untuk menjelaskan alur kerja AI kepada rekan kerja non-teknis."
+      en: "A live, visual explanation of how 17 subagents across four divisions collaborate and hand work to each other — useful for demos and for explaining AI workflows to non-technical colleagues.",
+      id: "Penjelasan visual secara langsung tentang cara 17 subagent di empat divisi berkolaborasi dan saling menyerahkan pekerjaan — berguna untuk demo dan untuk menjelaskan alur kerja AI kepada rekan kerja non-teknis."
     },
     tools: ["Three.js", "Node.js", "JavaScript", "Claude Code hooks"]
   },
