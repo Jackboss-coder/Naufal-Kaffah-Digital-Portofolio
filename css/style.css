@@ -664,6 +664,7 @@ button { font: inherit; color: inherit; }
   letter-spacing: -0.03em;
 }
 .statement__text .w { opacity: var(--o, 0.14); transition: opacity 0.2s linear; }
+.statement__text .statement__break { display: block; height: 0.6em; }
 
 .stats {
   display: grid;

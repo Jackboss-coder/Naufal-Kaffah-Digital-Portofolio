@@ -98,7 +98,7 @@ window.I18N = {
 
       /* About */
       "about.eyebrow": "Tentang",
-      "about.text": "Saya Naufal — lulusan Sarjana Manajemen yang empat tahun mengajar, lalu bekerja di bidang sales, quality control, dan business development. Kini saya menangani administrasi marketing di PT Citra Karsa Dinamika dan membangun agent Claude Code yang mengambil alih pekerjaan berulang. Saya mengembangkan bisnis, menjaganya tetap berjalan, dan mengotomatiskan hal yang memperlambatnya.",
+      "about.text": "Saya Naufal, lulusan Sarjana Manajemen yang empat tahun mengajar, lalu bekerja di bidang sales, quality control, dan business development. Saya membangun agent Claude Code yang mengambil alih pekerjaan berulang. Saya mengembangkan bisnis, menjaganya tetap berjalan, dan mengotomatiskan hal yang memperlambatnya.\n\nSaya tertarik membangun dan bermitra dalam usaha di bidang agribisnis, rantai pasok, dan pangan, tempat koordinasi yang lebih baik, produk yang lebih segar, dan operasi yang lebih cerdas bisa membawa perubahan nyata dari ladang hingga ke meja makan.",
       "stats.label": "Sorotan",
       "stats.years": "Tahun pengalaman kerja",
       "stats.roles": "Peran berbeda",

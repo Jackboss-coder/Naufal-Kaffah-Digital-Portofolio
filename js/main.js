@@ -164,14 +164,19 @@
 
   function wrapWords() {
     if (!statement) return;
-    var words = statement.textContent.trim().split(/\s+/);
+    // A blank line in the text starts a new paragraph
+    var paragraphs = statement.textContent.trim().split(/\n\s*\n/);
     statement.textContent = "";
     statementWords = [];
-    words.forEach(function (w, i) {
-      var span = el("span", "w", w);
-      statement.appendChild(span);
-      if (i < words.length - 1) statement.appendChild(document.createTextNode(" "));
-      statementWords.push(span);
+    paragraphs.forEach(function (para, p) {
+      if (p > 0) statement.appendChild(el("span", "statement__break"));
+      var words = para.trim().split(/\s+/);
+      words.forEach(function (w, i) {
+        var span = el("span", "w", w);
+        statement.appendChild(span);
+        if (i < words.length - 1) statement.appendChild(document.createTextNode(" "));
+        statementWords.push(span);
+      });
     });
   }
 
