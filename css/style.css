@@ -356,7 +356,6 @@ button { font: inherit; color: inherit; }
 }
 
 .nav__actions { display: flex; align-items: center; gap: 8px; }
-.nav__menu-cv { display: none; }
 .nav__toggle { display: none; }
 
 .theme-toggle .icon--sun { display: none; }
@@ -369,7 +368,6 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 899px) {
   .nav__toggle { display: inline-grid; }
-  .nav__cv { display: none; }
 
   .nav__links {
     position: absolute;
@@ -396,8 +394,6 @@ button { font: inherit; color: inherit; }
   }
   .nav__links a:not(.btn) { padding: 14px 4px; font-size: 1.375rem; font-weight: 800; color: var(--title); border-bottom: 1px solid var(--border); }
   .nav__links a:not(.btn)::after { display: none; }
-  .nav__menu-cv { display: block; margin-top: 16px; }
-  .nav__menu-cv .btn { width: 100%; }
 }
 
 /* ==========================================================================

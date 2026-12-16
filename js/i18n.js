@@ -81,7 +81,6 @@ window.I18N = {
       "nav.lab": "Lab",
       "nav.skills": "Keahlian",
       "nav.contact": "Kontak",
-      "cv.download": "Unduh CV",
 
       /* Hero */
       "hero.status": "Terbuka untuk koneksi baru di agribisnis, rantai pasok &amp; pangan",

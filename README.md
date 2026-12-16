@@ -13,7 +13,6 @@ Bisa dibuka langsung dengan klik dua kali `index.html`, dan siap di-hosting grat
 /js/i18n.js            ← terjemahan Bahasa Indonesia untuk teks di index.html dan label tombol
 /assets/img/           ← foto profil, favicon, gambar Open Graph
 /assets/img/projects/  ← gambar proyek
-/assets/cv.pdf         ← CV yang diunduh pengunjung
 ```
 
 ## Alamat situs
@@ -21,7 +20,7 @@ Bisa dibuka langsung dengan klik dua kali `index.html`, dan siap di-hosting grat
 Alamat situs: <https://naufal-kaffah-digital-portofolio.nk02.workers.dev> (Cloudflare Workers, deploy otomatis dari branch `main`).
 Alamat ini dipakai di 4 tag `<head>` `index.html` (canonical, og:url, og:image, twitter:image); ganti di sana jika alamatnya berubah.
 
-Angka sorotan di bagian About (`5+` tahun, `5` peran, `5` sertifikat) diambil dari CV. Angka "Portfolio projects" dihitung otomatis dari jumlah proyek di `projects.js`.
+Angka sorotan di bagian About (`5+` tahun, `5` peran, `5` sertifikat) diambil dari riwayat kerja. Angka "Portfolio projects" dihitung otomatis dari jumlah proyek di `projects.js`.
 
 ## Mengganti foto profil
 
@@ -48,12 +47,6 @@ python ..\portfolio-sumber\ubah-ke-webp.py assets\img\projects\gambar-baru.png
 
 File `.webp` muncul di sebelah file aslinya. Pakai nama `.webp` itu di `projects.js` / `index.html`, lalu naikkan `?v=...`.
 Gambar pratinjau tautan (`og-image.png`) **tetap PNG**, karena tidak semua aplikasi (WhatsApp, LinkedIn) membaca WebP.
-
-## Mengganti CV
-
-Ganti file `assets/cv.pdf` dengan CV terbaru Anda. Nama file **harus tetap** `cv.pdf`.
-(Saat ini berisi CV hasil konversi dari `Naufal_Kaffah_CV.docx`.)
-Nama file saat diunduh pengunjung adalah `Naufal_Kaffah_CV.pdf`; untuk mengubahnya, edit atribut `download="..."` di `index.html` (ada 4 tombol).
 
 ## Menambah proyek baru
 
