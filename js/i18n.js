@@ -136,9 +136,8 @@ window.I18N = {
       "j6.node": "Kini",
       "j6.logo": "Logo PT Citra Karsa Dinamika",
       "j6.date": "Jul 2026 – Sekarang",
-      "j6.p1": "Menginput 200+ data marketing setiap bulan dan membuat dashboard visualisasi data.",
-      "j6.p2": "Mengarsipkan dan mengirim dokumen marketing tepat waktu, sehingga setiap berkas mudah dilacak.",
-      "j6.p3": "Mengoordinasikan dukungan administrasi untuk tim marketing agar setiap permintaan cepat ditangani.",
+      "j6.p1": "Menginput data marketing setiap bulan dan membuat dashboard visualisasi data.",
+      "j6.p2": "Mengarsipkan dan mengirim dokumen marketing tepat waktu serta mengoordinasikan dukungan administrasi untuk tim marketing, sehingga setiap berkas mudah dilacak dan setiap permintaan cepat ditangani.",
       "j6.carry": "<span>Bekal yang dibawa</span> Data · Dokumen · Koordinasi",
       "j7.node": "Lanjut",
       "j7.date": "Perhentian berikutnya",
@@ -200,7 +199,6 @@ window.I18N = {
       "contact.title": "Mari tumbuh<br>bersama.",
       "contact.lead": "Terbuka untuk posisi Business Development dan staf.",
       "footer.motto": "Kembangkan. Jalankan. Otomatiskan.",
-      "footer.built": "Dibuat dengan Claude Code",
       "modal.close": "Tutup detail proyek"
     }
   }
