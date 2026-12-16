@@ -107,7 +107,7 @@ window.PROJECTS = [
     id: "canva-content-agents",
     title: { en: "Canva Content Agents", id: "Agent Konten Canva" },
     category: "AI & Automation",
-    image: "assets/img/projects/canva-content-agents.jpg",
+    image: "assets/img/projects/canva-content-agents.jpg?v=20261217",
     imageAlt: {
       en: "Covers of three Instagram carousels made with the pipeline: workplace safety, IHSG market update and AI careers",
       id: "Sampul tiga carousel Instagram yang dibuat dengan pipeline ini: keselamatan kerja, update pasar IHSG, dan karier di bidang AI"
