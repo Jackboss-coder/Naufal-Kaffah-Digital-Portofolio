@@ -307,21 +307,32 @@ def _ganti(teks, a, b, isi, nama):
 def tulis_beranda():
     """Kartu playbook di halaman utama portofolio (bagian #playbooks) dan teks Indonesianya."""
     akar = Path(__file__).resolve().parent.parent
-    panah = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>'
+    # Warna sampul tiap buku (sama dengan adegan 3D di hero)
+    warna = [("#1D4475", "#0F2A4A"), ("#2563EB", "#1E3A8A"), ("#0F2A4A", "#0A1E37"),
+             ("#3B82F6", "#1D4ED8"), ("#1E3A8A", "#0F2A4A"), ("#0B3B6F", "#061F3D")]
     kartu, semua = [], 0
     for n, slug in enumerate(KARTU, 1):
         judul, d_id, d_en = KARTU[slug]
         (utama, kunci), total = RINGKAS[slug]
         semua += total
+        c1, c2 = warna[(n - 1) % len(warna)]
         kartu.append(
-            f'          <li class="reveal" style="--d:{(n - 1) % 3}">\n'
-            f'            <a class="work" href="playbooks/files/{slug}.html" target="_blank" rel="noopener">\n'
-            f'              <span class="work__no" aria-hidden="true">{n:02d}</span>\n'
-            f'              <h3 class="work__title">{_esc(judul)}</h3>\n'
-            f'              <p class="work__desc" data-i18n="works.d.{slug}">{_esc(d_en)}</p>\n'
-            f'              <span class="work__foot"><span><b>{utama}</b> <span data-i18n="works.u.{kunci}">{SATUAN[kunci][1]}</span>'
-            f' · <b>{total}</b> <span data-i18n="works.topics">topics</span></span>'
-            f'<span class="work__go"><span data-i18n="works.open">Open</span> {panah}</span></span>\n'
+            f'          <li class="book" style="--i:{n - 1};--c1:{c1};--c2:{c2}">\n'
+            f'            <a class="book__link" href="playbooks/files/{slug}.html" target="_blank" rel="noopener">\n'
+            f'              <span class="book__3d" aria-hidden="true">\n'
+            f'                <span class="book__face book__cover"><span class="book__kicker">PLAYBOOK <i>{n:02d}</i></span>'
+            f'<span class="book__title">{_esc(judul)}</span><span class="book__rule"></span><span class="book__author">Naufal Kaffah</span></span>\n'
+            f'                <span class="book__face book__spine"><span>{_esc(judul)}</span></span>\n'
+            f'                <span class="book__face book__pages"></span>\n'
+            f'                <span class="book__face book__top"></span>\n'
+            f'                <span class="book__face book__back"></span>\n'
+            f'              </span>\n'
+            f'              <span class="book__info">\n'
+            f'                <b class="book__name">{_esc(judul)}</b>\n'
+            f'                <span class="book__desc" data-i18n="works.d.{slug}">{_esc(d_en)}</span>\n'
+            f'                <span class="book__meta"><b>{utama}</b> <span data-i18n="works.u.{kunci}">{SATUAN[kunci][1]}</span>'
+            f' · <b>{total}</b> <span data-i18n="works.topics">topics</span></span>\n'
+            f'              </span>\n'
             f'            </a>\n'
             f'          </li>')
     halaman = akar / "index.html"

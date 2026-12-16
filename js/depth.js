@@ -8,8 +8,8 @@
   if (reduceMotion) return;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---------- Cards tilt toward the cursor (Lab and Playbooks) ---------- */
-  var TILT = ".work, .stack-card";
+  /* ---------- Lab cards tilt toward the cursor ---------- */
+  var TILT = ".stack-card";
   var current = null;
 
   function reset(el) {
@@ -56,6 +56,7 @@
 
   /* ---------- Journey: cards roll through space while scrolling ---------- */
   var cards = Array.prototype.slice.call(document.querySelectorAll(".stop__card"));
+  var shelf = document.querySelector(".shelf");
   var ticking = false;
   function roll() {
     ticking = false;
@@ -68,11 +69,19 @@
       c.style.setProperty("--sx", (-p * 9).toFixed(2) + "deg");
       c.style.setProperty("--sz", (-Math.abs(p) * 40).toFixed(1) + "px");
     });
+    // Shelf: books turn a little as the shelf passes, like walking past it
+    if (shelf) {
+      var s = shelf.getBoundingClientRect();
+      if (s.bottom > 0 && s.top < vh) {
+        var q = Math.max(-1, Math.min(1, (vh / 2 - (s.top + s.height / 2)) / (vh / 2)));
+        shelf.style.setProperty("--sway", (q * 14).toFixed(2) + "deg");
+      }
+    }
   }
   function onScroll() {
     if (!ticking) { ticking = true; requestAnimationFrame(roll); }
   }
-  if (cards.length) {
+  if (cards.length || shelf) {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     roll();
