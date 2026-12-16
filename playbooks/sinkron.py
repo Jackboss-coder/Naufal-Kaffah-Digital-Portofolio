@@ -10,6 +10,7 @@ milik playbook itu sendiri. Tujuh playbook lain sudah mendukung #bab sendiri.
 File sumber tidak diubah.
 """
 import html
+import json
 import re
 from pathlib import Path
 
@@ -219,13 +220,25 @@ def _esc(t):
     return html.escape(t, quote=True)
 
 
+RINGKAS = {}  # slug -> ((jumlah utama, kunci satuan), total materi), diisi tulis_rak()
+
+SATUAN = {"modul": ("modul", "modules"), "bab": ("bab", "chapters"),
+          "subbab": ("subbab", "lessons"), "bidang": ("bidang", "fields")}
+
+
+def ringkas(daftar):
+    """Jumlah isi utama playbook dan kunci satuannya (modul/bab/subbab/bidang)."""
+    pertama = daftar[0][0]
+    if isinstance(pertama, tuple):
+        return sum(len(v) for k, v in daftar if isinstance(k, tuple)), "subbab"
+    return len(daftar[0][1]), pertama
+
+
 def kartu_html(n, slug, daftar):
     judul, d_id, d_en = KARTU[slug]
     total = sum(len(v) for _, v in daftar)
-    pertama = daftar[0]
-    utama = len(pertama[1]) if not isinstance(pertama[0], tuple) else sum(
-        len(v) for k, v in daftar if isinstance(k, tuple))
-    label_utama = KELOMPOK[pertama[0]] if not isinstance(pertama[0], tuple) else ("Subbab", "Lessons")
+    utama, kunci = ringkas(daftar)
+    label_utama = KELOMPOK.get(kunci, ("Subbab", "Lessons"))
     out = []
     out.append(f'<li class="pb" id="{slug}" data-cari="{_esc((judul + " " + d_id + " " + d_en).lower())}">')
     out.append('  <article class="pb__card">')
@@ -273,6 +286,7 @@ def tulis_rak():
         if not daftar:
             raise SystemExit(f"{slug}: daftar materi kosong")
         h, total = kartu_html(n, slug, daftar)
+        RINGKAS[slug] = (ringkas(daftar), total)
         bagian.append(h)
         semua += total
         print(f"  rak {slug:24} {total:4} materi")
@@ -282,6 +296,50 @@ def tulis_rak():
     teks = re.sub(r'(<b class="rak__total">)\d*(</b>)', rf"\g<1>{semua}\g<2>", teks)
     halaman.write_bytes(teks.encode("utf-8"))
     print(f"rak: {len(KARTU)} playbook, {semua} materi")
+
+
+def _ganti(teks, a, b, isi, nama):
+    if a not in teks or b not in teks:
+        raise SystemExit(f"{nama}: penanda {a} tidak ditemukan")
+    return teks[: teks.index(a) + len(a)] + "\n" + isi + teks[teks.index(b):]
+
+
+def tulis_beranda():
+    """Kartu playbook di halaman utama portofolio (bagian #playbooks) dan teks Indonesianya."""
+    akar = Path(__file__).resolve().parent.parent
+    panah = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>'
+    kartu, semua = [], 0
+    for n, slug in enumerate(KARTU, 1):
+        judul, d_id, d_en = KARTU[slug]
+        (utama, kunci), total = RINGKAS[slug]
+        semua += total
+        kartu.append(
+            f'          <li class="reveal" style="--d:{(n - 1) % 3}">\n'
+            f'            <a class="work" href="playbooks/files/{slug}.html" target="_blank" rel="noopener">\n'
+            f'              <span class="work__no" aria-hidden="true">{n:02d}</span>\n'
+            f'              <h3 class="work__title">{_esc(judul)}</h3>\n'
+            f'              <p class="work__desc" data-i18n="works.d.{slug}">{_esc(d_en)}</p>\n'
+            f'              <span class="work__foot"><span><b>{utama}</b> <span data-i18n="works.u.{kunci}">{SATUAN[kunci][1]}</span>'
+            f' · <b>{total}</b> <span data-i18n="works.topics">topics</span></span>'
+            f'<span class="work__go"><span data-i18n="works.open">Open</span> {panah}</span></span>\n'
+            f'            </a>\n'
+            f'          </li>')
+    halaman = akar / "index.html"
+    teks = halaman.read_bytes().decode("utf-8")
+    teks = _ganti(teks, "<!-- KARYA:MULAI -->", "<!-- KARYA:SELESAI -->", "\n".join(kartu) + "\n", "index.html")
+    teks = re.sub(r'(<b class="works__total">)\d*(</b>)', rf"\g<1>{semua}\g<2>", teks)
+    halaman.write_bytes(teks.encode("utf-8"))
+
+    i18n = akar / "js" / "i18n.js"
+    teks = i18n.read_bytes().decode("utf-8")
+    baris = [f'      "works.d.{slug}": {json.dumps(KARTU[slug][1], ensure_ascii=False)},' for slug in KARTU]
+    baris += [f'      "works.u.{k}": "{v[0]}",' for k, v in SATUAN.items()]
+    baris.append('      "works.topics": "materi",')
+    teks = _ganti(teks, "// KARYA:MULAI (ditulis oleh playbooks/sinkron.py)", "      // KARYA:SELESAI",
+                  "\n".join(baris) + "\n", "i18n.js")
+    teks = re.sub(r'(<b class=\\"works__total\\">)\d*(</b>)', rf"\g<1>{semua}\g<2>", teks)
+    i18n.write_bytes(teks.encode("utf-8"))
+    print(f"beranda: {len(KARTU)} kartu, {semua} materi")
 
 
 def main():
@@ -296,6 +354,7 @@ def main():
         (TUJUAN / f"{slug}.html").write_bytes(teks.encode("utf-8"))
         print(f"{slug:24} <- {nama}{'  (+pembantu bab)' if pembantu else ''}")
     tulis_rak()
+    tulis_beranda()
 
 
 if __name__ == "__main__":
