@@ -182,8 +182,8 @@ window.PROJECTS = [
       id: "Adegan kapal pesiar 3D tempat subagent AI berlabel bekerja, beristirahat, dan memancing di dek, dengan log aktivitas di sampingnya"
     },
     video: {
-      src: "assets/video/ai-agent-office.mp4",
-      poster: "assets/video/ai-agent-office-poster.jpg",
+      src: "assets/video/ai-agent-office.mp4?v=20261216",
+      poster: "assets/video/ai-agent-office-poster.jpg?v=20261216",
       label: { en: "Screen recording of the visualization running in demo mode", id: "Rekaman layar visualisasi yang berjalan dalam mode demo" },
       url: "https://www.canva.com/design/DAHY5S9mF4s/xfzfJbRMrVx1E3NxDQkUtg/view"
     },
