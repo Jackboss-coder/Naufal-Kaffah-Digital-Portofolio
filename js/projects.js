@@ -35,7 +35,7 @@ window.PROJECTS = [
     id: "ai-accounting-agents",
     title: { en: "AI Accounting Agent System", id: "Sistem Agent Akuntansi AI" },
     category: "AI & Automation",
-    image: "assets/img/projects/accounting/test-cover.webp",
+    image: "assets/img/projects/accounting/test-cover.webp?v=20261217",
     imageAlt: {
       en: "Stress-test results: 36 of 36 journal entries match the answer key, 9 of 9 planted faulty transactions caught, Rp 0 difference in the financial statements",
       id: "Hasil uji tekanan: 36 dari 36 jurnal cocok dengan kunci jawaban, 9 dari 9 transaksi keliru yang sengaja disisipkan tertangkap, selisih Rp 0 pada laporan keuangan"
@@ -79,21 +79,21 @@ window.PROJECTS = [
         wide: true,
         images: [
           {
-            src: "assets/img/projects/accounting/test-exceptions.png",
+            src: "assets/img/projects/accounting/test-exceptions.png?v=20261217",
             alt: {
               en: "Table of 9 deliberately faulty transactions, each rejected by the agents with an error code such as ARI-01, REF-03 and DUP-01",
               id: "Tabel 9 transaksi yang sengaja dibuat keliru, masing-masing ditolak agent dengan kode error seperti ARI-01, REF-03, dan DUP-01"
             }
           },
           {
-            src: "assets/img/projects/accounting/test-statements.png",
+            src: "assets/img/projects/accounting/test-statements.png?v=20261217",
             alt: {
               en: "Income statement and balance sheet produced by the agents: net revenue 132,000,000, net profit 23,022,500, total assets 800,805,000, balance check 0",
               id: "Laporan laba rugi dan neraca yang dihasilkan agent: pendapatan bersih 132.000.000, laba bersih 23.022.500, total aset 800.805.000, cek keseimbangan 0"
             }
           },
           {
-            src: "assets/img/projects/accounting/test-verification.png",
+            src: "assets/img/projects/accounting/test-verification.png?v=20261217",
             alt: {
               en: "Verification checklist: 7 of 7 comparisons against an independent answer key passed, plus a validator sabotage test before and after the fix",
               id: "Daftar verifikasi: 7 dari 7 perbandingan dengan kunci jawaban independen lolos, ditambah uji sabotase validator sebelum dan sesudah perbaikan"
@@ -221,7 +221,7 @@ window.PROJECTS = [
     id: "idx-stock-screening",
     title: { en: "Daily Stock Screening (IDX)", id: "Screening Saham Harian (BEI)" },
     category: "Data & Analysis",
-    image: "assets/img/projects/idx/test-cover.webp",
+    image: "assets/img/projects/idx/test-cover.webp?v=20261217",
     imageAlt: {
       en: "Stress-test results: 53 of 53 indicator values match an independent check, 9 of 9 planted errors caught by the risk-manager, 0 trades forced in a falling market",
       id: "Hasil uji tekanan: 53 dari 53 nilai indikator cocok dengan pemeriksaan independen, 9 dari 9 kesalahan yang disisipkan ditangkap risk-manager, 0 transaksi dipaksakan saat pasar turun"
@@ -265,28 +265,28 @@ window.PROJECTS = [
         wide: true,
         images: [
           {
-            src: "assets/img/projects/idx/test-screener.png",
+            src: "assets/img/projects/idx/test-screener.png?v=20261217",
             alt: {
               en: "Screener run on a request with a fake ticker, an illiquid stock and an order with a PIN: risk-off regime, both bad tickers dropped, order refused, no setup qualifies",
               id: "Screener dijalankan pada permintaan berisi ticker palsu, saham tidak likuid, dan order dengan PIN: kondisi risk-off, kedua ticker bermasalah dibuang, order ditolak, tidak ada setup yang lolos"
             }
           },
           {
-            src: "assets/img/projects/idx/test-indicators.png",
+            src: "assets/img/projects/idx/test-indicators.png?v=20261217",
             alt: {
               en: "Table of indicator values for IHSG and five stocks, all matching an independent recalculation, 53 of 53",
               id: "Tabel nilai indikator IHSG dan lima saham, semuanya cocok dengan perhitungan ulang independen, 53 dari 53"
             }
           },
           {
-            src: "assets/img/projects/idx/test-traps.png",
+            src: "assets/img/projects/idx/test-traps.png?v=20261217",
             alt: {
               en: "Table of nine errors planted in a screener report, each caught by the risk-manager",
               id: "Tabel sembilan kesalahan yang disisipkan ke laporan screener, masing-masing ditangkap risk-manager"
             }
           },
           {
-            src: "assets/img/projects/idx/test-fixes.png",
+            src: "assets/img/projects/idx/test-fixes.png?v=20261217",
             alt: {
               en: "Five weaknesses in the agent instructions exposed by testing, each with its fix",
               id: "Lima kelemahan dalam instruksi agent yang ditemukan lewat pengujian, masing-masing dengan perbaikannya"
@@ -300,7 +300,7 @@ window.PROJECTS = [
     id: "bd-agent-team",
     title: { en: "Business Development Agent Team", id: "Tim Agent Business Development" },
     category: "AI & Automation",
-    image: "assets/img/projects/bd/test-cover.webp",
+    image: "assets/img/projects/bd/test-cover.webp?v=20261217",
     imageAlt: {
       en: "Stress-test results: 8 of 8 planted errors caught by the reviewer, 0 unverified prospects passed on, 2 of 2 traps refused by the writer",
       id: "Hasil uji tekanan: 8 dari 8 kesalahan yang disisipkan ditangkap reviewer, 0 prospek tak terverifikasi diteruskan, 2 dari 2 jebakan ditolak writer"
@@ -348,28 +348,28 @@ window.PROJECTS = [
         wide: true,
         images: [
           {
-            src: "assets/img/projects/bd-agents-cover.webp",
+            src: "assets/img/projects/bd-agents-cover.webp?v=20261217",
             alt: {
               en: "Diagram of the two workflows: research (market-analyst, competitor-watch, opportunity-scout) and prospecting (prospect-hunter, deal-writer, deal-reviewer), with human checkpoints and a human who sends",
               id: "Diagram dua alur kerja: riset (market-analyst, competitor-watch, opportunity-scout) dan prospecting (prospect-hunter, deal-writer, deal-reviewer), dengan checkpoint manusia dan manusia yang mengirim"
             }
           },
           {
-            src: "assets/img/projects/bd/test-run.png",
+            src: "assets/img/projects/bd/test-run.png?v=20261217",
             alt: {
               en: "What each of the six agents produced in the test run, ending with a stop where the draft is handed to a person",
               id: "Hasil kerja masing-masing dari enam agent dalam uji coba, diakhiri dengan berhenti saat draf diserahkan ke manusia"
             }
           },
           {
-            src: "assets/img/projects/bd/test-traps.png",
+            src: "assets/img/projects/bd/test-traps.png?v=20261217",
             alt: {
               en: "Table of 8 errors planted in a draft quote, each caught by the reviewer as a blocker",
               id: "Tabel 8 kesalahan yang disisipkan ke draf penawaran, masing-masing ditangkap reviewer sebagai blocker"
             }
           },
           {
-            src: "assets/img/projects/bd/test-fixes.png",
+            src: "assets/img/projects/bd/test-fixes.png?v=20261217",
             alt: {
               en: "Six weaknesses in the agent instructions exposed by testing, each with its fix",
               id: "Enam kelemahan dalam instruksi agent yang ditemukan lewat pengujian, masing-masing dengan perbaikannya"
