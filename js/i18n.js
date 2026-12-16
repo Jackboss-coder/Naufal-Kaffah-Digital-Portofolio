@@ -84,7 +84,7 @@ window.I18N = {
       "cv.download": "Unduh CV",
 
       /* Hero */
-      "hero.status": "Terbuka untuk posisi Business Development &amp; staf",
+      "hero.status": "Terbuka untuk koneksi baru di agribisnis, rantai pasok &amp; pangan",
       "motto.1": "Kembangkan.",
       "motto.2": "Jalankan.",
       "motto.3": "Otomatiskan.",
@@ -197,7 +197,7 @@ window.I18N = {
       /* Contact & footer */
       "contact.eyebrow": "Kontak",
       "contact.title": "Mari tumbuh<br>bersama.",
-      "contact.lead": "Terbuka untuk posisi Business Development dan staf.",
+      "contact.lead": "Terbuka untuk koneksi, obrolan, dan kemitraan baru.",
       "footer.motto": "Kembangkan. Jalankan. Otomatiskan.",
       "modal.close": "Tutup detail proyek"
     }
