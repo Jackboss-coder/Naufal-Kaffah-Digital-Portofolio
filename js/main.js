@@ -529,7 +529,7 @@
     visible.forEach(function (li, i) {
       var card = li.firstChild;
       var next = visible[i + 1];
-      var s = 1, b = 1;
+      var s = 1, b = 1, tip = 0;
       if (next) {
         var top = li.getBoundingClientRect().top;
         var nextTop = next.getBoundingClientRect().top;
@@ -537,7 +537,9 @@
         var overlap = clamp(1 - (nextTop - top) / h, 0, 1);
         s = 1 - overlap * 0.07;
         b = 1 - overlap * 0.12;
+        tip = overlap * 7; // the covered card tips back into the page
       }
+      card.style.setProperty("--tip", tip.toFixed(2) + "deg");
       card.style.setProperty("--s", s.toFixed(4));
       card.style.setProperty("--b", b.toFixed(3));
     });
