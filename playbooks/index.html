@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playbooks — Naufal Kaffah</title>
+  <meta name="description" content="Twelve free, interactive playbooks in Bahasa Indonesia by Naufal Kaffah: marketing, finance, accounting and tax, HR, operations, strategy, critical thinking and more.">
+  <meta name="author" content="Naufal Kaffah">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="canonical" href="https://naufal-kaffah-digital-portofolio.nk02.workers.dev/playbooks/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://naufal-kaffah-digital-portofolio.nk02.workers.dev/playbooks/">
+  <meta property="og:title" content="Playbooks — Naufal Kaffah">
+  <meta property="og:description" content="Twelve free, interactive playbooks in Bahasa Indonesia. Open any chapter straight from the shelf.">
+  <meta property="og:image" content="https://naufal-kaffah-digital-portofolio.nk02.workers.dev/assets/img/og-image.png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Same saved theme and language as the main page (localStorage "theme" / "lang") -->
+  <script>
+    (function () {
+      var root = document.documentElement, t, l;
+      try { t = localStorage.getItem("theme"); l = localStorage.getItem("lang"); } catch (e) {}
+      root.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+      root.classList.add("js");
+      if (l !== "en" && l !== "id") {
+        l = "en";
+        var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+        for (var i = 0; i < prefs.length; i++) {
+          var p = String(prefs[i]).toLowerCase().slice(0, 2);
+          if (p === "id" || p === "in") { l = "id"; break; }
+          if (p === "en") break;
+        }
+      }
+      root.setAttribute("lang", l);
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="../css/style.css?v=20261216f">
+  <link rel="stylesheet" href="rak.css?v=20261216f">
+</head>
+<body>
+  <a class="skip-link" href="#main"><span lang="en">Skip to content</span><span lang="id">Lewati ke isi</span></a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="../" aria-label="Naufal Kaffah, home">
+        <span class="brand__mark" aria-hidden="true">NK</span>
+        <span class="brand__name">Naufal Kaffah</span>
+      </a>
+
+      <ul class="nav__links" id="nav-menu">
+        <li><a href="../#about"><span lang="en">About</span><span lang="id">Tentang</span></a></li>
+        <li><a href="../#journey"><span lang="en">Journey</span><span lang="id">Perjalanan</span></a></li>
+        <li><a href="../#projects">Lab</a></li>
+        <li><a href="./" aria-current="page">Playbooks</a></li>
+        <li><a href="../#skills"><span lang="en">Skills</span><span lang="id">Keahlian</span></a></li>
+        <li><a href="../#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="lang-toggle" type="button" aria-label="Switch language">
+          <span data-lang="en">EN</span><span class="lang-toggle__sep" aria-hidden="true">/</span><span data-lang="id">ID</span>
+        </button>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch theme">
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+          <svg class="icon icon--menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="rak">
+    <section class="rak__hero">
+      <div class="container">
+        <p class="eyebrow"><span lang="en">The library</span><span lang="id">Perpustakaan</span></p>
+        <h1 class="big-title"><span lang="en">Playbooks,<br>free to read.</span><span lang="id">Playbook,<br>bebas dibaca.</span></h1>
+        <p class="lead">
+          <span lang="en">Twelve interactive playbooks I wrote in Bahasa Indonesia, from marketing and finance to HR and operations. Open a whole playbook, or jump straight to any chapter.</span>
+          <span lang="id">Dua belas playbook interaktif yang saya tulis dalam Bahasa Indonesia, dari marketing dan finance sampai HR dan operasi. Buka satu playbook utuh, atau langsung ke bab mana pun.</span>
+        </p>
+        <p class="rak__stats" data-total-materi="415">
+          <span><b>12</b> playbook</span>
+          <span><b class="rak__total">415</b> <span lang="en">topics</span><span lang="id">materi</span></span>
+          <span lang="en">Content in Bahasa Indonesia</span><span lang="id">Isi berbahasa Indonesia</span>
+        </p>
+
+        <div class="rak__search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <label class="sr-only" for="cari"><span lang="en">Search all topics</span><span lang="id">Cari semua materi</span></label>
+          <input id="cari" type="search" autocomplete="off" spellcheck="false"
+                 data-ph-en="Search all topics, e.g. pajak, SEO, negosiasi" data-ph-id="Cari semua materi, mis. pajak, SEO, negosiasi"
+                 placeholder="Search all topics, e.g. pajak, SEO, negosiasi">
+          <output class="rak__found" for="cari" aria-live="polite"></output>
+        </div>
+      </div>
+    </section>
+
+    <section class="rak__shelf">
+      <div class="container">
+        <!-- Kartu dan daftar materi ditulis oleh playbooks/sinkron.py. Jangan edit tangan di antara penanda. -->
+        <ol class="pb-grid">
+<!-- RAK:MULAI -->
+<li class="pb" id="marketing-sales" data-cari="marketing &amp; sales dari psikologi konsumen sampai negosiasi, pipeline, dan unit economics, lengkap dengan diagnosa dan kalkulator. from consumer psychology to negotiation, pipeline and unit economics, with a diagnostic and calculators.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">01</span>
+      <h2 class="pb__title"><a href="files/marketing-sales.html" target="_blank" rel="noopener">Marketing &amp; Sales</a></h2>
+      <p class="pb__desc"><span lang="id">Dari psikologi konsumen sampai negosiasi, pipeline, dan unit economics, lengkap dengan diagnosa dan kalkulator.</span><span lang="en">From consumer psychology to negotiation, pipeline and unit economics, with a diagnostic and calculators.</span></p>
+      <p class="pb__meta"><span><b>14</b> <span lang="id">modul</span><span lang="en">modules</span></span><span><b>17</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/marketing-sales.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">17</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Modul</span><span lang="en">Modules</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/marketing-sales.html#m1" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Psikologi &amp; Perilaku Konsumen</span></a></li>
+          <li><a href="files/marketing-sales.html#m2" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Fondasi Strategi Marketing</span></a></li>
+          <li><a href="files/marketing-sales.html#m2A" target="_blank" rel="noopener"><span class="pb__n">2A</span><span class="pb__t">Riset Pasar &amp; Pelanggan</span></a></li>
+          <li><a href="files/marketing-sales.html#m2B" target="_blank" rel="noopener"><span class="pb__n">2B</span><span class="pb__t">Saluran &amp; Distribusi</span></a></li>
+          <li><a href="files/marketing-sales.html#m3" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Customer Journey &amp; Funnel</span></a></li>
+          <li><a href="files/marketing-sales.html#m4" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Pricing &amp; Nilai</span></a></li>
+          <li><a href="files/marketing-sales.html#m5" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">Consultative Selling</span></a></li>
+          <li><a href="files/marketing-sales.html#m6" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Negosiasi</span></a></li>
+          <li><a href="files/marketing-sales.html#m7" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Pipeline, Forecasting &amp; CRM</span></a></li>
+          <li><a href="files/marketing-sales.html#m8" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Metrik &amp; Unit Economics</span></a></li>
+          <li><a href="files/marketing-sales.html#m9" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">Eksperimen &amp; Analisis Data</span></a></li>
+          <li><a href="files/marketing-sales.html#m10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">Copywriting &amp; Storytelling</span></a></li>
+          <li><a href="files/marketing-sales.html#m11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">AI &amp; Otomasi</span></a></li>
+          <li><a href="files/marketing-sales.html#m12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">Business Acumen</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Alat</span><span lang="en">Tools</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/marketing-sales.html#diagnosa" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Mulai dari masalah, bukan dari modul</span></a></li>
+          <li><a href="files/marketing-sales.html#kalkulator" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Hitung dengan angkamu</span></a></li>
+          <li><a href="files/marketing-sales.html#istilah" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Istilah marketing dan sales</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="digital-marketing" data-cari="digital marketing untuk pemula: funnel, konten, seo, iklan meta, google, dan tiktok, sampai ai dan analisis kampanye. for beginners: funnels, content, seo, meta, google and tiktok ads, through to ai and campaign analysis.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">02</span>
+      <h2 class="pb__title"><a href="files/digital-marketing.html" target="_blank" rel="noopener">Digital Marketing</a></h2>
+      <p class="pb__desc"><span lang="id">Untuk pemula: funnel, konten, SEO, iklan Meta, Google, dan TikTok, sampai AI dan analisis kampanye.</span><span lang="en">For beginners: funnels, content, SEO, Meta, Google and TikTok ads, through to AI and campaign analysis.</span></p>
+      <p class="pb__meta"><span><b>30</b> <span lang="id">modul</span><span lang="en">modules</span></span><span><b>34</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/digital-marketing.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">34</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Modul</span><span lang="en">Modules</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/digital-marketing.html#m01" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Orientasi</span></a></li>
+          <li><a href="files/digital-marketing.html#m02" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Digital Marketing Fundamental</span></a></li>
+          <li><a href="files/digital-marketing.html#m03" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Funnel, Buyer Persona &amp; Customer Journey</span></a></li>
+          <li><a href="files/digital-marketing.html#m04" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Market Research</span></a></li>
+          <li><a href="files/digital-marketing.html#m05" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">Branding &amp; Positioning</span></a></li>
+          <li><a href="files/digital-marketing.html#m06" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Content Strategy</span></a></li>
+          <li><a href="files/digital-marketing.html#m07" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Copywriting</span></a></li>
+          <li><a href="files/digital-marketing.html#m08" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Desain Visual Dasar</span></a></li>
+          <li><a href="files/digital-marketing.html#m09" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">Social Media Marketing</span></a></li>
+          <li><a href="files/digital-marketing.html#m10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">Landing Page</span></a></li>
+          <li><a href="files/digital-marketing.html#m11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">SEO Dasar</span></a></li>
+          <li><a href="files/digital-marketing.html#m12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">SEO Lanjutan</span></a></li>
+          <li><a href="files/digital-marketing.html#m13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">Metrik &amp; Matematika Marketing</span></a></li>
+          <li><a href="files/digital-marketing.html#m14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">Tracking &amp; Data</span></a></li>
+          <li><a href="files/digital-marketing.html#m15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">Meta Ads</span></a></li>
+          <li><a href="files/digital-marketing.html#m16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">Google Ads</span></a></li>
+          <li><a href="files/digital-marketing.html#m17" target="_blank" rel="noopener"><span class="pb__n">17</span><span class="pb__t">TikTok Ads</span></a></li>
+          <li><a href="files/digital-marketing.html#m18" target="_blank" rel="noopener"><span class="pb__n">18</span><span class="pb__t">Collaborative Ads (CPAS)</span></a></li>
+          <li><a href="files/digital-marketing.html#m19" target="_blank" rel="noopener"><span class="pb__n">19</span><span class="pb__t">Marketplace Marketing</span></a></li>
+          <li><a href="files/digital-marketing.html#m20" target="_blank" rel="noopener"><span class="pb__n">20</span><span class="pb__t">Live Shopping &amp; Community Marketing</span></a></li>
+          <li><a href="files/digital-marketing.html#m21" target="_blank" rel="noopener"><span class="pb__n">21</span><span class="pb__t">Influencer, KOL &amp; Affiliate</span></a></li>
+          <li><a href="files/digital-marketing.html#m22" target="_blank" rel="noopener"><span class="pb__n">22</span><span class="pb__t">CRM Marketing</span></a></li>
+          <li><a href="files/digital-marketing.html#m23" target="_blank" rel="noopener"><span class="pb__n">23</span><span class="pb__t">AI untuk Digital Marketing</span></a></li>
+          <li><a href="files/digital-marketing.html#m24" target="_blank" rel="noopener"><span class="pb__n">24</span><span class="pb__t">Membangun AI-Powered Digital Marketing Assistant</span></a></li>
+          <li><a href="files/digital-marketing.html#m25" target="_blank" rel="noopener"><span class="pb__n">25</span><span class="pb__t">Automation Tools</span></a></li>
+          <li><a href="files/digital-marketing.html#m26" target="_blank" rel="noopener"><span class="pb__n">26</span><span class="pb__t">Campaign Marketing</span></a></li>
+          <li><a href="files/digital-marketing.html#m27" target="_blank" rel="noopener"><span class="pb__n">27</span><span class="pb__t">A/B Testing &amp; Eksperimen</span></a></li>
+          <li><a href="files/digital-marketing.html#m28" target="_blank" rel="noopener"><span class="pb__n">28</span><span class="pb__t">Digital Marketing Analysis</span></a></li>
+          <li><a href="files/digital-marketing.html#m29" target="_blank" rel="noopener"><span class="pb__n">29</span><span class="pb__t">Etika &amp; Aturan</span></a></li>
+          <li><a href="files/digital-marketing.html#m30" target="_blank" rel="noopener"><span class="pb__n">30</span><span class="pb__t">Portfolio &amp; Freelancing</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lampiran</span><span lang="en">Appendices</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/digital-marketing.html#gl" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium A-Z</span></a></li>
+          <li><a href="files/digital-marketing.html#cap" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Capstone Project</span></a></li>
+          <li><a href="files/digital-marketing.html#templat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Template &amp; Checklist</span></a></li>
+          <li><a href="files/digital-marketing.html#alat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Alat hitung</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="psikologi-digital" data-cari="psikologi digital psikologi dasar, ekonomi perhatian, persuasi digital, dark patterns, dan kesejahteraan digital. core psychology, the attention economy, digital persuasion, dark patterns and digital wellbeing.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">03</span>
+      <h2 class="pb__title"><a href="files/psikologi-digital.html" target="_blank" rel="noopener">Psikologi Digital</a></h2>
+      <p class="pb__desc"><span lang="id">Psikologi dasar, ekonomi perhatian, persuasi digital, dark patterns, dan kesejahteraan digital.</span><span lang="en">Core psychology, the attention economy, digital persuasion, dark patterns and digital wellbeing.</span></p>
+      <p class="pb__meta"><span><b>31</b> <span lang="id">modul</span><span lang="en">modules</span></span><span><b>35</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/psikologi-digital.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">35</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Modul</span><span lang="en">Modules</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/psikologi-digital.html#modul-00" target="_blank" rel="noopener"><span class="pb__n">0</span><span class="pb__t">Cara memakai playbook</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-01" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Apa itu psikologi?</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-02" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Otak dan perilaku</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-03" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Sensasi, persepsi, dan perhatian</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-04" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Belajar dan jadwal hadiah</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-05" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">Memori, kognisi, dan bias</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-06" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Emosi dan motivasi</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-07" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Kepribadian dan perbedaan individu</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-08" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Psikologi sosial</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-09" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">Perkembangan sepanjang hayat</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">Dasar kesehatan mental</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">Metode riset psikologi</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">Pengantar psikologi digital</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">Ekonomi perhatian</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">Behavior design</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">Persuasi digital</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">UX dan psikologi</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-17" target="_blank" rel="noopener"><span class="pb__n">17</span><span class="pb__t">Dark patterns vs desain etis</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-18" target="_blank" rel="noopener"><span class="pb__n">18</span><span class="pb__t">Psikologi media sosial</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-19" target="_blank" rel="noopener"><span class="pb__n">19</span><span class="pb__t">Disinhibisi daring dan cyberbullying</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-20" target="_blank" rel="noopener"><span class="pb__n">20</span><span class="pb__t">Misinformasi dan hoaks</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-21" target="_blank" rel="noopener"><span class="pb__n">21</span><span class="pb__t">Psikologi konsumen</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-22" target="_blank" rel="noopener"><span class="pb__n">22</span><span class="pb__t">Game dan gamifikasi</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-23" target="_blank" rel="noopener"><span class="pb__n">23</span><span class="pb__t">Penggunaan bermasalah dan digital wellbeing</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-24" target="_blank" rel="noopener"><span class="pb__n">24</span><span class="pb__t">Relasi dan komunikasi digital</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-25" target="_blank" rel="noopener"><span class="pb__n">25</span><span class="pb__t">Manusia dan AI</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-26" target="_blank" rel="noopener"><span class="pb__n">26</span><span class="pb__t">Kesehatan mental digital</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-27" target="_blank" rel="noopener"><span class="pb__n">27</span><span class="pb__t">Privasi, data, dan etika</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-28" target="_blank" rel="noopener"><span class="pb__n">28</span><span class="pb__t">Studi kasus</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-29" target="_blank" rel="noopener"><span class="pb__n">29</span><span class="pb__t">Toolkit praktis</span></a></li>
+          <li><a href="files/psikologi-digital.html#modul-30" target="_blank" rel="noopener"><span class="pb__n">30</span><span class="pb__t">Roadmap karier</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lainnya</span><span lang="en">More</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/psikologi-digital.html#diagnosa" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa Masalah</span></a></li>
+          <li><a href="files/psikologi-digital.html#glosarium" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium A-Z</span></a></li>
+          <li><a href="files/psikologi-digital.html#daftar-pustaka" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Daftar pustaka</span></a></li>
+          <li><a href="files/psikologi-digital.html#kuis-akhir" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kuis akhir</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="strategi" data-cari="strategi bisnis strategi tingkat mba untuk indonesia: analisis industri, posisi bersaing, platform, dan eksekusi. mba-level strategy for indonesia: industry analysis, competitive position, platforms and execution.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">04</span>
+      <h2 class="pb__title"><a href="files/strategi.html" target="_blank" rel="noopener">Strategi Bisnis</a></h2>
+      <p class="pb__desc"><span lang="id">Strategi tingkat MBA untuk Indonesia: analisis industri, posisi bersaing, platform, dan eksekusi.</span><span lang="en">MBA-level strategy for Indonesia: industry analysis, competitive position, platforms and execution.</span></p>
+      <p class="pb__meta"><span><b>16</b> <span lang="id">bab</span><span lang="en">chapters</span></span><span><b>21</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/strategi.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">21</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Bab</span><span lang="en">Chapters</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/strategi.html#bab-01" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Apa Itu Strategi?</span></a></li>
+          <li><a href="files/strategi.html#bab-02" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Membaca Lingkungan Bisnis</span></a></li>
+          <li><a href="files/strategi.html#bab-03" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Penciptaan dan Penangkapan Nilai</span></a></li>
+          <li><a href="files/strategi.html#bab-04" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Analisis Industri</span></a></li>
+          <li><a href="files/strategi.html#bab-05" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">Posisi Bersaing: Murah atau Beda?</span></a></li>
+          <li><a href="files/strategi.html#bab-06" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Strategi Samudra Biru dan Kanvas Strategi</span></a></li>
+          <li><a href="files/strategi.html#bab-07" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Keunggulan Berkelanjutan</span></a></li>
+          <li><a href="files/strategi.html#bab-08" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Platform, Komplementer, dan Efek Jaringan</span></a></li>
+          <li><a href="files/strategi.html#bab-09" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">Dinamika Persaingan, Kanibalisasi, dan Disrupsi</span></a></li>
+          <li><a href="files/strategi.html#bab-10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">Strategi Pertumbuhan</span></a></li>
+          <li><a href="files/strategi.html#bab-11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">Strategi Korporat</span></a></li>
+          <li><a href="files/strategi.html#bab-12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">Strategi Global</span></a></li>
+          <li><a href="files/strategi.html#bab-13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">Model Bisnis dan Unit Economics</span></a></li>
+          <li><a href="files/strategi.html#bab-14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">Eksekusi Strategi</span></a></li>
+          <li><a href="files/strategi.html#bab-15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">Strategi untuk UMKM dan Karier</span></a></li>
+          <li><a href="files/strategi.html#bab-16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">Proyek Akhir: Menulis Rekomendasi Strategis</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lampiran</span><span lang="en">Appendices</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/strategi.html#lampiran-glosarium" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium A sampai Z</span></a></li>
+          <li><a href="files/strategi.html#lampiran-peta-kerangka" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Peta Kerangka</span></a></li>
+          <li><a href="files/strategi.html#lampiran-template" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kumpulan Template</span></a></li>
+          <li><a href="files/strategi.html#lampiran-bacaan" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Bacaan Lanjutan</span></a></li>
+          <li><a href="files/strategi.html#lampiran-sumber" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Sumber Data Indonesia</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="berpikir-kritis" data-cari="berpikir kritis cara berpikir konsultan: mece, pohon masalah, bias, dan memo satu halaman, dengan kasus latihan. think like a consultant: mece, issue trees, biases and one-page memos, with guided cases.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">05</span>
+      <h2 class="pb__title"><a href="files/berpikir-kritis.html" target="_blank" rel="noopener">Berpikir Kritis</a></h2>
+      <p class="pb__desc"><span lang="id">Cara berpikir konsultan: MECE, pohon masalah, bias, dan memo satu halaman, dengan kasus latihan.</span><span lang="en">Think like a consultant: MECE, issue trees, biases and one-page memos, with guided cases.</span></p>
+      <p class="pb__meta"><span><b>17</b> <span lang="id">bab</span><span lang="en">chapters</span></span><span><b>31</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/berpikir-kritis.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">31</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Bab</span><span lang="en">Chapters</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/berpikir-kritis.html#bab-01" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Kenapa Orang Pintar Bisa Membuat Keputusan Buruk</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-02" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Masalah yang Tepat Lebih Penting dari Jawaban yang Cepat</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-03" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Mencari Akar Masalah</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-04" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Prinsip MECE</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-05" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">Pohon Masalah (Issue Tree)</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-06" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Berpikir Berbasis Hipotesis dan Prinsip 80/20</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-07" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Menilai Argumen dan Sesat Pikir</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-08" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Membaca Data dengan Benar</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-09" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">Estimasi Cepat (Fermi) dan Market Sizing</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">15 Bias yang Paling Sering Merusak Keputusan Bisnis</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">Teknik Melawan Bias (Debiasing)</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">Alat Bantu Keputusan</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">Analisis Skenario dan Sensitivitas</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">Pyramid Principle dan Memo 1 Halaman</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">Cara Membedah Kasus Bisnis Langkah demi Langkah</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">Lima Kasus Latihan Terbimbing</span></a></li>
+          <li><a href="files/berpikir-kritis.html#bab-17" target="_blank" rel="noopener"><span class="pb__n">17</span><span class="pb__t">Proyek Akhir dan Rencana Latihan 30 Hari</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Diagnosa</span><span lang="en">Diagnostics</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/berpikir-kritis.html#diagnosa-situasi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa Situasi</span></a></li>
+          <li><a href="files/berpikir-kritis.html#diagnosa-tes" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Tes Kemampuan Berpikir</span></a></li>
+          <li><a href="files/berpikir-kritis.html#diagnosa-audit" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Audit Keputusan</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Alat</span><span lang="en">Tools</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/berpikir-kritis.html#alat-matriks" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Decision Matrix Berbobot</span></a></li>
+          <li><a href="files/berpikir-kritis.html#alat-ev" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Expected Value</span></a></li>
+          <li><a href="files/berpikir-kritis.html#alat-sensitivitas" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Analisis Sensitivitas</span></a></li>
+          <li><a href="files/berpikir-kritis.html#alat-fermi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Estimasi Fermi</span></a></li>
+          <li><a href="files/berpikir-kritis.html#alat-rubrik" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Rubrik Proyek Akhir</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lampiran</span><span lang="en">Appendices</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/berpikir-kritis.html#lampiran-glosarium" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium A sampai Z</span></a></li>
+          <li><a href="files/berpikir-kritis.html#lampiran-peta-alat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Peta Alat Berpikir</span></a></li>
+          <li><a href="files/berpikir-kritis.html#lampiran-template" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kumpulan Templat Kosong</span></a></li>
+          <li><a href="files/berpikir-kritis.html#lampiran-kartu-bias" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kartu Ringkas 15 Bias</span></a></li>
+          <li><a href="files/berpikir-kritis.html#lampiran-bacaan" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Bacaan Lanjutan</span></a></li>
+          <li><a href="files/berpikir-kritis.html#lampiran-sumber" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Catatan Sumber dan Riset</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="leader-speaker" data-cari="leader &amp; public speaker public speaking dan kepemimpinan, dengan alat latihan, diagnosa, dan program praktik 90 hari. public speaking and leadership, with practice tools, a diagnostic and a 90-day programme.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">06</span>
+      <h2 class="pb__title"><a href="files/leader-speaker.html" target="_blank" rel="noopener">Leader &amp; Public Speaker</a></h2>
+      <p class="pb__desc"><span lang="id">Public speaking dan kepemimpinan, dengan alat latihan, diagnosa, dan program praktik 90 hari.</span><span lang="en">Public speaking and leadership, with practice tools, a diagnostic and a 90-day programme.</span></p>
+      <p class="pb__meta"><span><b>38</b> <span lang="id">modul</span><span lang="en">modules</span></span><span><b>51</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/leader-speaker.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">51</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Modul</span><span lang="en">Modules</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/leader-speaker.html#m00" target="_blank" rel="noopener"><span class="pb__n">0</span><span class="pb__t">Mulai dari sini</span></a></li>
+          <li><a href="files/leader-speaker.html#m01" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Mengalahkan grogi</span></a></li>
+          <li><a href="files/leader-speaker.html#m02" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Audiens dan satu pesan utama</span></a></li>
+          <li><a href="files/leader-speaker.html#m03" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Struktur pidato</span></a></li>
+          <li><a href="files/leader-speaker.html#m04" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Pembuka dan penutup</span></a></li>
+          <li><a href="files/leader-speaker.html#m05" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">Storytelling</span></a></li>
+          <li><a href="files/leader-speaker.html#m06" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Suara</span></a></li>
+          <li><a href="files/leader-speaker.html#m07" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Bahasa tubuh</span></a></li>
+          <li><a href="files/leader-speaker.html#m08" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Persuasi</span></a></li>
+          <li><a href="files/leader-speaker.html#m09" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">Bicara dadakan</span></a></li>
+          <li><a href="files/leader-speaker.html#m10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">Tanya jawab</span></a></li>
+          <li><a href="files/leader-speaker.html#m11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">Slide dan alat bantu</span></a></li>
+          <li><a href="files/leader-speaker.html#m12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">Online dan kamera</span></a></li>
+          <li><a href="files/leader-speaker.html#m13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">Format khusus</span></a></li>
+          <li><a href="files/leader-speaker.html#m14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">Apa itu leadership</span></a></li>
+          <li><a href="files/leader-speaker.html#m15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">Memimpin diri sendiri</span></a></li>
+          <li><a href="files/leader-speaker.html#m16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">Kecerdasan emosional</span></a></li>
+          <li><a href="files/leader-speaker.html#m17" target="_blank" rel="noopener"><span class="pb__n">17</span><span class="pb__t">Mendengarkan dan bertanya</span></a></li>
+          <li><a href="files/leader-speaker.html#m18" target="_blank" rel="noopener"><span class="pb__n">18</span><span class="pb__t">Feedback</span></a></li>
+          <li><a href="files/leader-speaker.html#m19" target="_blank" rel="noopener"><span class="pb__n">19</span><span class="pb__t">Coaching</span></a></li>
+          <li><a href="files/leader-speaker.html#m20" target="_blank" rel="noopener"><span class="pb__n">20</span><span class="pb__t">Delegasi dan situational leadership</span></a></li>
+          <li><a href="files/leader-speaker.html#m21" target="_blank" rel="noopener"><span class="pb__n">21</span><span class="pb__t">Kepercayaan dan rasa aman</span></a></li>
+          <li><a href="files/leader-speaker.html#m22" target="_blank" rel="noopener"><span class="pb__n">22</span><span class="pb__t">Membangun tim</span></a></li>
+          <li><a href="files/leader-speaker.html#m23" target="_blank" rel="noopener"><span class="pb__n">23</span><span class="pb__t">Rapat yang efektif</span></a></li>
+          <li><a href="files/leader-speaker.html#m24" target="_blank" rel="noopener"><span class="pb__n">24</span><span class="pb__t">Mengambil keputusan</span></a></li>
+          <li><a href="files/leader-speaker.html#m25" target="_blank" rel="noopener"><span class="pb__n">25</span><span class="pb__t">Konflik dan percakapan sulit</span></a></li>
+          <li><a href="files/leader-speaker.html#m26" target="_blank" rel="noopener"><span class="pb__n">26</span><span class="pb__t">Negosiasi dasar</span></a></li>
+          <li><a href="files/leader-speaker.html#m27" target="_blank" rel="noopener"><span class="pb__n">27</span><span class="pb__t">Memengaruhi tanpa jabatan</span></a></li>
+          <li><a href="files/leader-speaker.html#m28" target="_blank" rel="noopener"><span class="pb__n">28</span><span class="pb__t">Memimpin perubahan dan krisis</span></a></li>
+          <li><a href="files/leader-speaker.html#m29" target="_blank" rel="noopener"><span class="pb__n">29</span><span class="pb__t">Visi dan komunikasi pemimpin</span></a></li>
+          <li><a href="files/leader-speaker.html#m30" target="_blank" rel="noopener"><span class="pb__n">30</span><span class="pb__t">Etika dan servant leadership</span></a></li>
+          <li><a href="files/leader-speaker.html#m31" target="_blank" rel="noopener"><span class="pb__n">31</span><span class="pb__t">Memimpin dalam budaya Indonesia</span></a></li>
+          <li><a href="files/leader-speaker.html#m32" target="_blank" rel="noopener"><span class="pb__n">32</span><span class="pb__t">Personal branding dan networking</span></a></li>
+          <li><a href="files/leader-speaker.html#m33" target="_blank" rel="noopener"><span class="pb__n">33</span><span class="pb__t">Belajar dari tokoh</span></a></li>
+          <li><a href="files/leader-speaker.html#m34" target="_blank" rel="noopener"><span class="pb__n">34</span><span class="pb__t">Sistem latihan seumur hidup</span></a></li>
+          <li><a href="files/leader-speaker.html#m35" target="_blank" rel="noopener"><span class="pb__n">35</span><span class="pb__t">Tantangan 30 Hari</span></a></li>
+          <li><a href="files/leader-speaker.html#m36" target="_blank" rel="noopener"><span class="pb__n">36</span><span class="pb__t">Program 90 Hari Leadership</span></a></li>
+          <li><a href="files/leader-speaker.html#m37" target="_blank" rel="noopener"><span class="pb__n">37</span><span class="pb__t">Proyek akhir</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Alat</span><span lang="en">Tools</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/leader-speaker.html#alat-timer" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Speech timer</span></a></li>
+          <li><a href="files/leader-speaker.html#alat-pengisi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Penghitung kata pengisi</span></a></li>
+          <li><a href="files/leader-speaker.html#alat-topik" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Topik dadakan</span></a></li>
+          <li><a href="files/leader-speaker.html#alat-builder" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Speech Builder</span></a></li>
+          <li><a href="files/leader-speaker.html#alat-napas" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Latihan napas</span></a></li>
+          <li><a href="files/leader-speaker.html#alat-radar" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Tes diagnosis dan radar chart</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lampiran</span><span lang="en">Appendices</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/leader-speaker.html#diagnosa" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa Masalah</span></a></li>
+          <li><a href="files/leader-speaker.html#lamp-template" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kumpulan template</span></a></li>
+          <li><a href="files/leader-speaker.html#lamp-checklist" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Checklist sebelum tampil</span></a></li>
+          <li><a href="files/leader-speaker.html#lamp-worksheet" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Worksheet cetak</span></a></li>
+          <li><a href="files/leader-speaker.html#lamp-glosarium" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium A–Z</span></a></li>
+          <li><a href="files/leader-speaker.html#pustaka" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Daftar pustaka</span></a></li>
+          <li><a href="files/leader-speaker.html#kuis-akhir" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kuis akhir</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="finance" data-cari="finance sepuluh level dari mindset uang dan keuangan pribadi sampai valuasi, financial modeling, dan karier. ten levels from money mindset and personal finance to valuation, financial modelling and careers.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">07</span>
+      <h2 class="pb__title"><a href="files/finance.html" target="_blank" rel="noopener">Finance</a></h2>
+      <p class="pb__desc"><span lang="id">Sepuluh level dari mindset uang dan keuangan pribadi sampai valuasi, financial modeling, dan karier.</span><span lang="en">Ten levels from money mindset and personal finance to valuation, financial modelling and careers.</span></p>
+      <p class="pb__meta"><span><b>63</b> <span lang="id">subbab</span><span lang="en">lessons</span></span><span><b>77</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/finance.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">77</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 0 · Fondasi &amp; Mindset Uang</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b0-1" target="_blank" rel="noopener"><span class="pb__n">0.1</span><span class="pb__t">Apa itu finance dan peta dunianya</span></a></li>
+          <li><a href="files/finance.html#b0-2" target="_blank" rel="noopener"><span class="pb__n">0.2</span><span class="pb__t">Uang, inflasi, dan daya beli</span></a></li>
+          <li><a href="files/finance.html#b0-3" target="_blank" rel="noopener"><span class="pb__n">0.3</span><span class="pb__t">Nilai waktu uang secara intuitif</span></a></li>
+          <li><a href="files/finance.html#b0-4" target="_blank" rel="noopener"><span class="pb__n">0.4</span><span class="pb__t">Psikologi uang dan kebiasaan</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 1 · Keuangan Pribadi</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b1-1" target="_blank" rel="noopener"><span class="pb__n">1.1</span><span class="pb__t">Mencatat arus kas pribadi</span></a></li>
+          <li><a href="files/finance.html#b1-2" target="_blank" rel="noopener"><span class="pb__n">1.2</span><span class="pb__t">Anggaran: 50/30/20, zero-based, amplop</span></a></li>
+          <li><a href="files/finance.html#b1-3" target="_blank" rel="noopener"><span class="pb__n">1.3</span><span class="pb__t">Tujuan SMART dan piramida perencanaan</span></a></li>
+          <li><a href="files/finance.html#b1-4" target="_blank" rel="noopener"><span class="pb__n">1.4</span><span class="pb__t">Dana darurat</span></a></li>
+          <li><a href="files/finance.html#b1-5" target="_blank" rel="noopener"><span class="pb__n">1.5</span><span class="pb__t">Mengelola utang: snowball vs avalanche</span></a></li>
+          <li><a href="files/finance.html#b1-6" target="_blank" rel="noopener"><span class="pb__n">1.6</span><span class="pb__t">Bahaya pinjol dan paylater</span></a></li>
+          <li><a href="files/finance.html#b1-7" target="_blank" rel="noopener"><span class="pb__n">1.7</span><span class="pb__t">Asuransi dan BPJS</span></a></li>
+          <li><a href="files/finance.html#b1-8" target="_blank" rel="noopener"><span class="pb__n">1.8</span><span class="pb__t">Pensiun: JHT, JP, dan DPLK</span></a></li>
+          <li><a href="files/finance.html#b1-9" target="_blank" rel="noopener"><span class="pb__n">1.9</span><span class="pb__t">Pajak pribadi: PPh 21, NPWP, SPT</span></a></li>
+          <li><a href="files/finance.html#b1-10" target="_blank" rel="noopener"><span class="pb__n">1.10</span><span class="pb__t">Rasio kesehatan keuangan pribadi</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 2 · Bahasa Bisnis: Akuntansi Dasar</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b2-1" target="_blank" rel="noopener"><span class="pb__n">2.1</span><span class="pb__t">Persamaan akuntansi</span></a></li>
+          <li><a href="files/finance.html#b2-2" target="_blank" rel="noopener"><span class="pb__n">2.2</span><span class="pb__t">Debit-kredit, dari jurnal ke laporan</span></a></li>
+          <li><a href="files/finance.html#b2-3" target="_blank" rel="noopener"><span class="pb__n">2.3</span><span class="pb__t">Membaca laporan laba rugi</span></a></li>
+          <li><a href="files/finance.html#b2-4" target="_blank" rel="noopener"><span class="pb__n">2.4</span><span class="pb__t">Membaca neraca</span></a></li>
+          <li><a href="files/finance.html#b2-5" target="_blank" rel="noopener"><span class="pb__n">2.5</span><span class="pb__t">Arus kas dan hubungan tiga laporan</span></a></li>
+          <li><a href="files/finance.html#b2-6" target="_blank" rel="noopener"><span class="pb__n">2.6</span><span class="pb__t">Akrual vs kas, depresiasi, persediaan</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 3 · Matematika Keuangan</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b3-1" target="_blank" rel="noopener"><span class="pb__n">3.1</span><span class="pb__t">Bunga sederhana vs majemuk, Rule of 72</span></a></li>
+          <li><a href="files/finance.html#b3-2" target="_blank" rel="noopener"><span class="pb__n">3.2</span><span class="pb__t">Present value dan future value</span></a></li>
+          <li><a href="files/finance.html#b3-3" target="_blank" rel="noopener"><span class="pb__n">3.3</span><span class="pb__t">Anuitas dan perpetuitas</span></a></li>
+          <li><a href="files/finance.html#b3-4" target="_blank" rel="noopener"><span class="pb__n">3.4</span><span class="pb__t">Cicilan KPR dan tabel amortisasi</span></a></li>
+          <li><a href="files/finance.html#b3-5" target="_blank" rel="noopener"><span class="pb__n">3.5</span><span class="pb__t">Bunga flat vs efektif</span></a></li>
+          <li><a href="files/finance.html#b3-6" target="_blank" rel="noopener"><span class="pb__n">3.6</span><span class="pb__t">Rata-rata, standar deviasi, korelasi</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 4 · Analisis Laporan Keuangan</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b4-1" target="_blank" rel="noopener"><span class="pb__n">4.1</span><span class="pb__t">Analisis horizontal dan vertikal</span></a></li>
+          <li><a href="files/finance.html#b4-2" target="_blank" rel="noopener"><span class="pb__n">4.2</span><span class="pb__t">Rasio likuiditas dan solvabilitas</span></a></li>
+          <li><a href="files/finance.html#b4-3" target="_blank" rel="noopener"><span class="pb__n">4.3</span><span class="pb__t">Rasio profitabilitas dan aktivitas</span></a></li>
+          <li><a href="files/finance.html#b4-4" target="_blank" rel="noopener"><span class="pb__n">4.4</span><span class="pb__t">Rasio valuasi dan analisis DuPont</span></a></li>
+          <li><a href="files/finance.html#b4-5" target="_blank" rel="noopener"><span class="pb__n">4.5</span><span class="pb__t">Red flags dalam laporan keuangan</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 5 · Investasi &amp; Pasar Modal</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b5-1" target="_blank" rel="noopener"><span class="pb__n">5.1</span><span class="pb__t">Return vs risiko</span></a></li>
+          <li><a href="files/finance.html#b5-2" target="_blank" rel="noopener"><span class="pb__n">5.2</span><span class="pb__t">Deposito, LPS, obligasi, dan SBN</span></a></li>
+          <li><a href="files/finance.html#b5-3" target="_blank" rel="noopener"><span class="pb__n">5.3</span><span class="pb__t">Reksa dana dan ETF</span></a></li>
+          <li><a href="files/finance.html#b5-4" target="_blank" rel="noopener"><span class="pb__n">5.4</span><span class="pb__t">Saham: BEI, broker, lot, fraksi harga</span></a></li>
+          <li><a href="files/finance.html#b5-5" target="_blank" rel="noopener"><span class="pb__n">5.5</span><span class="pb__t">Dividen, right issue, stock split</span></a></li>
+          <li><a href="files/finance.html#b5-6" target="_blank" rel="noopener"><span class="pb__n">5.6</span><span class="pb__t">Emas, properti, dan kripto</span></a></li>
+          <li><a href="files/finance.html#b5-7" target="_blank" rel="noopener"><span class="pb__n">5.7</span><span class="pb__t">Diversifikasi, alokasi aset, profil risiko</span></a></li>
+          <li><a href="files/finance.html#b5-8" target="_blank" rel="noopener"><span class="pb__n">5.8</span><span class="pb__t">Fundamental, teknikal, trading, spekulasi</span></a></li>
+          <li><a href="files/finance.html#b5-9" target="_blank" rel="noopener"><span class="pb__n">5.9</span><span class="pb__t">Investasi bodong dan cara cek OJK</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 6 · Corporate Finance</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b6-1" target="_blank" rel="noopener"><span class="pb__n">6.1</span><span class="pb__t">Tujuan perusahaan dan sumber pendanaan</span></a></li>
+          <li><a href="files/finance.html#b6-2" target="_blank" rel="noopener"><span class="pb__n">6.2</span><span class="pb__t">Struktur modal dan WACC</span></a></li>
+          <li><a href="files/finance.html#b6-3" target="_blank" rel="noopener"><span class="pb__n">6.3</span><span class="pb__t">Capital budgeting: NPV, IRR, payback, PI</span></a></li>
+          <li><a href="files/finance.html#b6-4" target="_blank" rel="noopener"><span class="pb__n">6.4</span><span class="pb__t">Manajemen modal kerja</span></a></li>
+          <li><a href="files/finance.html#b6-5" target="_blank" rel="noopener"><span class="pb__n">6.5</span><span class="pb__t">Kebijakan dividen</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 7 · Valuasi &amp; Financial Modeling</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b7-1" target="_blank" rel="noopener"><span class="pb__n">7.1</span><span class="pb__t">Discounted cash flow (DCF)</span></a></li>
+          <li><a href="files/finance.html#b7-2" target="_blank" rel="noopener"><span class="pb__n">7.2</span><span class="pb__t">Valuasi relatif: PER, PBV, EV/EBITDA</span></a></li>
+          <li><a href="files/finance.html#b7-3" target="_blank" rel="noopener"><span class="pb__n">7.3</span><span class="pb__t">Dividend discount model</span></a></li>
+          <li><a href="files/finance.html#b7-4" target="_blank" rel="noopener"><span class="pb__n">7.4</span><span class="pb__t">Model 3 laporan keuangan langkah demi langkah</span></a></li>
+          <li><a href="files/finance.html#b7-5" target="_blank" rel="noopener"><span class="pb__n">7.5</span><span class="pb__t">Proyeksi, skenario, sensitivitas</span></a></li>
+          <li><a href="files/finance.html#b7-6" target="_blank" rel="noopener"><span class="pb__n">7.6</span><span class="pb__t">Budgeting dan FP&amp;A di perusahaan</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 8 · Manajemen Risiko &amp; Topik Lanjutan</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b8-1" target="_blank" rel="noopener"><span class="pb__n">8.1</span><span class="pb__t">Jenis-jenis risiko keuangan</span></a></li>
+          <li><a href="files/finance.html#b8-2" target="_blank" rel="noopener"><span class="pb__n">8.2</span><span class="pb__t">Derivatif dan hedging</span></a></li>
+          <li><a href="files/finance.html#b8-3" target="_blank" rel="noopener"><span class="pb__n">8.3</span><span class="pb__t">Ekonomi makro untuk finance</span></a></li>
+          <li><a href="files/finance.html#b8-4" target="_blank" rel="noopener"><span class="pb__n">8.4</span><span class="pb__t">Behavioral finance</span></a></li>
+          <li><a href="files/finance.html#b8-5" target="_blank" rel="noopener"><span class="pb__n">8.5</span><span class="pb__t">Keuangan syariah</span></a></li>
+          <li><a href="files/finance.html#b8-6" target="_blank" rel="noopener"><span class="pb__n">8.6</span><span class="pb__t">Fintech, ESG, etika, dan regulasi</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle">Level 9 · Menjadi Profesional</h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#b9-1" target="_blank" rel="noopener"><span class="pb__n">9.1</span><span class="pb__t">Peta karier finance</span></a></li>
+          <li><a href="files/finance.html#b9-2" target="_blank" rel="noopener"><span class="pb__n">9.2</span><span class="pb__t">Skill teknis dan soft skill</span></a></li>
+          <li><a href="files/finance.html#b9-3" target="_blank" rel="noopener"><span class="pb__n">9.3</span><span class="pb__t">Sertifikasi dan urutan idealnya</span></a></li>
+          <li><a href="files/finance.html#b9-4" target="_blank" rel="noopener"><span class="pb__n">9.4</span><span class="pb__t">Membangun portofolio proyek</span></a></li>
+          <li><a href="files/finance.html#b9-5" target="_blank" rel="noopener"><span class="pb__n">9.5</span><span class="pb__t">CV dan contoh soal interview</span></a></li>
+          <li><a href="files/finance.html#b9-6" target="_blank" rel="noopener"><span class="pb__n">9.6</span><span class="pb__t">Roadmap belajar 3, 6, dan 12 bulan</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Alat</span><span lang="en">Tools</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#alat-anggaran" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Anggaran 50/30/20</span></a></li>
+          <li><a href="files/finance.html#alat-dana" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Dana Darurat</span></a></li>
+          <li><a href="files/finance.html#alat-majemuk" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Bunga Majemuk &amp; Target</span></a></li>
+          <li><a href="files/finance.html#alat-cicilan" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Cicilan &amp; Amortisasi</span></a></li>
+          <li><a href="files/finance.html#alat-npv" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">NPV &amp; IRR</span></a></li>
+          <li><a href="files/finance.html#alat-rasio" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Rasio Keuangan</span></a></li>
+          <li><a href="files/finance.html#alat-dcf" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">DCF Sederhana</span></a></li>
+          <li><a href="files/finance.html#alat-inflasi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Inflasi &amp; Daya Beli</span></a></li>
+          <li><a href="files/finance.html#alat-sehat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Cek Kesehatan Keuangan</span></a></li>
+          <li><a href="files/finance.html#alat-wacc" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">WACC</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lainnya</span><span lang="en">More</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/finance.html#alat-template" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Template Excel</span></a></li>
+          <li><a href="files/finance.html#diagnosa" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa masalah</span></a></li>
+          <li><a href="files/finance.html#glosarium" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium A–Z</span></a></li>
+          <li><a href="files/finance.html#sumber" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Sumber belajar</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="akuntansi-pajak" data-cari="akuntansi &amp; pajak dari jurnal pertama sampai brevet a dan b: sak, laporan keuangan, pph, ppn, dan coretax. from the first journal entry to brevet a and b: indonesian gaap, statements, income tax, vat and coretax.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">08</span>
+      <h2 class="pb__title"><a href="files/akuntansi-pajak.html" target="_blank" rel="noopener">Akuntansi &amp; Pajak</a></h2>
+      <p class="pb__desc"><span lang="id">Dari jurnal pertama sampai Brevet A dan B: SAK, laporan keuangan, PPh, PPN, dan Coretax.</span><span lang="en">From the first journal entry to Brevet A and B: Indonesian GAAP, statements, income tax, VAT and Coretax.</span></p>
+      <p class="pb__meta"><span><b>26</b> <span lang="id">modul</span><span lang="en">modules</span></span><span><b>30</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/akuntansi-pajak.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">30</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Modul</span><span lang="en">Modules</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/akuntansi-pajak.html#modul-01" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Fondasi dan Siklus Akuntansi</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-02" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Kerangka dan Pilar SAK</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-03" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Laporan Keuangan</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-04a" target="_blank" rel="noopener"><span class="pb__n">4a</span><span class="pb__t">Pendapatan</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-04b" target="_blank" rel="noopener"><span class="pb__n">4b</span><span class="pb__t">Persediaan</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-04c" target="_blank" rel="noopener"><span class="pb__n">4c</span><span class="pb__t">Aset Tetap</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-04d" target="_blank" rel="noopener"><span class="pb__n">4d</span><span class="pb__t">Sewa</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-04e" target="_blank" rel="noopener"><span class="pb__n">4e</span><span class="pb__t">Instrumen Keuangan dan CKPN</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-04f" target="_blank" rel="noopener"><span class="pb__n">4f</span><span class="pb__t">Imbalan Kerja</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-04g" target="_blank" rel="noopener"><span class="pb__n">4g</span><span class="pb__t">Provisi dan Kontinjensi</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-04h" target="_blank" rel="noopener"><span class="pb__n">4h</span><span class="pb__t">Pajak Tangguhan</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-05" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">Transisi SAK ETAP ke SAK EP</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-06" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Akuntansi Biaya dan Manajemen</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-07" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Analisis Laporan Keuangan</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-08" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Audit dan Pengendalian Internal</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-09" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">KUP dan Coretax</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">PPh Orang Pribadi dan Pasal 21</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">PPh Potong dan Pungut</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">PPh Final UMKM</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">PPh Badan dan Koreksi Fiskal</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">PPN dan PPnBM</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-14a" target="_blank" rel="noopener"><span class="pb__n">14a</span><span class="pb__t">Bea Meterai, PBB, dan BPHTB</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">Pajak Internasional</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">Rekonsiliasi dan Excel</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-17" target="_blank" rel="noopener"><span class="pb__n">17</span><span class="pb__t">Akuntansi Keberlanjutan</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#modul-18" target="_blank" rel="noopener"><span class="pb__n">18</span><span class="pb__t">AI dan Etika Profesi</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lampiran</span><span lang="en">Appendices</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/akuntansi-pajak.html#kamus-akun" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kamus Akun</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#praktik-siklus" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Praktik Siklus Akuntansi</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#glosarium" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium</span></a></li>
+          <li><a href="files/akuntansi-pajak.html#dasar-hukum" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Dasar Hukum dan Standar</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="administrasi-bisnis" data-cari="administrasi bisnis menjalankan usaha di indonesia: legalitas, sop, kas, pajak, kontrak, dan kearsipan, dengan pusat diagnosa. running a business in indonesia: legal setup, sops, cash, tax, contracts and records, with diagnostics.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">09</span>
+      <h2 class="pb__title"><a href="files/administrasi-bisnis.html" target="_blank" rel="noopener">Administrasi Bisnis</a></h2>
+      <p class="pb__desc"><span lang="id">Menjalankan usaha di Indonesia: legalitas, SOP, kas, pajak, kontrak, dan kearsipan, dengan Pusat Diagnosa.</span><span lang="en">Running a business in Indonesia: legal setup, SOPs, cash, tax, contracts and records, with diagnostics.</span></p>
+      <p class="pb__meta"><span><b>25</b> <span lang="id">bab</span><span lang="en">chapters</span></span><span><b>38</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/administrasi-bisnis.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">38</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Bab</span><span lang="en">Chapters</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/administrasi-bisnis.html#h-bab-01" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Apa Itu Administrasi Bisnis?</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-02" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Lingkungan Bisnis Indonesia</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-03" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Bentuk Badan Usaha dan Legalitas</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-04" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Struktur Organisasi dan Pembagian Peran</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-05" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">SOP dan Manajemen Proses</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-06" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Pengendalian Internal, Etika, dan Pencegahan Kecurangan</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-07" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Manajemen Risiko dan Kelangsungan Usaha</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-08" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Akuntansi Dasar dan Pembukuan</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-09" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">Manajemen Kas, Piutang, Utang, dan Anggaran</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">HPP, Penetapan Harga, dan Titik Impas</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">Perpajakan Usaha (Dasar)</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">Manajemen Operasional dan Produktivitas</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">Pengadaan dan Manajemen Vendor</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">Persediaan dan Logistik</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">Manajemen Proyek untuk Pemula</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">Administrasi Pemasaran dan Penjualan</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-17" target="_blank" rel="noopener"><span class="pb__n">17</span><span class="pb__t">Layanan Pelanggan dan Penanganan Keluhan</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-18" target="_blank" rel="noopener"><span class="pb__n">18</span><span class="pb__t">Manajemen Dokumen dan Kearsipan</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-19" target="_blank" rel="noopener"><span class="pb__n">19</span><span class="pb__t">Korespondensi dan Komunikasi Bisnis</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-20" target="_blank" rel="noopener"><span class="pb__n">20</span><span class="pb__t">Kontrak dan Dokumen Hukum Dasar</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-21" target="_blank" rel="noopener"><span class="pb__n">21</span><span class="pb__t">Administrasi SDM dan Kepemimpinan Dasar</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-22" target="_blank" rel="noopener"><span class="pb__n">22</span><span class="pb__t">Sistem Informasi, Otomatisasi, dan AI untuk Administrasi</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-23" target="_blank" rel="noopener"><span class="pb__n">23</span><span class="pb__t">Pusat Diagnosa</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-24" target="_blank" rel="noopener"><span class="pb__n">24</span><span class="pb__t">Lima Studi Kasus Terbimbing</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-bab-25" target="_blank" rel="noopener"><span class="pb__n">25</span><span class="pb__t">Karier di Administrasi Bisnis dan Rencana Belajar</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Diagnosa</span><span lang="en">Diagnostics</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/administrasi-bisnis.html#h-d-health" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Business Admin Health Check</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-d-gejala" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Pemeriksa Gejala Bisnis</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-d-badan" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Pemilih Bentuk Badan Usaha</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-d-legal" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Checklist Legalitas dan Kepatuhan</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-d-kontrol" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa Pengendalian Internal</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-d-dokumen" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Audit Dokumen dan Kearsipan</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-d-kalk" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kalkulator Bisnis</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-d-digital" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa Kematangan Digital</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-d-kompetensi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa Diri Kompetensi Administrasi</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lampiran</span><span lang="en">Appendices</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/administrasi-bisnis.html#h-lamp-glosarium" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium A–Z</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-lamp-templat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kumpulan Template</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-lamp-regulasi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Daftar Regulasi Rujukan</span></a></li>
+          <li><a href="files/administrasi-bisnis.html#h-lamp-bacaan" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Bacaan Lanjutan</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="hr" data-cari="manajemen sdm (hr) rekrutmen, kinerja, payroll dan bpjs, hukum ketenagakerjaan, dan hr analytics, dengan pusat diagnosa. recruitment, performance, payroll and bpjs, labour law and hr analytics, with diagnostics.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">10</span>
+      <h2 class="pb__title"><a href="files/hr.html" target="_blank" rel="noopener">Manajemen SDM (HR)</a></h2>
+      <p class="pb__desc"><span lang="id">Rekrutmen, kinerja, payroll dan BPJS, hukum ketenagakerjaan, dan HR analytics, dengan Pusat Diagnosa.</span><span lang="en">Recruitment, performance, payroll and BPJS, labour law and HR analytics, with diagnostics.</span></p>
+      <p class="pb__meta"><span><b>24</b> <span lang="id">bab</span><span lang="en">chapters</span></span><span><b>35</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/hr.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">35</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Bab</span><span lang="en">Chapters</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/hr.html#h-bab-01" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Apa Itu Manajemen SDM?</span></a></li>
+          <li><a href="files/hr.html#h-bab-02" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">HR Strategis dan Perencanaan Tenaga Kerja</span></a></li>
+          <li><a href="files/hr.html#h-bab-03" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Analisis Jabatan, Desain Organisasi, dan Job Description</span></a></li>
+          <li><a href="files/hr.html#h-bab-04" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Rekrutmen dan Employer Branding</span></a></li>
+          <li><a href="files/hr.html#h-bab-05" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">Seleksi dan Wawancara</span></a></li>
+          <li><a href="files/hr.html#h-bab-06" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Onboarding</span></a></li>
+          <li><a href="files/hr.html#h-bab-07" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Manajemen Kinerja</span></a></li>
+          <li><a href="files/hr.html#h-bab-08" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">Pelatihan dan Pengembangan</span></a></li>
+          <li><a href="files/hr.html#h-bab-09" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">Manajemen Talenta dan Suksesi</span></a></li>
+          <li><a href="files/hr.html#h-bab-10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">Kompensasi dan Benefit</span></a></li>
+          <li><a href="files/hr.html#h-bab-11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">Payroll, BPJS, dan Pajak Penghasilan Karyawan (Dasar)</span></a></li>
+          <li><a href="files/hr.html#h-bab-12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">Engagement, Budaya, dan Kesejahteraan</span></a></li>
+          <li><a href="files/hr.html#h-bab-13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">Retensi dan Turnover</span></a></li>
+          <li><a href="files/hr.html#h-bab-14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">Lingkungan Kerja yang Adil dan Aman</span></a></li>
+          <li><a href="files/hr.html#h-bab-15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">Dasar Hukum Ketenagakerjaan Indonesia</span></a></li>
+          <li><a href="files/hr.html#h-bab-16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">Peraturan Perusahaan, PKB, dan Penyelesaian Perselisihan</span></a></li>
+          <li><a href="files/hr.html#h-bab-17" target="_blank" rel="noopener"><span class="pb__n">17</span><span class="pb__t">Disiplin Kerja, Surat Peringatan, dan PHK</span></a></li>
+          <li><a href="files/hr.html#h-bab-18" target="_blank" rel="noopener"><span class="pb__n">18</span><span class="pb__t">Keselamatan dan Kesehatan Kerja (K3)</span></a></li>
+          <li><a href="files/hr.html#h-bab-19" target="_blank" rel="noopener"><span class="pb__n">19</span><span class="pb__t">HR Analytics dan Metrik SDM</span></a></li>
+          <li><a href="files/hr.html#h-bab-20" target="_blank" rel="noopener"><span class="pb__n">20</span><span class="pb__t">HR Digital dan AI</span></a></li>
+          <li><a href="files/hr.html#h-bab-21" target="_blank" rel="noopener"><span class="pb__n">21</span><span class="pb__t">HR untuk UMKM dan Startup</span></a></li>
+          <li><a href="files/hr.html#h-bab-22" target="_blank" rel="noopener"><span class="pb__n">22</span><span class="pb__t">Pusat Diagnosa</span></a></li>
+          <li><a href="files/hr.html#h-bab-23" target="_blank" rel="noopener"><span class="pb__n">23</span><span class="pb__t">Lima Studi Kasus Terbimbing</span></a></li>
+          <li><a href="files/hr.html#h-bab-24" target="_blank" rel="noopener"><span class="pb__n">24</span><span class="pb__t">Karier di HR dan Rencana Belajar</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Diagnosa</span><span lang="en">Diagnostics</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/hr.html#h-d-health" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">HR Health Check</span></a></li>
+          <li><a href="files/hr.html#h-d-gejala" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Pemeriksa Gejala SDM</span></a></li>
+          <li><a href="files/hr.html#h-d-turnover" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa Turnover dan Retensi</span></a></li>
+          <li><a href="files/hr.html#h-d-engage" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Survei Engagement Tim</span></a></li>
+          <li><a href="files/hr.html#h-d-patuh" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Checklist Kepatuhan Ketenagakerjaan</span></a></li>
+          <li><a href="files/hr.html#h-d-kalk" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kalkulator HR</span></a></li>
+          <li><a href="files/hr.html#h-d-kompetensi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa Diri Kompetensi HR</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lampiran</span><span lang="en">Appendices</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/hr.html#h-lamp-glosarium" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Glosarium A–Z</span></a></li>
+          <li><a href="files/hr.html#h-lamp-templat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kumpulan Template</span></a></li>
+          <li><a href="files/hr.html#h-lamp-regulasi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Daftar Regulasi Rujukan</span></a></li>
+          <li><a href="files/hr.html#h-lamp-bacaan" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Bacaan Lanjutan</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="manajemen-operasi" data-cari="manajemen operasi metode perbaikan operasi dari lean, six sigma, dan toc sampai fmea, spc, dan supply chain. operational improvement methods from lean, six sigma and toc to fmea, spc and supply chain.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">11</span>
+      <h2 class="pb__title"><a href="files/manajemen-operasi.html" target="_blank" rel="noopener">Manajemen Operasi</a></h2>
+      <p class="pb__desc"><span lang="id">Metode perbaikan operasi dari Lean, Six Sigma, dan TOC sampai FMEA, SPC, dan supply chain.</span><span lang="en">Operational improvement methods from Lean, Six Sigma and TOC to FMEA, SPC and supply chain.</span></p>
+      <p class="pb__meta"><span><b>18</b> <span lang="id">bab</span><span lang="en">chapters</span></span><span><b>23</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/manajemen-operasi.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">23</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Bab</span><span lang="en">Chapters</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/manajemen-operasi.html#bab1" target="_blank" rel="noopener"><span class="pb__n">1</span><span class="pb__t">Dasar Manajemen Operasi &amp; Perbaikan Berkelanjutan</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab2" target="_blank" rel="noopener"><span class="pb__n">2</span><span class="pb__t">Lean</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab3" target="_blank" rel="noopener"><span class="pb__n">3</span><span class="pb__t">Six Sigma</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab4" target="_blank" rel="noopener"><span class="pb__n">4</span><span class="pb__t">Lean Six Sigma (Lean Sigma)</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab5" target="_blank" rel="noopener"><span class="pb__n">5</span><span class="pb__t">TQM (Total Quality Management)</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab6" target="_blank" rel="noopener"><span class="pb__n">6</span><span class="pb__t">Kaizen dan PDCA</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab7" target="_blank" rel="noopener"><span class="pb__n">7</span><span class="pb__t">Theory of Constraints (TOC)</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab8" target="_blank" rel="noopener"><span class="pb__n">8</span><span class="pb__t">TPM (Total Productive Maintenance)</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab9" target="_blank" rel="noopener"><span class="pb__n">9</span><span class="pb__t">BPR (Business Process Reengineering)</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab10" target="_blank" rel="noopener"><span class="pb__n">10</span><span class="pb__t">Agile dan Scrum</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab11" target="_blank" rel="noopener"><span class="pb__n">11</span><span class="pb__t">ISO 9001</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab12" target="_blank" rel="noopener"><span class="pb__n">12</span><span class="pb__t">Balanced Scorecard dan KPI</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab13" target="_blank" rel="noopener"><span class="pb__n">13</span><span class="pb__t">Memilih dan Mengombinasikan Metode</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab14" target="_blank" rel="noopener"><span class="pb__n">14</span><span class="pb__t">8D &amp; CAPA Problem Solving</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab15" target="_blank" rel="noopener"><span class="pb__n">15</span><span class="pb__t">FMEA (DFMEA, PFMEA)</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab16" target="_blank" rel="noopener"><span class="pb__n">16</span><span class="pb__t">SPC &amp; Control Chart</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab17" target="_blank" rel="noopener"><span class="pb__n">17</span><span class="pb__t">Supply Chain Dasar</span></a></li>
+          <li><a href="files/manajemen-operasi.html#bab18" target="_blank" rel="noopener"><span class="pb__n">18</span><span class="pb__t">Metode Lain yang Perlu Dikenal</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Alat</span><span lang="en">Tools</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/manajemen-operasi.html#diagnosa" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Mulai dari masalah, bukan dari metode</span></a></li>
+          <li><a href="files/manajemen-operasi.html#alat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kalkulator</span></a></li>
+          <li><a href="files/manajemen-operasi.html#templat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Templat siap isi</span></a></li>
+          <li><a href="files/manajemen-operasi.html#simulasi" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Simulasi</span></a></li>
+          <li><a href="files/manajemen-operasi.html#istilah" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Istilah dan topik</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<li class="pb" id="matematika-dunia-kerja" data-cari="matematika dunia kerja rumus yang benar-benar dipakai di 12 bidang pekerjaan, dengan kalkulator dan latihan. the formulas actually used in 12 fields of work, with calculators and practice.">
+  <article class="pb__card">
+    <div class="pb__head">
+      <span class="pb__no" aria-hidden="true">12</span>
+      <h2 class="pb__title"><a href="files/matematika-dunia-kerja.html" target="_blank" rel="noopener">Matematika Dunia Kerja</a></h2>
+      <p class="pb__desc"><span lang="id">Rumus yang benar-benar dipakai di 12 bidang pekerjaan, dengan kalkulator dan latihan.</span><span lang="en">The formulas actually used in 12 fields of work, with calculators and practice.</span></p>
+      <p class="pb__meta"><span><b>12</b> <span lang="id">bidang pekerjaan</span><span lang="en">fields of work</span></span><span><b>23</b> <span lang="id">materi</span><span lang="en">topics</span></span></p>
+      <a class="btn btn--primary btn--sm pb__open" href="files/matematika-dunia-kerja.html" target="_blank" rel="noopener"><span lang="id">Buka playbook</span><span lang="en">Open playbook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+    </div>
+    <details class="pb__toc">
+      <summary><span lang="id">Daftar materi</span><span lang="en">All topics</span> <span class="pb__count">23</span></summary>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Bidang pekerjaan</span><span lang="en">Fields of work</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/matematika-dunia-kerja.html#b-k" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Konstruksi</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-l" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">ϟ Listrik</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-o" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Otomotif &amp; Mesin</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-h" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kesehatan &amp; Farmasi</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-c" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Kuliner</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-d" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Dagang &amp; UMKM</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-f" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Keuangan &amp; Perbankan</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-p" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Pertanian &amp; Peternakan</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-g" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Logistik &amp; Transportasi</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-m" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Manufaktur &amp; Produksi</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-t" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Desain &amp; Teknologi Informasi</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#b-a" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Administrasi &amp; SDM</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Topik matematika</span><span lang="en">Maths topics</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/matematika-dunia-kerja.html#t-persen" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Persen &amp; Aritmetika</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#t-rasio" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Perbandingan &amp; Skala</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#t-aljabar" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Aljabar &amp; Persamaan Linear</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#t-geo" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Geometri: Luas &amp; Volume</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#t-trig" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Pythagoras &amp; Trigonometri</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#t-eksp" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Eksponen, Akar &amp; Pertumbuhan</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#t-stat" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Statistik &amp; Data</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#t-laju" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Laju, Kecepatan &amp; Satuan Turunan</span></a></li>
+        </ol>
+      </div>
+      <div class="pb__group">
+        <h3 class="pb__gtitle"><span lang="id">Lainnya</span><span lang="en">More</span></h3>
+        <ol class="pb__list">
+          <li><a href="files/matematika-dunia-kerja.html#diagnosa" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Diagnosa kebutuhan</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#satuan" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Satuan &amp; tabel</span></a></li>
+          <li><a href="files/matematika-dunia-kerja.html#lembar" target="_blank" rel="noopener"><span class="pb__n pb__n--dot" aria-hidden="true"></span><span class="pb__t">Lembar ringkas rumus</span></a></li>
+        </ol>
+      </div>
+    </details>
+  </article>
+</li>
+<!-- RAK:SELESAI -->
+        </ol>
+        <p class="rak__empty" hidden><span lang="en">No topic matches that search.</span><span lang="id">Tidak ada materi yang cocok.</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> Naufal Kaffah</p>
+      <p class="site-footer__motto">Grow it. Run it. Automate it.</p>
+    </div>
+  </footer>
+
+  <script src="rak.js?v=20261216f"></script>
+</body>
+</html>

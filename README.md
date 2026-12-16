@@ -217,3 +217,14 @@ Cloudflare Pages otomatis membangun ulang situs dalam sekitar 1 menit.
 - Pastikan 4 tag alamat di `<head>` `index.html` memakai alamat situs yang aktif (agar gambar pratinjau tautan muncul saat dibagikan di WhatsApp/LinkedIn).
 - Uji pratinjau tautan di <https://www.opengraph.xyz> atau LinkedIn Post Inspector.
 - (Opsional) Domain sendiri: di proyek Cloudflare Pages → **Custom domains** → **Set up a custom domain**.
+
+## Playbooks (`/playbooks/`)
+
+Rak berisi 12 playbook interaktif. File asli ada di `C:\Claude ai\playbook`; salinannya di `playbooks/files/`.
+Setelah mengubah playbook, jalankan ulang (butuh `beautifulsoup4`):
+
+```
+python playbooks/sinkron.py
+```
+
+Skrip ini menyalin ulang file, menambah pembantu buka-bab pada playbook berbasis lipatan, dan menulis ulang kartu serta daftar materi di `playbooks/index.html`.

@@ -1396,3 +1396,15 @@ button { font: inherit; color: inherit; }
   .stack__item { position: static; }
   .motto__line, .portrait__panel, .portrait__img { transform: none; }
 }
+
+/* Link from the Lab to the playbook shelf */
+.lab__shelf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.lab__shelf-link span[aria-hidden] { transition: transform 0.3s var(--ease-out); }
+.lab__shelf-link:hover span[aria-hidden] { transform: translateX(4px); }

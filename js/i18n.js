@@ -79,6 +79,7 @@ window.I18N = {
       "nav.about": "Tentang",
       "nav.journey": "Perjalanan",
       "nav.lab": "Lab",
+      "nav.playbooks": "Playbook",
       "nav.skills": "Keahlian",
       "nav.contact": "Kontak",
 
@@ -148,6 +149,7 @@ window.I18N = {
       "lab.eyebrow": "Lab",
       "lab.title": "AI, data &amp;<br>riset pasar.",
       "lab.lead": "Proyek tempat saya menguji sejauh mana AI dan otomasi bisa membantu pekerjaan bisnis sehari-hari. Pilih kartu untuk membaca cerita lengkapnya.",
+      "lab.playbooks": "Baca 12 playbook gratis saya",
       "lab.filters": "Saring proyek berdasarkan kategori",
 
       /* Skills */
