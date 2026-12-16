@@ -44,7 +44,7 @@ function start() {
   const ambient = new THREE.AmbientLight(0xffffff, 1.6);
   const key = new THREE.DirectionalLight(0xffffff, 2.2);
   key.position.set(-4, 6, 8);
-  const rim = new THREE.PointLight(0x60a5fa, 18, 30, 1.6);
+  const rim = new THREE.PointLight(0xe6dcc0, 18, 30, 1.6);
   rim.position.set(3, -2, 4);
   scene.add(ambient, key, rim);
 
@@ -88,9 +88,12 @@ function start() {
     "Berpikir Kritis", "Leader & Speaker", "Finance", "Akuntansi & Pajak",
     "Administrasi Bisnis", "Manajemen SDM", "Manajemen Operasi", "Matematika Kerja"
   ];
+  // Four finishes, like the Nataraga plates: charcoal, slate, champagne, ivory
   const COVERS = [
-    ["#1D4475", "#0F2A4A"], ["#2563EB", "#1E3A8A"], ["#0F2A4A", "#0A1E37"],
-    ["#3B82F6", "#1D4ED8"], ["#1E3A8A", "#0F2A4A"], ["#0B3B6F", "#061F3D"]
+    { bg: ["#3A3D45", "#22242A"], ink: "#EFEDE6", sub: "rgba(201,194,174,0.95)", rule: "#C9C2AE", edge: "#1C1E23" },
+    { bg: ["#7C8085", "#5C6065"], ink: "#F4F2EC", sub: "rgba(239,237,230,0.85)", rule: "#E1DBCA", edge: "#4A4D52" },
+    { bg: ["#D6CFBC", "#B8B09A"], ink: "#2B2E36", sub: "rgba(43,46,54,0.7)", rule: "#2B2E36", edge: "#9E967F" },
+    { bg: ["#F7F5EF", "#E0DDD3"], ink: "#2B2E36", sub: "rgba(43,46,54,0.6)", rule: "#A0946F", edge: "#C9C5B8" }
   ];
   // Where each book floats, in portrait units: u across the panel width, v down its height, z depth (behind = negative)
   const SPOTS = [
@@ -117,7 +120,8 @@ function start() {
     c.width = 360;
     c.height = 500;
     const g = c.getContext("2d");
-    const [a, b] = COVERS[i % COVERS.length];
+    const cv = COVERS[i % COVERS.length];
+    const [a, b] = cv.bg;
     const grad = g.createLinearGradient(0, 0, 360, 500);
     grad.addColorStop(0, a);
     grad.addColorStop(1, b);
@@ -125,29 +129,29 @@ function start() {
     g.fillRect(0, 0, 360, 500);
     // soft light in the corner, like the portrait panel
     const shine = g.createRadialGradient(300, 40, 0, 300, 40, 260);
-    shine.addColorStop(0, "rgba(147,197,253,0.45)");
-    shine.addColorStop(1, "rgba(147,197,253,0)");
+    shine.addColorStop(0, "rgba(255,255,255,0.22)");
+    shine.addColorStop(1, "rgba(255,255,255,0)");
     g.fillStyle = shine;
     g.fillRect(0, 0, 360, 500);
     // spine shadow
-    g.fillStyle = "rgba(0,0,0,0.22)";
+    g.fillStyle = "rgba(0,0,0,0.18)";
     g.fillRect(0, 0, 16, 500);
 
-    g.fillStyle = "rgba(191,219,254,0.9)";
-    g.font = "700 22px Inter, system-ui, sans-serif";
+    g.fillStyle = cv.sub;
+    g.font = "700 24px Barlow, system-ui, sans-serif";
     g.fillText("PLAYBOOK", 40, 64);
     g.font = "600 22px ui-monospace, Consolas, monospace";
     g.fillText(String(i + 1).padStart(2, "0"), 280, 64);
 
-    g.fillStyle = "#FFFFFF";
-    g.font = "800 48px Inter, system-ui, sans-serif";
+    g.fillStyle = cv.ink;
+    g.font = "800 52px Barlow, system-ui, sans-serif";
     const lines = wrap(g, TITLES[i], 290);
     lines.forEach((l, n) => g.fillText(l, 40, 300 - (lines.length - 1) * 54 + n * 54));
 
-    g.fillStyle = "rgba(96,165,250,0.95)";
+    g.fillStyle = cv.rule;
     g.fillRect(40, 370, 64, 6);
-    g.fillStyle = "rgba(255,255,255,0.7)";
-    g.font = "600 22px Inter, system-ui, sans-serif";
+    g.fillStyle = cv.sub;
+    g.font = "600 24px Barlow, system-ui, sans-serif";
     g.fillText("Naufal Kaffah", 40, 440);
 
     const t = new THREE.CanvasTexture(c);
@@ -163,7 +167,7 @@ function start() {
     const g = c.getContext("2d");
     g.fillStyle = "#F4F1EA";
     g.fillRect(0, 0, 64, 64);
-    g.fillStyle = "rgba(15,42,74,0.12)";
+    g.fillStyle = "rgba(43,46,54,0.12)";
     for (let y = 2; y < 64; y += 4) g.fillRect(0, y, 64, 1);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -177,9 +181,10 @@ function start() {
 
   function buildBooks() {
     TITLES.forEach((title, i) => {
-      const [a] = COVERS[i % COVERS.length];
+      const cv = COVERS[i % COVERS.length];
+      const a = cv.bg[0];
       const side = new THREE.MeshStandardMaterial({ map: pages, roughness: 0.9 });
-      const spine = new THREE.MeshStandardMaterial({ color: new THREE.Color(a).multiplyScalar(0.75), roughness: 0.55 });
+      const spine = new THREE.MeshStandardMaterial({ color: new THREE.Color(cv.edge), roughness: 0.55 });
       const front = new THREE.MeshStandardMaterial({ map: coverTexture(i), roughness: 0.45, metalness: 0.05 });
       const back = new THREE.MeshStandardMaterial({ color: new THREE.Color(a), roughness: 0.6 });
       // BoxGeometry faces: +x, -x, +y, -y, +z (cover), -z (back)
@@ -304,10 +309,10 @@ function start() {
   /* ---------- Theme ---------- */
   function applyTheme() {
     const dark = root.getAttribute("data-theme") === "dark";
-    nodeMat.color.set(dark ? 0x60a5fa : 0x2563eb);
-    hubMat.color.set(dark ? 0x93c5fd : 0x2563eb);
-    pulseMat.color.set(dark ? 0xbfdbfe : 0x3b82f6);
-    lineMat.color.set(dark ? 0x93b4e8 : 0x0f2a4a);
+    nodeMat.color.set(dark ? 0xc9c2ae : 0x8a7b55);
+    hubMat.color.set(dark ? 0xefede6 : 0x2b2e36);
+    pulseMat.color.set(dark ? 0xe1dbca : 0xa0946f);
+    lineMat.color.set(dark ? 0xc9c2ae : 0x2b2e36);
     lineMat.opacity = dark ? 0.22 : 0.13;
     nodeMat.opacity = dark ? 0.9 : 0.75;
     hubMat.opacity = dark ? 0.95 : 0.8;
@@ -452,7 +457,7 @@ function start() {
 
   /* ---------- Go ---------- */
   const fontsReady = document.fonts && document.fonts.load
-    ? Promise.all([document.fonts.load("800 48px Inter"), document.fonts.load("700 22px Inter")]).catch(() => {})
+    ? Promise.all([document.fonts.load("800 52px Barlow"), document.fonts.load("700 24px Barlow"), document.fonts.load("600 24px Barlow")]).catch(() => {})
     : Promise.resolve();
   fontsReady.then(() => {
     buildBooks();

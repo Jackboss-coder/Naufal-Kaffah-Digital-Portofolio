@@ -308,16 +308,20 @@ def tulis_beranda():
     """Kartu playbook di halaman utama portofolio (bagian #playbooks) dan teks Indonesianya."""
     akar = Path(__file__).resolve().parent.parent
     # Warna sampul tiap buku (sama dengan adegan 3D di hero)
-    warna = [("#1D4475", "#0F2A4A"), ("#2563EB", "#1E3A8A"), ("#0F2A4A", "#0A1E37"),
-             ("#3B82F6", "#1D4ED8"), ("#1E3A8A", "#0F2A4A"), ("#0B3B6F", "#061F3D")]
+    # Empat warna seperti pelat sakelar Nataraga: arang, slate, sampanye, gading
+    # (latar terang, latar gelap, tinta, tinta kecil, garis, punggung)
+    warna = [("#3A3D45", "#22242A", "#EFEDE6", "rgba(201,194,174,0.95)", "#C9C2AE", "#1C1E23"),
+             ("#7C8085", "#5C6065", "#F4F2EC", "rgba(239,237,230,0.85)", "#E1DBCA", "#4A4D52"),
+             ("#D6CFBC", "#B8B09A", "#2B2E36", "rgba(43,46,54,0.72)", "#2B2E36", "#9E967F"),
+             ("#F7F5EF", "#E0DDD3", "#2B2E36", "rgba(43,46,54,0.62)", "#A0946F", "#C9C5B8")]
     kartu, semua = [], 0
     for n, slug in enumerate(KARTU, 1):
         judul, d_id, d_en = KARTU[slug]
         (utama, kunci), total = RINGKAS[slug]
         semua += total
-        c1, c2 = warna[(n - 1) % len(warna)]
+        c1, c2, tinta, kecil, garis, punggung = warna[(n - 1) % len(warna)]
         kartu.append(
-            f'          <li class="book" style="--i:{n - 1};--c1:{c1};--c2:{c2}">\n'
+            f'          <li class="book" style="--i:{n - 1};--c1:{c1};--c2:{c2};--ink:{tinta};--sub:{kecil};--rule:{garis};--edge:{punggung}">\n'
             f'            <a class="book__link" href="playbooks/files/{slug}.html" target="_blank" rel="noopener">\n'
             f'              <span class="book__3d" aria-hidden="true">\n'
             f'                <span class="book__face book__cover"><span class="book__kicker">PLAYBOOK <i>{n:02d}</i></span>'
