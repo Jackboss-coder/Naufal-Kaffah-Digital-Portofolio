@@ -154,7 +154,7 @@ window.I18N = {
       "works.eyebrow": "Playbook saya",
       "works.title": "Dua belas playbook,<br>karya saya sendiri.",
       "works.lead": "Panduan interaktif yang saya tulis dalam Bahasa Indonesia, dari marketing dan finance sampai HR dan operasi. Semuanya bisa dibuka di HP dan gratis dibaca.",
-      "works.all": "Lihat semua <b class=\"works__total\">415</b> materi",
+      "works.all": "Lihat semua <b class=\"works__total\">508</b> materi",
       "works.open": "Buka",
       "works.hint": "Arahkan ke sebuah buku untuk melihat isinya. Pilih untuk membuka.",
       // KARYA:MULAI (ditulis oleh playbooks/sinkron.py)
@@ -165,6 +165,7 @@ window.I18N = {
       "works.d.berpikir-kritis": "Cara berpikir konsultan: MECE, pohon masalah, bias, dan memo satu halaman, dengan kasus latihan.",
       "works.d.leader-speaker": "Public speaking dan kepemimpinan, dengan alat latihan, diagnosa, dan program praktik 90 hari.",
       "works.d.finance": "Sepuluh level dari mindset uang dan keuangan pribadi sampai valuasi, financial modeling, dan karier.",
+      "works.d.makro-mikro-ekonomi": "Sepuluh level dari pasar dan harga sampai teori permainan, kebijakan moneter, krisis, dan penerapan bisnis, dengan 17 alat hitung.",
       "works.d.akuntansi-pajak": "Dari jurnal pertama sampai Brevet A dan B: SAK, laporan keuangan, PPh, PPN, dan Coretax.",
       "works.d.administrasi-bisnis": "Menjalankan usaha di Indonesia: legalitas, SOP, kas, pajak, kontrak, dan kearsipan, dengan Pusat Diagnosa.",
       "works.d.hr": "Rekrutmen, kinerja, payroll dan BPJS, hukum ketenagakerjaan, dan HR analytics, dengan Pusat Diagnosa.",

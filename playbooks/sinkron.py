@@ -26,6 +26,7 @@ PLAYBOOK = {
     "berpikir-kritis": ("Playbook-Berpikir-Kritis.html", True),
     "digital-marketing": ("Playbook-Digital-Marketing.html", False),
     "finance": ("Playbook-Finance.html", False),
+    "makro-mikro-ekonomi": ("Playbook-Makro-Mikro-Ekonomi.html", False),
     "leader-speaker": ("Playbook-Leader-Speaker.html", False),
     "matematika-dunia-kerja": ("Playbook-Matematika-Dunia-Kerja.html", True),
     "psikologi-digital": ("Playbook-Psikologi-Digital.html", False),
@@ -83,6 +84,9 @@ KARTU = {
     "finance": ("Finance",
         "Sepuluh level dari mindset uang dan keuangan pribadi sampai valuasi, financial modeling, dan karier.",
         "Ten levels from money mindset and personal finance to valuation, financial modelling and careers."),
+    "makro-mikro-ekonomi": ("Makro & Mikro Ekonomi",
+        "Sepuluh level dari pasar dan harga sampai teori permainan, kebijakan moneter, krisis, dan penerapan bisnis, dengan 17 alat hitung.",
+        "Ten levels from markets and prices to game theory, monetary policy, crises and business applications, with 17 calculators."),
     "akuntansi-pajak": ("Akuntansi & Pajak",
         "Dari jurnal pertama sampai Brevet A dan B: SAK, laporan keuangan, PPh, PPN, dan Coretax.",
         "From the first journal entry to Brevet A and B: Indonesian GAAP, statements, income tax, VAT and Coretax."),
@@ -165,7 +169,7 @@ def materi(slug, soup):
         for i, t in (("gl", "Glosarium A-Z"), ("cap", "Capstone Project"),
                      ("templat", "Template & Checklist"), ("alat", "Alat hitung")):
             tambah("lampiran", "", t, i)
-    elif slug == "finance":
+    elif slug in ("finance", "makro-mikro-ekonomi"):
         level = {str(n): soup.find(id=f"sisi-level-{n}") for n in range(10)}
         for e in _halaman(soup, "section", "hal"):
             i = e["id"]
