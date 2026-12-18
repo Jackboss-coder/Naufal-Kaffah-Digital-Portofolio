@@ -98,7 +98,7 @@ window.I18N = {
 
       /* About */
       "about.eyebrow": "Tentang",
-      "about.text": "Saya Naufal, lulusan Sarjana Manajemen yang empat tahun mengajar, lalu bekerja di bidang sales, quality control, dan business development. Saya membangun agent Claude Code yang mengambil alih pekerjaan berulang. Saya mengembangkan bisnis, menjaganya tetap berjalan, dan mengotomatiskan hal yang memperlambatnya.\n\nSaya tertarik membangun dan bermitra dalam usaha di bidang agribisnis, rantai pasok, dan pangan, tempat koordinasi yang lebih baik, produk yang lebih segar, dan operasi yang lebih cerdas bisa membawa perubahan nyata dari ladang hingga ke meja makan.",
+      "about.text": "Saya Naufal, lulusan Sarjana Manajemen yang empat tahun mengajar, lalu bekerja di bidang sales, quality control, dan business development. Saya membangun agent Claude Code yang mengambil alih pekerjaan berulang. Saya mengembangkan bisnis, menjaganya tetap berjalan, dan mengotomatiskan hal yang memperlambatnya.\n\nSaya ingin membangun atau bermitra dalam usaha agribisnis, rantai pasok, dan pangan. Di bidang ini, koordinasi antara petani, pemasok, dan pembeli menentukan seberapa segar pangan sampai di meja makan.",
       "stats.label": "Sorotan",
       "stats.years": "Tahun pengalaman kerja",
       "stats.roles": "Peran berbeda",
@@ -109,7 +109,7 @@ window.I18N = {
       /* Journey */
       "journey.eyebrow": "Perjalanan",
       "journey.title": "Dari ruang kelas<br>ke dunia bisnis.",
-      "journey.lead": "Lima peran, satu arah. Setiap perhentian menambah keahlian yang masih saya pakai hingga kini.",
+      "journey.lead": "Lima peran sejak 2021. Masing-masing mengajarkan sesuatu yang masih saya pakai di tempat kerja.",
       "j1.logo": "Logo Sari Roti (PT Nippon Indosari Corpindo)",
       "j1.text": "Menjual 30+ produk per hari dan konsisten memenuhi target penjualan harian, menjaga ketersediaan produk di toko ritel, serta berkoordinasi dengan pelanggan dan tim distribusi.",
       "j1.carry": "<span>Bekal yang dibawa</span> Target · Pelanggan · Distribusi",
@@ -137,12 +137,12 @@ window.I18N = {
       "j6.logo": "Logo PT Citra Karsa Dinamika",
       "j6.date": "Jul 2026 – Sekarang",
       "j6.p1": "Menginput data marketing setiap bulan dan membuat dashboard visualisasi data.",
-      "j6.p2": "Mengarsipkan dan mengirim dokumen marketing tepat waktu serta mengoordinasikan dukungan administrasi untuk tim marketing, sehingga setiap berkas mudah dilacak dan setiap permintaan cepat ditangani.",
+      "j6.p2": "Mengarsipkan dan mengirim dokumen marketing tepat waktu agar setiap berkas mudah dilacak, serta menangani permintaan administrasi dari tim marketing.",
       "j6.carry": "<span>Bekal yang dibawa</span> Data · Dokumen · Koordinasi",
       "j7.node": "Lanjut",
       "j7.date": "Perhentian berikutnya",
       "j7.role": "Business Development, di tim Anda.",
-      "j7.text": "Membawa semua bekal di atas ke posisi Business Development atau staf, tempat saya bisa mengembangkan bisnis dan menjaganya tetap berjalan.",
+      "j7.text": "Saya mencari posisi Business Development atau staf, tempat semua bekal ini bisa saya pakai untuk mengembangkan bisnis dan menjaganya tetap berjalan.",
       "j7.cta": "Mari berbincang",
 
       /* Lab */
@@ -225,7 +225,7 @@ window.I18N = {
       /* Contact & footer */
       "contact.eyebrow": "Kontak",
       "contact.title": "Mari tumbuh<br>bersama.",
-      "contact.lead": "Terbuka untuk koneksi, obrolan, dan kemitraan baru.",
+      "contact.lead": "Terbuka untuk koneksi dan kemitraan baru, atau sekadar ngobrol.",
       "footer.motto": "Kembangkan. Jalankan. Otomatiskan.",
       "modal.close": "Tutup detail proyek"
     }

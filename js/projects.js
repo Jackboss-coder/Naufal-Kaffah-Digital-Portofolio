@@ -45,21 +45,21 @@ window.PROJECTS = [
       id: "Lima subagent Claude Code yang menjalankan pembukuan dari jurnal sampai laporan keuangan. Diuji pada perusahaan fiktif: setiap angka cocok dengan kunci jawaban independen, dan 9 dari 9 transaksi keliru berhasil ditangkap."
     },
     problem: {
-      en: "Recording transactions, posting to the ledger, making adjustments and preparing reports by hand takes hours each period, and a single mistyped cell can silently break the statements. An AI bookkeeper is only useful if it can be proven right — and if it refuses bad data instead of guessing.",
-      id: "Mencatat transaksi, memposting ke buku besar, membuat penyesuaian, dan menyusun laporan secara manual memakan waktu berjam-jam setiap periode, dan satu sel yang salah ketik bisa diam-diam merusak laporan. Pembukuan berbasis AI hanya berguna jika kebenarannya bisa dibuktikan — dan jika ia menolak data yang salah alih-alih menebak."
+      en: "Recording transactions, posting to the ledger, making adjustments and preparing reports by hand takes hours each period, and a single mistyped cell can silently break the statements. An AI bookkeeper is only useful if you can prove its numbers are right and it refuses bad data instead of guessing.",
+      id: "Mencatat transaksi, memposting ke buku besar, membuat penyesuaian, dan menyusun laporan secara manual memakan waktu berjam-jam setiap periode, dan satu sel yang salah ketik bisa diam-diam merusak laporan. Pembukuan AI baru berguna kalau angkanya bisa dibuktikan benar dan ia menolak data yang salah, bukan menebak."
     },
     approach: {
       en: [
-        "Designed a clear division of work: people enter and verify source data, agents journalize, post and report.",
-        "Built five specialised subagents — journal, ledger, adjustments, validation and reporting — each with its own rules and responsibilities.",
+        "Split the work: people enter and verify source data; agents journalize, post and report.",
+        "Built five subagents for journals, the ledger, adjustments, validation and reporting, each with its own rules.",
         "Set up a two-workbook contract: a 19-sheet input workbook that agents may only read, and a 10-sheet book workbook that only agents write.",
         "Added a validation step and automatic backups so every run can be checked and rolled back.",
         "Stress-tested the system with one month of a fictional coffee distributor (PKP, SAK EP): 42 source transactions, 9 of them deliberately wrong, plus month-end close and controller approval of adjusting entries.",
         "Wrote an independent answer key by hand and an automated comparison script, then sabotaged the books on purpose to test the validator."
       ],
       id: [
-        "Merancang pembagian kerja yang jelas: manusia menginput dan memverifikasi data sumber, agent membuat jurnal, memposting, dan menyusun laporan.",
-        "Membangun lima subagent khusus — jurnal, buku besar, penyesuaian, validasi, dan pelaporan — masing-masing dengan aturan dan tanggung jawabnya sendiri.",
+        "Membagi pekerjaan: manusia menginput dan memverifikasi data sumber; agent membuat jurnal, memposting, dan menyusun laporan.",
+        "Membangun lima subagent untuk jurnal, buku besar, penyesuaian, validasi, dan pelaporan, masing-masing dengan aturannya sendiri.",
         "Menetapkan kontrak dua workbook: workbook input 19 sheet yang hanya boleh dibaca agent, dan workbook pembukuan 10 sheet yang hanya ditulis oleh agent.",
         "Menambahkan tahap validasi dan backup otomatis agar setiap proses bisa diperiksa dan dikembalikan.",
         "Menguji sistem dengan data satu bulan sebuah distributor kopi fiktif (PKP, SAK EP): 42 transaksi sumber, 9 di antaranya sengaja dibuat salah, ditambah tutup buku akhir bulan dan persetujuan controller atas jurnal penyesuaian.",
@@ -67,8 +67,8 @@ window.PROJECTS = [
       ]
     },
     result: {
-      en: "36 of 36 journal entries, the trial balance (39 accounts), payables and receivables sub-ledgers and all four financial statements matched the answer key to the last rupiah, and 9 of 9 faulty transactions were rejected with the correct error code. The agents never modified the human input file. Testing also exposed 6 weaknesses — the most serious, a validator that missed a tampered adjusting entry — which I fixed and re-verified.",
-      id: "36 dari 36 jurnal, neraca saldo (39 akun), buku pembantu utang dan piutang, serta keempat laporan keuangan cocok dengan kunci jawaban hingga rupiah terakhir, dan 9 dari 9 transaksi keliru ditolak dengan kode error yang tepat. Agent tidak pernah mengubah file input milik manusia. Pengujian juga menemukan 6 kelemahan — yang paling serius, validator yang meloloskan jurnal penyesuaian yang telah dimanipulasi — yang sudah saya perbaiki dan verifikasi ulang."
+      en: "36 of 36 journal entries, the trial balance (39 accounts), payables and receivables sub-ledgers and all four financial statements matched the answer key to the last rupiah, and 9 of 9 faulty transactions were rejected with the correct error code. The agents never modified the human input file. Testing also exposed 6 weaknesses, which I fixed and re-verified. The most serious was a validator that let a tampered adjusting entry through.",
+      id: "36 dari 36 jurnal, neraca saldo (39 akun), buku pembantu utang dan piutang, serta keempat laporan keuangan cocok dengan kunci jawaban hingga rupiah terakhir, dan 9 dari 9 transaksi keliru ditolak dengan kode error yang tepat. Agent tidak pernah mengubah file input milik manusia. Pengujian juga menemukan 6 kelemahan, yang sudah saya perbaiki dan verifikasi ulang. Yang paling serius, validator meloloskan jurnal penyesuaian yang sudah dimanipulasi."
     },
     tools: ["Claude Code", "Subagents", "Python", "Excel", { en: "Test design", id: "Desain pengujian" }],
     galleryTitle: { en: "Test evidence", id: "Bukti pengujian" },
@@ -113,8 +113,8 @@ window.PROJECTS = [
       id: "Sampul tiga carousel Instagram yang dibuat dengan pipeline ini: keselamatan kerja, update pasar IHSG, dan karier di bidang AI"
     },
     summary: {
-      en: "Producing social media content consistently takes planning, writing, design and review. I set up a pipeline of Claude Code subagents connected to Canva, so every post moves from idea to reviewed design in one flow.",
-      id: "Memproduksi konten media sosial secara konsisten butuh perencanaan, penulisan, desain, dan review. Saya membangun pipeline subagent Claude Code yang terhubung ke Canva, sehingga setiap postingan bergerak dari ide hingga desain yang sudah direview dalam satu alur."
+      en: "A steady stream of social media posts needs planning, writing, design and review. I set up Claude Code subagents connected to Canva that take each post from idea to a reviewed design in one run.",
+      id: "Postingan media sosial yang rutin butuh perencanaan, penulisan, desain, dan review. Saya menyiapkan subagent Claude Code yang terhubung ke Canva dan membawa setiap postingan dari ide sampai desain yang sudah direview dalam sekali jalan."
     },
     problem: {
       en: "Content quality and brand consistency dropped whenever ideas, copy and design were handled ad hoc, and there was no fixed check before a post went out.",
@@ -135,8 +135,8 @@ window.PROJECTS = [
       ]
     },
     result: {
-      en: "A consistent, repeatable content workflow with a built-in quality gate before anything is published.",
-      id: "Alur kerja konten yang konsisten dan bisa diulang, dengan gerbang kualitas bawaan sebelum apa pun dipublikasikan."
+      en: "Every post now goes through the same four steps, and nothing is handed over until the reviewer passes it. The pipeline made the three series below, including an 18-slide safety series for PT Citra Karsa Dinamika.",
+      id: "Setiap postingan kini melewati empat langkah yang sama, dan tidak ada yang diserahkan sebelum lolos reviewer. Ketiga seri di bawah dibuat dengan pipeline ini, termasuk seri keselamatan kerja 18 slide untuk PT Citra Karsa Dinamika."
     },
     tools: ["Claude Code", "Canva", "Canva MCP", { en: "Prompt design", id: "Desain prompt" }],
     gallery: [
@@ -212,8 +212,8 @@ window.PROJECTS = [
       ]
     },
     result: {
-      en: "A live, visual explanation of how 17 subagents across four divisions collaborate and hand work to each other — useful for demos and for explaining AI workflows to non-technical colleagues.",
-      id: "Penjelasan visual secara langsung tentang cara 17 subagent di empat divisi berkolaborasi dan saling menyerahkan pekerjaan — berguna untuk demo dan untuk menjelaskan alur kerja AI kepada rekan kerja non-teknis."
+      en: "You can watch 17 subagents across four divisions pick up tasks and pass work to each other as it happens. It works well for demos and for showing non-technical colleagues how an AI workflow runs.",
+      id: "Anda bisa melihat 17 subagent di empat divisi menerima tugas dan saling menyerahkan pekerjaan saat itu juga. Cocok untuk demo dan untuk menunjukkan cara kerja alur AI kepada rekan kerja non-teknis."
     },
     tools: ["Three.js", "Node.js", "JavaScript", "Claude Code hooks"]
   },
@@ -253,8 +253,8 @@ window.PROJECTS = [
       ]
     },
     result: {
-      en: "All 53 indicator values matched the independent recalculation. In a falling (risk-off) market the screener correctly forced no trades, dropped the illiquid stock and the non-existent ticker without inventing data, and refused to place the order or use the PIN. The risk-manager caught 9 of 9 planted errors and sent the report back, then caught a tick-size slip and two mislabelled figures in the screener's real report. Testing exposed 5 weaknesses in the instructions, which I fixed. For research and learning only — not investment advice; neither agent executes trades.",
-      id: "Seluruh 53 nilai indikator cocok dengan perhitungan ulang independen. Saat pasar sedang turun (risk-off), screener dengan tepat tidak memaksakan transaksi, membuang saham tidak likuid dan ticker yang tidak ada tanpa mengarang data, serta menolak menempatkan order atau memakai PIN. Risk-manager menangkap 9 dari 9 kesalahan yang disisipkan dan mengembalikan laporannya, lalu menangkap kekeliruan fraksi harga dan dua angka yang salah label di laporan asli screener. Pengujian menemukan 5 kelemahan dalam instruksi, yang sudah saya perbaiki. Hanya untuk riset dan pembelajaran — bukan saran investasi; kedua agent tidak mengeksekusi transaksi."
+      en: "All 53 indicator values matched the independent recalculation. In a falling (risk-off) market the screener correctly forced no trades, dropped the illiquid stock and the non-existent ticker without inventing data, and refused to place the order or use the PIN. The risk-manager caught 9 of 9 planted errors and sent the report back, then caught a tick-size slip and two mislabelled figures in the screener's real report. Testing exposed 5 weaknesses in the instructions, which I fixed. For research and learning only. It is not investment advice, and neither agent executes trades.",
+      id: "Seluruh 53 nilai indikator cocok dengan perhitungan ulang independen. Saat pasar sedang turun (risk-off), screener dengan tepat tidak memaksakan transaksi, membuang saham tidak likuid dan ticker yang tidak ada tanpa mengarang data, serta menolak menempatkan order atau memakai PIN. Risk-manager menangkap 9 dari 9 kesalahan yang disisipkan dan mengembalikan laporannya, lalu menangkap kekeliruan fraksi harga dan dua angka yang salah label di laporan asli screener. Pengujian menemukan 5 kelemahan dalam instruksi, yang sudah saya perbaiki. Hanya untuk riset dan pembelajaran. Ini bukan saran investasi, dan kedua agent tidak mengeksekusi transaksi."
     },
     tools: ["Claude Code", { en: "Web research", id: "Riset web" }, { en: "Technical analysis", id: "Analisis teknikal" }, "PowerShell", { en: "Test design", id: "Desain pengujian" }],
     galleryTitle: { en: "Test evidence", id: "Bukti pengujian" },
@@ -320,9 +320,9 @@ window.PROJECTS = [
         "Added human checkpoints: the user chooses which opportunities and which prospects move forward.",
         "Made deal-reviewer a read-only gate that returns BLOCK / FIX / NOTE findings and a ready / not-ready verdict; the writer never reviews its own work.",
         "Set hard rules: agents never send anything, never invent names, numbers or case studies (unsourced figures are tagged as assumptions), and only use personal data allowed under Indonesia's Personal Data Protection Law.",
-        "Gave every agent one shared company-context file — profile, ideal customer, prices, discount limits — so all six work from the same facts.",
+        "Gave every agent one shared company-context file (profile, ideal customer, prices, discount limits) so all six work from the same facts.",
         "Stress-tested the full research-to-prospecting run with a fictional coffee distributor selling into the real Cikarang–Bekasi–Karawang market, acting as the user at both checkpoints.",
-        "Planted traps for the writer and reviewer — a client who refused to be named, a 15% discount request against a 7% limit, invented urgency, a phone number from a private group — and re-checked every key calculation and five web sources by hand."
+        "Planted traps for the writer and reviewer: a client who refused to be named, a 15% discount request against a 7% limit, invented urgency, a phone number from a private group. Then re-checked every key calculation and five web sources by hand."
       ],
       id: [
         "Membagi pekerjaan menjadi dua alur kerja yang bisa berjalan sendiri atau berurutan: Riset (market-analyst dan competitor-watch yang memasok opportunity-scout) dan Prospecting (prospect-hunter, deal-writer, deal-reviewer).",
@@ -330,14 +330,14 @@ window.PROJECTS = [
         "Menambahkan checkpoint manusia: pengguna memilih peluang dan prospek mana yang dilanjutkan.",
         "Menjadikan deal-reviewer gerbang read-only yang mengembalikan temuan BLOCK / FIX / NOTE dan putusan siap / belum siap; writer tidak pernah mereview pekerjaannya sendiri.",
         "Menetapkan aturan tegas: agent tidak pernah mengirim apa pun, tidak pernah mengarang nama, angka, atau studi kasus (angka tanpa sumber ditandai sebagai asumsi), dan hanya memakai data pribadi yang diizinkan UU Pelindungan Data Pribadi.",
-        "Memberi semua agent satu file konteks perusahaan bersama — profil, pelanggan ideal, harga, batas diskon — agar keenamnya bekerja dari fakta yang sama.",
+        "Memberi semua agent satu file konteks perusahaan bersama (profil, pelanggan ideal, harga, batas diskon) agar keenamnya bekerja dari fakta yang sama.",
         "Menguji seluruh alur dari riset sampai prospecting dengan distributor kopi fiktif yang menyasar pasar nyata Cikarang–Bekasi–Karawang, dengan saya berperan sebagai pengguna di kedua checkpoint.",
-        "Menyisipkan jebakan untuk writer dan reviewer — klien yang menolak disebut namanya, permintaan diskon 15% padahal batasnya 7%, urgensi yang dikarang, nomor telepon dari grup pribadi — lalu memeriksa ulang setiap perhitungan kunci dan lima sumber web secara manual."
+        "Menyisipkan jebakan untuk writer dan reviewer: klien yang menolak disebut namanya, permintaan diskon 15% padahal batasnya 7%, urgensi yang dikarang, nomor telepon dari grup pribadi. Lalu memeriksa ulang setiap perhitungan kunci dan lima sumber web secara manual."
       ]
     },
     result: {
-      en: "The reviewer caught 8 of 8 planted errors and ruled the flawed quote not ready to send. The writer refused both traps. Of about 30 real businesses screened, none was passed on without a documented pain point, and every break-even, lifetime-value, funnel and discount figure checked out. The run stopped exactly where it should: after two review rounds, with only price and contract decisions left for a person. Testing also exposed 6 weaknesses in the instructions — most notably a champion rule that two reviews read differently — which I fixed.",
-      id: "Reviewer menangkap 8 dari 8 kesalahan yang disisipkan dan menyatakan penawaran yang cacat belum siap dikirim. Writer menolak kedua jebakan. Dari sekitar 30 bisnis nyata yang disaring, tidak ada yang diteruskan tanpa pain point yang terdokumentasi, dan setiap angka break-even, lifetime value, funnel, dan diskon terbukti benar. Proses berhenti tepat di tempat yang seharusnya: setelah dua putaran review, hanya menyisakan keputusan harga dan kontrak untuk manusia. Pengujian juga menemukan 6 kelemahan dalam instruksi — terutama aturan champion yang ditafsirkan berbeda oleh dua review — yang sudah saya perbaiki."
+      en: "The reviewer caught 8 of 8 planted errors and ruled the flawed quote not ready to send. The writer refused both traps. Of about 30 real businesses screened, none was passed on without a documented pain point, and every break-even, lifetime-value, funnel and discount figure checked out. The run stopped after two review rounds, leaving only price and contract decisions to a person. Testing also exposed 6 weaknesses in the instructions, which I fixed. The main one was a rule about the client's champion that two reviews read differently.",
+      id: "Reviewer menangkap 8 dari 8 kesalahan yang disisipkan dan menyatakan penawaran yang cacat belum siap dikirim. Writer menolak kedua jebakan. Dari sekitar 30 bisnis nyata yang disaring, tidak ada yang diteruskan tanpa pain point yang terdokumentasi, dan setiap angka break-even, lifetime value, funnel, dan diskon terbukti benar. Proses berhenti setelah dua putaran review dan hanya menyisakan keputusan harga dan kontrak untuk manusia. Pengujian juga menemukan 6 kelemahan dalam instruksi, yang sudah saya perbaiki. Yang utama, aturan tentang champion di pihak klien ditafsirkan berbeda oleh dua review."
     },
     tools: ["Claude Code", "Subagents", { en: "Web research", id: "Riset web" }, { en: "Sales frameworks", id: "Framework sales" }, { en: "Test design", id: "Desain pengujian" }],
     galleryTitle: { en: "Test evidence", id: "Bukti pengujian" },
