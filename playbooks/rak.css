@@ -60,10 +60,6 @@
   overflow: hidden;
   transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.3s;
 }
-.pb__card::before {
-  content: ""; position: absolute; inset: 0 0 auto; height: 4px;
-  background: linear-gradient(90deg, var(--primary), var(--accent));
-}
 .pb__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
 
 .pb__head { display: grid; gap: 10px; padding: 24px 22px 18px; }

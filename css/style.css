@@ -143,9 +143,7 @@ button { font: inherit; color: inherit; }
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  display: block;
   margin-bottom: 16px;
   color: var(--accent);
   font-family: var(--font);
@@ -154,13 +152,6 @@ button { font: inherit; color: inherit; }
   letter-spacing: 0.32em;
   text-transform: uppercase;
 }
-.eyebrow::before {
-  content: "";
-  width: 28px;
-  height: 2px;
-  background: currentColor;
-}
-
 .big-title {
   color: var(--title);
   font-size: clamp(2.6rem, 1.2rem + 6vw, 6.25rem);
