@@ -122,7 +122,7 @@ window.I18N = {
       "j3.date": "Agu 2022 – Agu 2026 · Jalur paralel",
       "j3.role": "Sarjana Manajemen",
       "j3.org": "Fakultas Ekonomi dan Bisnis, Universitas Terbuka",
-      "j3.text": "Kuliah sambil bekerja. IPK 3,18 / 4,00. Anggota Divisi Medis, Mapala Universitas Terbuka.",
+      "j3.text": "Kuliah sambil bekerja. Anggota Divisi Medis, Mapala Universitas Terbuka.",
       "j3.carry": "<span>Bekal yang dibawa</span> Manajemen · Akuntansi · Disiplin",
       "j4.logo": "Logo Starion (PT Starion Wooin)",
       "j4.date": "Nov 2025 – Des 2025",
