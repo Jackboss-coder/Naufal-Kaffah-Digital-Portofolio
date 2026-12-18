@@ -46,7 +46,7 @@ python ..\portfolio-sumber\ubah-ke-webp.py assets\img\projects\gambar-baru.png
 ```
 
 File `.webp` muncul di sebelah file aslinya. Pakai nama `.webp` itu di `projects.js` / `index.html`, lalu naikkan `?v=...`.
-Gambar pratinjau tautan (`og-image.png`) **tetap PNG**, karena tidak semua aplikasi (WhatsApp, LinkedIn) membaca WebP.
+Gambar pratinjau tautan (`og-image.jpg`) **tetap JPG**, bukan WebP, karena tidak semua aplikasi (WhatsApp, LinkedIn) membaca WebP. Ukurannya dijaga di bawah ~300 KB agar WhatsApp mau menampilkannya.
 
 ## Menambah proyek baru
 
@@ -220,7 +220,7 @@ Cloudflare Pages otomatis membangun ulang situs dalam sekitar 1 menit.
 
 ## Playbooks (`/playbooks/`)
 
-Rak berisi 12 playbook interaktif. File asli ada di `C:\Claude ai\playbook`; salinannya di `playbooks/files/`.
+Rak berisi 13 playbook interaktif. File asli ada di `C:\Claude ai\playbook`; salinannya di `playbooks/files/`.
 Setelah mengubah playbook, jalankan ulang (butuh `beautifulsoup4`):
 
 ```

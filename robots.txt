@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://naufal-kaffah-digital-portofolio.nk02.workers.dev/sitemap.xml

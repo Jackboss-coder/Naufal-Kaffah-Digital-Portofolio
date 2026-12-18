@@ -360,6 +360,46 @@ def tulis_beranda():
     i18n.write_bytes(teks.encode("utf-8"))
     print(f"beranda: {len(KARTU)} kartu, {semua} materi")
 
+ANGKA_EN = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven",
+            "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen", "Twenty"]
+ANGKA_ID = ["Nol", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh",
+            "Sebelas", "Dua belas", "Tiga belas", "Empat belas", "Lima belas", "Enam belas", "Tujuh belas",
+            "Delapan belas", "Sembilan belas", "Dua puluh"]
+
+
+def tulis_jumlah():
+    """Tulis jumlah playbook dalam kata ("Thirteen playbooks", "Tiga belas playbook") di semua teks situs."""
+    n = len(KARTU)
+    if n >= len(ANGKA_EN):
+        raise SystemExit(f"jumlah playbook {n}: tambahkan kata angkanya di ANGKA_EN/ANGKA_ID")
+    en = "|".join(sorted(ANGKA_EN, key=len, reverse=True))
+    idn = "|".join(sorted(ANGKA_ID, key=len, reverse=True))
+    akar = Path(__file__).resolve().parent.parent
+    for f in (akar / "index.html", akar / "js" / "i18n.js", akar / "playbooks" / "index.html"):
+        teks = f.read_bytes().decode("utf-8")
+        baru = re.sub(rf"\b(?:{en})(?= (?:free, )?(?:interactive )?playbooks\b)", ANGKA_EN[n], teks)
+        baru = re.sub(rf"\b(?:{idn})(?= playbook\b)", ANGKA_ID[n], baru)
+        if baru != teks:
+            f.write_bytes(baru.encode("utf-8"))
+    print(f"jumlah: {ANGKA_EN[n]} / {ANGKA_ID[n]}")
+
+SITUS = "https://naufal-kaffah-digital-portofolio.nk02.workers.dev"
+
+
+def tulis_peta():
+    """sitemap.xml di akar situs: beranda, rak, dan tiap playbook (alamat tanpa .html, seperti yang disajikan Cloudflare)."""
+    import datetime
+    akar = Path(__file__).resolve().parent.parent
+    hari = datetime.date.today().isoformat()
+    alamat = [(f"{SITUS}/", "1.0"), (f"{SITUS}/playbooks/", "0.8")]
+    alamat += [(f"{SITUS}/playbooks/files/{slug}", "0.6") for slug in KARTU]
+    isi = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    isi += [f"  <url><loc>{u}</loc><lastmod>{hari}</lastmod><priority>{p}</priority></url>" for u, p in alamat]
+    isi.append("</urlset>")
+    (akar / "sitemap.xml").write_bytes(("\n".join(isi) + "\n").encode("utf-8"))
+    print(f"sitemap: {len(alamat)} alamat")
+
 
 def main():
     TUJUAN.mkdir(exist_ok=True)
@@ -374,6 +414,8 @@ def main():
         print(f"{slug:24} <- {nama}{'  (+pembantu bab)' if pembantu else ''}")
     tulis_rak()
     tulis_beranda()
+    tulis_jumlah()
+    tulis_peta()
 
 
 if __name__ == "__main__":

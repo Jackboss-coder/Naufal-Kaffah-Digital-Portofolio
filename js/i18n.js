@@ -152,7 +152,7 @@ window.I18N = {
       "lab.prev": "Proyek sebelumnya",
       "lab.next": "Proyek berikutnya",
       "works.eyebrow": "Playbook saya",
-      "works.title": "Dua belas playbook,<br>karya saya sendiri.",
+      "works.title": "Tiga belas playbook,<br>karya saya sendiri.",
       "works.lead": "Panduan interaktif yang saya tulis dalam Bahasa Indonesia, dari marketing dan finance sampai HR dan operasi. Semuanya bisa dibuka di HP dan gratis dibaca.",
       "works.all": "Lihat semua <b class=\"works__total\">508</b> materi",
       "works.open": "Buka",
