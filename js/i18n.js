@@ -98,7 +98,7 @@ window.I18N = {
 
       /* About */
       "about.eyebrow": "Tentang",
-      "about.text": "Saya Naufal, lulusan Sarjana Manajemen yang empat tahun mengajar, lalu bekerja di bidang sales, quality control, dan business development. Saya membangun agent Claude Code yang mengambil alih pekerjaan berulang. Saya mengembangkan bisnis, menjaganya tetap berjalan, dan mengotomatiskan hal yang memperlambatnya.\n\nSaya ingin membangun atau bermitra dalam usaha agribisnis, rantai pasok, dan pangan. Di bidang ini, koordinasi antara petani, pemasok, dan pembeli menentukan seberapa segar pangan sampai di meja makan.",
+      "about.text": "Halo, saya Naufal. Terima kasih sudah mampir.\n\nSaya empat tahun mengajar, lalu bekerja di sales, quality control, dan business development. Mengajar melatih saya menjelaskan sampai paham. Quality control melatih saya memeriksa detail lebih dulu. Kini saya juga membangun agent Claude Code untuk pekerjaan yang berulang.\n\nBergerak di agribisnis, rantai pasok, atau F&B? Ceritakan apa yang memperlambat Anda. Saya akan jujur soal bisa atau tidaknya membantu, dan yang sudah saya ambil, saya selesaikan.",
       "stats.label": "Sorotan",
       "stats.years": "Tahun pengalaman kerja",
       "stats.roles": "Peran berbeda",
