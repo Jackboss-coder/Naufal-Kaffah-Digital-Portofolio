@@ -7,6 +7,7 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .22' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.18 0 0 0 0 0.21 0.28 0 0 0 -0.098'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .9' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.18 0 0 0 0 0.21 0.168 0 0 0 -0.056'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --grain-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .22' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.93 0 0 0 0 0.9 0.17 0 0 0 -0.059'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .9' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.93 0 0 0 0 0.9 0.102 0 0 0 -0.034'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --bg: #EFEDE6;
+  --hero-veil: 239, 237, 230;
   --surface: #E6E3DA;
   --text: #2B2E36;
   --text-muted: #5E6166;
@@ -42,6 +43,7 @@
 :root[data-theme="dark"] {
   --grain: var(--grain-on-dark);
   --bg: #1C1E23;
+  --hero-veil: 28, 30, 35;
   --surface: #22252B;
   --text: #E9E6DD;
   --text-muted: #A4A6A9;
@@ -403,6 +405,22 @@ button { font: inherit; color: inherit; }
   position: relative;
   padding: 24px 0 72px;
   overflow: hidden;
+  /* Misty rice terraces at sunrise, a produce truck and a solar-roofed warehouse.
+     A thin veil sits on the left behind the headline; the right side stays open,
+     and the bottom fades into the page so About starts on plain linen. */
+  background:
+    linear-gradient(180deg, transparent 70%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(var(--hero-veil), 0.86) 0%, rgba(var(--hero-veil), 0.62) 38%, rgba(var(--hero-veil), 0.12) 70%, rgba(var(--hero-veil), 0) 100%),
+    url("../assets/bg/ladang.webp") center 60% / cover no-repeat,
+    var(--bg);
+}
+@media (max-width: 800px) {
+  .hero {
+    background:
+      linear-gradient(180deg, rgba(var(--hero-veil), 0.35) 0%, rgba(var(--hero-veil), 0.55) 45%, rgba(var(--hero-veil), 0.88) 75%, var(--bg) 100%),
+      url("../assets/bg/ladang-1200.webp") 62% 50% / cover no-repeat,
+      var(--bg);
+  }
 }
 
 .hero__grid {
@@ -1216,6 +1234,8 @@ button { font: inherit; color: inherit; }
   background:
     var(--grain-on-dark),
     radial-gradient(circle at 85% 0%, rgba(201, 194, 174, 0.3), transparent 40%),
+    linear-gradient(rgba(43, 46, 54, 0.84), rgba(31, 33, 39, 0.9)),
+    url("../assets/bg/ladang.webp") center 45% / cover no-repeat,
     var(--block);
   color: #E9E6DD;
 }
