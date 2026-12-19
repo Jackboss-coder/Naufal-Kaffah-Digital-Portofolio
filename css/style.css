@@ -3,6 +3,9 @@
    ========================================================================== */
 /* Nataraga palette: charcoal, slate, champagne and ivory, like the switch plates */
 :root {
+  /* Linen: a faint woven grain over every background (one 260px SVG tile, no image request) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .22' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.18 0 0 0 0 0.21 0.28 0 0 0 -0.098'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .9' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.18 0 0 0 0 0.21 0.168 0 0 0 -0.056'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --grain-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85 .22' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.93 0 0 0 0 0.9 0.17 0 0 0 -0.059'/%3E%3C/filter%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .9' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.93 0 0 0 0 0.9 0.102 0 0 0 -0.034'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --bg: #EFEDE6;
   --surface: #E6E3DA;
   --text: #2B2E36;
@@ -37,6 +40,7 @@
 }
 
 :root[data-theme="dark"] {
+  --grain: var(--grain-on-dark);
   --bg: #1C1E23;
   --surface: #22252B;
   --text: #E9E6DD;
@@ -77,7 +81,8 @@ body {
   font-size: 1rem;
   line-height: 1.65;
   color: var(--text);
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--grain);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -740,7 +745,9 @@ button { font: inherit; color: inherit; }
 /* ==========================================================================
    Journey — a road drawn by scrolling, with 3D stations
    ========================================================================== */
-.journey { background: var(--surface); overflow-x: clip; }
+/* Sections alternate ivory and warm stone, like chapters; the grain runs through both */
+.journey, .works { background-color: var(--surface); background-image: var(--grain); }
+.journey { overflow-x: clip; }
 
 .journey__map { position: relative; }
 .journey__svg {
@@ -1207,6 +1214,7 @@ button { font: inherit; color: inherit; }
 .contact {
   padding: 110px 0 120px;
   background:
+    var(--grain-on-dark),
     radial-gradient(circle at 85% 0%, rgba(201, 194, 174, 0.3), transparent 40%),
     var(--block);
   color: #E9E6DD;
