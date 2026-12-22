@@ -34,6 +34,7 @@ PLAYBOOK = {
     "administrasi-bisnis": ("playbook-administrasi-bisnis.html", True),
     "hr": ("playbook-hr.html", True),
     "manajemen-operasi": ("playbook-manajemen-operasi.html", False),
+    "ai": ("Playbook-AI.html", False),
 }
 
 PEMBANTU = """<script>/* Rak Playbook portofolio: buka langsung bab dari #id */
@@ -72,6 +73,9 @@ KARTU = {
     "psikologi-digital": ("Psikologi Digital",
         "Psikologi dasar, ekonomi perhatian, persuasi digital, dark patterns, dan kesejahteraan digital.",
         "Core psychology, the attention economy, digital persuasion, dark patterns and digital wellbeing."),
+    "ai": ("AI untuk Profesional",
+        "Dari cara kerja LLM dan istilah penting sampai prompting, AI agent, multi-agent, keamanan, dan regulasi, dengan 8 alat interaktif.",
+        "From how LLMs work and key terms to prompting, AI agents, multi-agent systems, security and regulation, with 8 interactive tools."),
     "strategi": ("Strategi Bisnis",
         "Strategi tingkat MBA untuk Indonesia: analisis industri, posisi bersaing, platform, dan eksekusi.",
         "MBA-level strategy for Indonesia: industry analysis, competitive position, platforms and execution."),
@@ -203,6 +207,17 @@ def materi(slug, soup):
                 tambah("topik", "", t, i)
             elif i in ("diagnosa", "satuan", "lembar"):
                 tambah("lainnya", "", t, i)
+    elif slug == "ai":
+        for e in _halaman(soup, "details", "hal"):
+            i = e["id"]
+            judul = re.sub(r"\s+", " ", e.find("summary").get_text(" ", strip=True))
+            m = re.match(r"^bab-(\d+)$", i)
+            if m:
+                tambah("bab", m.group(1), re.sub(r"^Bab \d+\.\s*", "", judul), i)
+            elif i.startswith("alat-"):
+                tambah("alat", "", judul, i)
+            elif i.startswith("lamp-"):
+                tambah("lampiran", "", judul, i)
     else:  # berpikir-kritis, strategi, administrasi-bisnis, hr
         for e in _halaman(soup, "details", "hal"):
             i = e["id"]
