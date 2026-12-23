@@ -35,6 +35,7 @@ PLAYBOOK = {
     "hr": ("playbook-hr.html", True),
     "manajemen-operasi": ("playbook-manajemen-operasi.html", False),
     "ai": ("Playbook-AI.html", False),
+    "psikotes": ("Playbook-Psikotes.html", False),
 }
 
 PEMBANTU = """<script>/* Rak Playbook portofolio: buka langsung bab dari #id */
@@ -76,6 +77,9 @@ KARTU = {
     "ai": ("AI untuk Profesional",
         "Dari cara kerja LLM dan istilah penting sampai prompting, AI agent, multi-agent, keamanan, dan regulasi, dengan 8 alat interaktif.",
         "From how LLMs work and key terms to prompting, AI agents, multi-agent systems, security and regulation, with 8 interactive tools."),
+    "psikotes": ("Psikotes",
+        "Persiapan tes CPNS, kedinasan, BUMN, dan perusahaan swasta: 1.167 soal dengan pembahasan, 5 simulasi berwaktu, Kraepelin digital, dan rencana belajar.",
+        "Prep for Indonesian civil service, state-owned and private company aptitude tests: 1,167 explained questions, 5 timed simulations, a digital Kraepelin test and study plans."),
     "strategi": ("Strategi Bisnis",
         "Strategi tingkat MBA untuk Indonesia: analisis industri, posisi bersaing, platform, dan eksekusi.",
         "MBA-level strategy for Indonesia: industry analysis, competitive position, platforms and execution."),
@@ -114,6 +118,7 @@ KELOMPOK = {
     "diagnosa": ("Diagnosa", "Diagnostics"), "lampiran": ("Lampiran", "Appendices"),
     "lainnya": ("Lainnya", "More"), "bidang": ("Bidang pekerjaan", "Fields of work"),
     "topik": ("Topik matematika", "Maths topics"),
+    "latihan": ("Latihan", "Practice sets"), "simulasi": ("Simulasi", "Timed simulations"),
 }
 
 
@@ -207,6 +212,22 @@ def materi(slug, soup):
                 tambah("topik", "", t, i)
             elif i in ("diagnosa", "satuan", "lembar"):
                 tambah("lainnya", "", t, i)
+    elif slug == "psikotes":
+        for e in _halaman(soup, "details", "hal"):
+            i = e["id"]
+            judul = re.sub(r"\s+", " ", e.find("summary").get_text(" ", strip=True))
+            m = re.match(r"^bab-(\d+)$", i)
+            if m:
+                tambah("bab", m.group(1), re.sub(r"^Bab \d+\.\s*", "", judul), i)
+            elif i.startswith("lat-"):
+                t = re.sub(r"^Latihan ", "", judul)
+                tambah("latihan", "", t[0].upper() + t[1:], i)
+            elif i.startswith("sim-"):
+                tambah("simulasi", "", re.sub(r"^Simulasi ", "", judul), i)
+            elif i.startswith("alat-") or i in ("diagnosa", "rencana"):
+                tambah("alat", "", "Diagnosa masalah" if i == "diagnosa" else judul, i)
+            elif i.startswith("lamp-"):
+                tambah("lampiran", "", judul, i)
     elif slug == "ai":
         for e in _halaman(soup, "details", "hal"):
             i = e["id"]
@@ -231,7 +252,7 @@ def materi(slug, soup):
                 tambah("alat", "", _teks(e), i)
             elif j.startswith("lampiran-") or j.startswith("lamp-"):
                 tambah("lampiran", "", _teks(e), i)
-    urutan = ["bab", "modul", "bidang", "topik", "diagnosa", "alat", "lampiran", "lainnya"]
+    urutan = ["bab", "modul", "bidang", "topik", "latihan", "simulasi", "diagnosa", "alat", "lampiran", "lainnya"]
     return sorted(g.items(), key=lambda kv: -1 if isinstance(kv[0], tuple) else urutan.index(kv[0]))
 
 
