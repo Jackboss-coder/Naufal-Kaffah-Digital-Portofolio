@@ -1778,14 +1778,47 @@ html:not(.scenes-on) .scenes { display: none; }
   background: rgba(31, 33, 39, 0.16);
 }
 .scenes-on .stop--next .stop__card { background: color-mix(in srgb, var(--card) 82%, transparent); }
-/* Every scene shows almost bare; a soft patch of page colour sits only behind
-   the text that has no card of its own */
-/* the patches share their section's layer, so none of them covers a neighbour's text */
+/* Every scene shows almost bare. Text without a card of its own sits on a pane of
+   frosted glass; in the night chapters (Lab, Contact) on a soft shadow instead.
+   Both share their section's layer, so none of them covers a neighbour's text */
 .scenes-on :is(.hero, .statement, .journey, .lab, .works, .skills, .contact) { isolation: isolate; }
 .scenes-on :is(.statement, .works, .contact) { overflow-x: clip; }
 .scenes-on :is(.statement, .contact) .eyebrow { position: relative; z-index: 1; }
-.scenes-on :is(.hero__copy, .hero__scroll, .statement__text, .stats, .orgs__label, .section__head, .lab3d__count, .verb, .apps, .skills .marquee + .container, .contact__title, .contact .lead, .contact__rows) { position: relative; }
-.scenes-on :is(.hero__copy, .hero__scroll, .statement__text, .stats, .orgs__label, .section__head, .lab3d__count, .verb, .apps, .skills .marquee + .container, .contact__title, .contact .lead, .contact__rows)::before {
+.scenes-on :where(.hero__copy, .statement__text, .stats, .orgs, .journey .section__head, .works .section__head, .skills .section__head, .verb, .apps, .skills .marquee + .container),
+.scenes-on :where(.lab .section__head, .lab3d__count, .contact__title, .contact .lead, .contact__rows) { position: relative; }
+.scenes-on :where(.hero__copy, .statement__text, .stats, .orgs, .journey .section__head, .works .section__head, .skills .section__head, .verb, .apps, .skills .marquee + .container)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -28px -32px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 26px;
+  background: linear-gradient(135deg, rgba(var(--hero-veil), var(--glass, 0.78)), rgba(var(--hero-veil), var(--glass-end, 0.68)));
+  box-shadow: 0 24px 60px -30px rgba(20, 22, 28, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  pointer-events: none;
+}
+:root.scenes-on[data-theme="dark"] :where(.hero__copy, .statement__text, .stats, .orgs, .journey .section__head, .works .section__head, .skills .section__head, .verb, .apps, .skills .marquee + .container)::before { --glass: 0.84; --glass-end: 0.76; border-color: rgba(255, 255, 255, 0.16); }
+/* a fading parent would switch the frosting off, so these slide in without fading */
+.scenes-on.js :where(.hero__copy, .statement__text, .stats, .orgs, .journey .section__head, .works .section__head, .skills .section__head, .verb, .apps, .skills .marquee + .container).reveal { opacity: 1; }
+.scenes-on .hero__copy::before { inset-block: -16px -24px; }
+.scenes-on .statement__text::before { top: -76px; }
+.scenes-on .statement__text { margin-bottom: 76px; }
+.scenes-on .orgs { margin-top: 76px; }
+.scenes-on .verb::before { inset: -14px -16px; }
+.scenes-on .skills .marquee + .container::before { inset-inline: 0; }
+.scenes-on .marquee {
+  border-block: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(var(--hero-veil), 0.66);
+}
+.scenes-on :is(.hero__copy, .section__head, .contact__title, .contact .lead) { width: fit-content; max-width: 100%; }
+@media (max-width: 899px) {
+  .scenes-on :where(.hero__copy, .statement__text, .stats, .orgs, .journey .section__head, .works .section__head, .skills .section__head, .verb, .apps, .skills .marquee + .container)::before { inset-inline: -10px; border-radius: 20px; }
+  .scenes-on .verb::before { inset-inline: -10px; }
+  .scenes-on .skills .marquee + .container::before { inset-inline: 6px; }
+}
+.scenes-on :where(.lab .section__head, .lab3d__count, .contact__title, .contact .lead, .contact__rows)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -1795,12 +1828,11 @@ html:not(.scenes-on) .scenes { display: none; }
   filter: blur(36px);
   pointer-events: none;
 }
-.scenes-on :is(.statement__text, .contact__title)::before { top: -110px; }
-.scenes-on :is(.orgs__label, .hero__scroll, .lab3d__count, .contact .lead)::before { inset: -20px -36px; filter: blur(16px); }
-.scenes-on .verb::before { inset: -30px -26px; border-radius: 50px; filter: blur(20px); }
-.scenes-on .skills .marquee + .container::before { inset: -56px -40px; }
-.scenes-on :is(.orgs__label, .section__head, .contact__title, .contact .lead) { width: fit-content; max-width: 100%; }
-.scenes-on .marquee { background: rgba(var(--hero-veil), 0.6); }
+.scenes-on .contact__title::before { top: -110px; }
+.scenes-on :is(.lab3d__count, .contact .lead)::before { inset: -20px -36px; filter: blur(16px); }
+.scenes-on .hero__scroll { color: #FFFFFF; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.8); }
+.scenes-on .hero__scroll-line { background: rgba(255, 255, 255, 0.55); }
+.scenes-on .hero__scroll-line::after { background: #FFFFFF; }
 .scenes-on :is(.statement .eyebrow, .journey .eyebrow, .works .eyebrow, .skills .eyebrow) { color: #3F381F; }
 :root.scenes-on[data-theme="dark"] :is(.statement .eyebrow, .journey .eyebrow, .works .eyebrow, .skills .eyebrow) { color: #EFE8D4; }
 /* small grey text needs more ink on top of a picture */
