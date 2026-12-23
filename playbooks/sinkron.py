@@ -78,8 +78,8 @@ KARTU = {
         "Dari cara kerja LLM dan istilah penting sampai prompting, AI agent, multi-agent, keamanan, dan regulasi, dengan 8 alat interaktif.",
         "From how LLMs work and key terms to prompting, AI agents, multi-agent systems, security and regulation, with 8 interactive tools."),
     "psikotes": ("Psikotes",
-        "Persiapan tes CPNS, kedinasan, BUMN, dan perusahaan swasta: 1.167 soal dengan pembahasan, 5 simulasi berwaktu, Kraepelin digital, dan rencana belajar.",
-        "Prep for Indonesian civil service, state-owned and private company aptitude tests: 1,167 explained questions, 5 timed simulations, a digital Kraepelin test and study plans."),
+        "Persiapan tes CPNS, kedinasan, BUMN, dan perusahaan swasta: bank 5.000 soal dengan pembahasan, 5 simulasi berwaktu, Kraepelin digital, dan rencana belajar.",
+        "Prep for Indonesian civil service, state-owned and private company aptitude tests: a bank of 5,000 explained questions, 5 timed simulations, a digital Kraepelin test and study plans."),
     "strategi": ("Strategi Bisnis",
         "Strategi tingkat MBA untuk Indonesia: analisis industri, posisi bersaing, platform, dan eksekusi.",
         "MBA-level strategy for Indonesia: industry analysis, competitive position, platforms and execution."),
@@ -224,7 +224,7 @@ def materi(slug, soup):
                 tambah("latihan", "", t[0].upper() + t[1:], i)
             elif i.startswith("sim-"):
                 tambah("simulasi", "", re.sub(r"^Simulasi ", "", judul), i)
-            elif i.startswith("alat-") or i in ("diagnosa", "rencana"):
+            elif i.startswith("alat-") or i in ("bank", "ulang", "diagnosa", "rencana"):
                 tambah("alat", "", "Diagnosa masalah" if i == "diagnosa" else judul, i)
             elif i.startswith("lamp-"):
                 tambah("lampiran", "", judul, i)
@@ -333,6 +333,7 @@ def tulis_rak():
     isi = "\n".join(bagian)
     teks = teks[: teks.index(a) + len(a)] + "\n" + isi + "\n" + teks[teks.index(b):]
     teks = re.sub(r'data-total-materi="\d*"', f'data-total-materi="{semua}"', teks)
+    teks = re.sub(r'<span><b>\d+</b> playbook</span>', f'<span><b>{len(KARTU)}</b> playbook</span>', teks)
     teks = re.sub(r'(<b class="rak__total">)\d*(</b>)', rf"\g<1>{semua}\g<2>", teks)
     halaman.write_bytes(teks.encode("utf-8"))
     print(f"rak: {len(KARTU)} playbook, {semua} materi")
