@@ -1511,6 +1511,39 @@ button { font: inherit; color: inherit; }
 .lab3d--on .stack__item:not(.is-front) .stack-card { cursor: pointer; }
 .lab3d--on .stack__item:not(.is-front) .stack-card__media img { transform: none; }
 
+/* Phones and tablets: the browser's own sideways swipe, one card at a time */
+.lab3d--swipe .filters { margin-bottom: 20px; }
+.lab3d--swipe .stack {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  margin-inline: -16px;
+  padding: 4px 16px 34px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.lab3d--swipe .stack::-webkit-scrollbar { display: none; }
+.lab3d--swipe .stack__item {
+  position: relative;
+  top: auto;
+  flex: 0 0 min(88%, 420px);
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.lab3d--swipe .stack-card {
+  height: 100%;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  box-shadow: 0 16px 28px -18px rgba(0, 0, 0, 0.8);
+  transform: none;
+  filter: none;
+  will-change: auto;
+}
+.lab3d--swipe .stack-card__media img { transform: none; }
+.lab3d--swipe .stack-card__badge { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
 .lab3d__nav { display: flex; align-items: center; justify-content: center; gap: 18px; }
 .lab3d__nav[hidden] { display: none; }
 .lab3d__count { min-width: 72px; color: var(--text-muted); font-family: var(--mono); font-size: 0.875rem; text-align: center; }

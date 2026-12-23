@@ -3,6 +3,8 @@
    place while the visitor scrolls, and each scroll step turns the ring to
    the next project. Buttons, arrow keys, swipes and clicks on a side card
    turn it too. Cards are built by main.js; this file only places them.
+   On phones and tablets the cards are a plain sideways swipe instead: the
+   browser moves them itself, so nothing shakes while scrolling.
    With reduced motion the cards stay a plain list.
    ========================================================================== */
 (function () {
@@ -18,6 +20,8 @@
   var prev = wrap.querySelector(".lab3d__prev");
   var next = wrap.querySelector(".lab3d__next");
   var count = wrap.querySelector(".lab3d__count");
+
+  if (window.matchMedia("(max-width: 899px), (pointer: coarse)").matches) { swipe(); return; }
 
   wrap.classList.add("lab3d--on");
   nav.hidden = false;
@@ -144,4 +148,46 @@
 
   collect();
   window.addEventListener("load", collect);
+
+  /* ---------- Phones and tablets: native sideways swipe ---------- */
+  function swipe() {
+    var cards = [], at = -1, tick = 0;
+    wrap.classList.add("lab3d--swipe");
+
+    function centre(li) { return li.offsetLeft - (ring.clientWidth - li.offsetWidth) / 2; }
+    function show() {
+      tick = 0;
+      var best = 0, gap = Infinity;
+      cards.forEach(function (li, i) {
+        var g = Math.abs(centre(li) - ring.scrollLeft);
+        if (g < gap) { gap = g; best = i; }
+      });
+      if (best === at) return;
+      at = best;
+      count.innerHTML = "<b>" + (at < 9 ? "0" : "") + (at + 1) + "</b> / " + (cards.length < 10 ? "0" : "") + cards.length;
+      prev.disabled = at <= 0;
+      next.disabled = at >= cards.length - 1;
+    }
+    function turn(by) {
+      var li = cards[Math.min(Math.max(at + by, 0), cards.length - 1)];
+      if (li) ring.scrollTo({ left: centre(li), behavior: "smooth" });
+    }
+    function fill() {
+      cards = Array.prototype.slice.call(ring.children).filter(function (li) { return !li.hidden; });
+      nav.hidden = cards.length < 2;
+      ring.scrollLeft = 0;
+      at = -1;
+      show();
+    }
+
+    ring.addEventListener("scroll", function () { if (!tick) tick = requestAnimationFrame(show); }, { passive: true });
+    prev.addEventListener("click", function () { turn(-1); });
+    next.addEventListener("click", function () { turn(1); });
+    var wait = 0;
+    new MutationObserver(function () {
+      cancelAnimationFrame(wait);
+      wait = requestAnimationFrame(fill);
+    }).observe(ring, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    fill();
+  }
 })();
