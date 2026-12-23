@@ -84,7 +84,7 @@ window.I18N = {
       "nav.contact": "Kontak",
 
       /* Hero */
-      "hero.status": "Terbuka untuk koneksi baru di agribisnis, rantai pasok &amp; pangan",
+      "hero.status": "Terbuka untuk koneksi baru di agribisnis, FMCG, rantai pasok &amp; F&amp;B",
       "motto.1": "Kembangkan.",
       "motto.2": "Jalankan.",
       "motto.3": "Otomatiskan.",
@@ -98,7 +98,7 @@ window.I18N = {
 
       /* About */
       "about.eyebrow": "Tentang",
-      "about.text": "Halo, saya Naufal. Terima kasih sudah mampir.\n\nSaya empat tahun mengajar, lalu bekerja di sales, quality control, dan business development. Mengajar melatih saya menjelaskan sampai paham. Quality control melatih saya memeriksa detail lebih dulu. Kini saya juga membangun agent Claude Code untuk pekerjaan yang berulang.\n\nBergerak di agribisnis, rantai pasok, atau F&B? Ceritakan apa yang memperlambat Anda. Saya akan jujur soal bisa atau tidaknya membantu, dan yang sudah saya ambil, saya selesaikan.",
+      "about.text": "Halo, saya Naufal. Terima kasih sudah mampir.\n\nSaya empat tahun mengajar, lalu bekerja di sales, quality control, dan business development. Mengajar melatih saya menjelaskan sampai paham. Quality control melatih saya memeriksa detail lebih dulu. Kini saya juga membangun agent Claude Code untuk pekerjaan yang berulang.\n\nBergerak di agribisnis, FMCG, rantai pasok, atau F&B? Ceritakan apa yang memperlambat Anda. Saya akan jujur soal bisa atau tidaknya membantu, dan yang sudah saya ambil, saya selesaikan.",
       "stats.label": "Sorotan",
       "stats.years": "Tahun pengalaman kerja",
       "stats.roles": "Peran berbeda",

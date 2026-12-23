@@ -700,7 +700,7 @@
 
   /* ---------- Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (n) {
-    n.textContent = String(new Date().getFullYear());
+    n.textContent = String(Math.max(2027, new Date().getFullYear()));
   });
 
   /* ---------- Language toggle (EN / ID), no reload ---------- */

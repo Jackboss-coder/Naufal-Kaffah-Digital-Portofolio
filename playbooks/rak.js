@@ -125,7 +125,7 @@
   if (input) input.addEventListener("input", search);
 
   var year = document.querySelector("[data-year]");
-  if (year) year.textContent = String(new Date().getFullYear());
+  if (year) year.textContent = String(Math.max(2027, new Date().getFullYear()));
 
   applyLang();
 })();
