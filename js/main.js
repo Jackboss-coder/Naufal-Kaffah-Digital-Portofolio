@@ -483,7 +483,6 @@
   var navSections = navLinks
     .map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); })
     .filter(Boolean);
-  var statementPin = document.querySelector(".statement__pin");
 
   function update() {
     var vh = window.innerHeight;
@@ -511,10 +510,10 @@
     // Hero parallax: 0 at the top, 1 once the hero has scrolled away
     if (hero) hero.style.setProperty("--hp", clamp(y / (hero.offsetHeight || vh), 0, 1).toFixed(3));
 
-    // Statement words fill in while the block is pinned
-    if (statementPin && statementWords.length) {
-      var r = statementPin.getBoundingClientRect();
-      var p = clamp((-r.top + vh * 0.25) / (r.height - vh * 0.6), 0, 1);
+    // Statement words fill in as the text enters from the bottom; the page never stops scrolling
+    if (statement && statementWords.length) {
+      var r = statement.getBoundingClientRect();
+      var p = clamp((vh * 0.98 - r.top) / (r.height + vh * 0.1), 0, 1);
       var n = statementWords.length;
       statementWords.forEach(function (w, i) {
         var o = clamp(p * (n + 6) - i, 0, 1);

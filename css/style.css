@@ -672,17 +672,8 @@ button { font: inherit; color: inherit; }
 /* ==========================================================================
    About statement — words fill in as you scroll
    ========================================================================== */
-.statement { position: relative; padding-bottom: 96px; }
-.statement__pin { height: 220vh; }
-.statement__sticky {
-  position: sticky;
-  top: var(--header-h);
-  display: flex;
-  align-items: center;
-  min-height: calc(100vh - var(--header-h));
-  min-height: calc(100svh - var(--header-h));
-  padding: 32px 0;
-}
+.statement { position: relative; padding: 96px 0; }
+@media (min-width: 900px) { .statement { padding: 140px 0 96px; } }
 .statement__text {
   /* A reading serif at a calmer size: the About text is a letter to the visitor, not a headline */
   max-width: 860px;
@@ -693,6 +684,7 @@ button { font: inherit; color: inherit; }
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: -0.005em;
+  margin-bottom: 72px;
 }
 .statement__text .w { opacity: var(--o, 0.14); transition: opacity 0.2s linear; }
 .statement__text .statement__break { display: block; height: 0.75em; }
@@ -1439,8 +1431,6 @@ button { font: inherit; color: inherit; }
   .js .reveal,
   .js .stop__card,
   .js .verb.reveal .verb__word { opacity: 1; transform: none; }
-  .statement__pin { height: auto; }
-  .statement__sticky { position: static; min-height: 0; padding: 96px 0 56px; }
   .statement__text .w { opacity: 1; }
   .stack__item { position: static; }
   .motto__line, .portrait__panel, .portrait__img { transform: none; }
