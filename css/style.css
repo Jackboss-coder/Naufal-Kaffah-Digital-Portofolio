@@ -646,8 +646,9 @@ button { font: inherit; color: inherit; }
 @media (max-width: 899px) {
   .hero__visual { order: -1; margin-top: 56px; }
   .portrait__tag { padding: 8px 12px; font-size: 0.8125rem; }
-  .portrait__tag--1 { left: -30%; }
-  .portrait__tag--2 { right: -32%; }
+  /* the portrait is centred: 50% - 50vw is the screen edge. Below the face, 16px clear of the edge */
+  .portrait__tag--1 { top: 60%; left: max(-30%, calc(50% - 50vw + 16px)); }
+  .portrait__tag--2 { top: 78%; right: max(-32%, calc(50% - 50vw + 16px)); }
   .portrait__tag--3 { display: none; }
 }
 
