@@ -405,20 +405,20 @@ button { font: inherit; color: inherit; }
   position: relative;
   padding: 24px 0 72px;
   overflow: hidden;
-  /* Misty rice terraces at sunrise, a produce truck and a solar-roofed warehouse.
+  /* Misty rice terraces at sunrise: the first frame of the scene js/scenes.js plays.
      A thin veil sits on the left behind the headline; the right side stays open,
      and the bottom fades into the page so About starts on plain linen. */
   background:
     linear-gradient(180deg, transparent 70%, var(--bg) 100%),
     linear-gradient(90deg, rgba(var(--hero-veil), 0.86) 0%, rgba(var(--hero-veil), 0.62) 38%, rgba(var(--hero-veil), 0.12) 70%, rgba(var(--hero-veil), 0) 100%),
-    url("../assets/bg/ladang.webp") center 60% / cover no-repeat,
+    url("../assets/bg/scenes/sawah/01.webp") 70% 50% / cover no-repeat,
     var(--bg);
 }
 @media (max-width: 800px) {
   .hero {
     background:
       linear-gradient(180deg, rgba(var(--hero-veil), 0.35) 0%, rgba(var(--hero-veil), 0.55) 45%, rgba(var(--hero-veil), 0.88) 75%, var(--bg) 100%),
-      url("../assets/bg/ladang-1200.webp") 62% 50% / cover no-repeat,
+      url("../assets/bg/scenes/sawah-hp.webp") 50% 50% / cover no-repeat,
       var(--bg);
   }
 }
@@ -1737,3 +1737,64 @@ button { font: inherit; color: inherit; }
 }
 .js .shelf.reveal { transform: none; }
 
+
+/* ==========================================================================
+   Changing backgrounds (js/scenes.js adds .scenes-on once a scene is ready)
+   ========================================================================== */
+.scenes {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.scenes canvas { display: block; width: 100%; height: 100%; }
+.scenes__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(var(--hero-veil), var(--side, 0)) 0%, rgba(var(--hero-veil), calc(var(--side, 0) * 0.8)) 40%, rgba(var(--hero-veil), 0) 72%),
+    rgba(var(--hero-veil), var(--veil, 0));
+}
+html:not(.scenes-on) .scenes { display: none; }
+.scenes-on .hero,
+.scenes-on .journey,
+.scenes-on .works { background: none; }
+.scenes-on .site-footer { position: relative; background: var(--grain) var(--bg); }
+/* The lab is a night chapter: dark tokens in both themes, over the desk scene */
+.scenes-on .lab {
+  --bg: #1C1E23;
+  --surface: #22252B;
+  --text: #E9E6DD;
+  --text-muted: #C2C3C4;
+  --primary: #C9C2AE;
+  --accent: #D8CFB4;
+  --on-primary: #1C1E23;
+  --border: #3A3D45;
+  --card: #2B2E36;
+  --title: #F1EFE8;
+  --accent-soft: rgba(201, 194, 174, 0.14);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -20px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.3), 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  color: var(--text);
+  background: linear-gradient(rgba(28, 30, 35, 0.72), rgba(28, 30, 35, 0.5) 900px);
+}
+.scenes-on .contact {
+  background:
+    var(--grain-on-dark),
+    linear-gradient(rgba(31, 33, 39, 0.62), rgba(31, 33, 39, 0.62));
+}
+.scenes-on .stop--next .stop__card { background: color-mix(in srgb, var(--card) 82%, transparent); }
+/* small grey text needs more ink on top of a picture */
+:root.scenes-on:not([data-theme="dark"]) :is(.hero, .statement, .journey, .works, .skills) { --text-muted: #44474D; --accent: #5F5434; }
+:root.scenes-on[data-theme="dark"] :is(.hero, .statement, .journey, .works, .skills) { --text-muted: #C2C3C4; }
+@media (max-width: 800px) {
+  .scenes__veil {
+    background:
+      linear-gradient(180deg, rgba(var(--hero-veil), calc(var(--side, 0) * 0.35)) 0%, rgba(var(--hero-veil), calc(var(--side, 0) * 0.7)) 45%, rgba(var(--hero-veil), var(--side, 0)) 80%),
+      rgba(var(--hero-veil), var(--veil, 0));
+  }
+}
+@media print { .scenes { display: none; } }
