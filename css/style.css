@@ -411,14 +411,14 @@ button { font: inherit; color: inherit; }
   background:
     linear-gradient(180deg, transparent 70%, var(--bg) 100%),
     linear-gradient(90deg, rgba(var(--hero-veil), 0.86) 0%, rgba(var(--hero-veil), 0.62) 38%, rgba(var(--hero-veil), 0.12) 70%, rgba(var(--hero-veil), 0) 100%),
-    url("../assets/bg/scenes/pelabuhan.webp") 70% 50% / cover no-repeat,
+    url("../assets/bg/scenes/pelabuhan.webp?v=2") 70% 50% / cover no-repeat,
     var(--bg);
 }
 @media (max-width: 800px) {
   .hero {
     background:
       linear-gradient(180deg, rgba(var(--hero-veil), 0.35) 0%, rgba(var(--hero-veil), 0.55) 45%, rgba(var(--hero-veil), 0.88) 75%, var(--bg) 100%),
-      url("../assets/bg/scenes/pelabuhan-hp.webp") 50% 50% / cover no-repeat,
+      url("../assets/bg/scenes/pelabuhan-hp.webp?v=2") 50% 50% / cover no-repeat,
       var(--bg);
   }
 }
@@ -1769,21 +1769,23 @@ html:not(.scenes-on) .scenes { display: none; }
   --accent-soft: rgba(201, 194, 174, 0.14);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -20px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.3), 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  --hero-veil: 28, 30, 35;
   color: var(--text);
-  background: linear-gradient(rgba(28, 30, 35, 0.72), rgba(28, 30, 35, 0.5) 900px);
+  background: rgba(28, 30, 35, 0.14);
 }
 .scenes-on .contact {
-  background:
-    var(--grain-on-dark),
-    linear-gradient(rgba(31, 33, 39, 0.62), rgba(31, 33, 39, 0.62));
+  --hero-veil: 31, 33, 39;
+  background: rgba(31, 33, 39, 0.16);
 }
 .scenes-on .stop--next .stop__card { background: color-mix(in srgb, var(--card) 82%, transparent); }
-/* About and Journey show their scene almost bare; a soft patch of page colour sits
-   only behind the text that has no card of its own */
-.scenes-on .statement { overflow-x: clip; }
-.scenes-on .statement .eyebrow { position: relative; z-index: 1; }
-.scenes-on :is(.statement__text, .stats, .orgs__label, .journey .section__head) { position: relative; isolation: isolate; }
-.scenes-on :is(.statement__text, .stats, .orgs__label, .journey .section__head)::before {
+/* Every scene shows almost bare; a soft patch of page colour sits only behind
+   the text that has no card of its own */
+/* the patches share their section's layer, so none of them covers a neighbour's text */
+.scenes-on :is(.hero, .statement, .journey, .lab, .works, .skills, .contact) { isolation: isolate; }
+.scenes-on :is(.statement, .works, .contact) { overflow-x: clip; }
+.scenes-on :is(.statement, .contact) .eyebrow { position: relative; z-index: 1; }
+.scenes-on :is(.hero__copy, .hero__scroll, .statement__text, .stats, .orgs__label, .section__head, .lab3d__count, .verb, .apps, .skills .marquee + .container, .contact__title, .contact .lead, .contact__rows) { position: relative; }
+.scenes-on :is(.hero__copy, .hero__scroll, .statement__text, .stats, .orgs__label, .section__head, .lab3d__count, .verb, .apps, .skills .marquee + .container, .contact__title, .contact .lead, .contact__rows)::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -1793,17 +1795,17 @@ html:not(.scenes-on) .scenes { display: none; }
   filter: blur(36px);
   pointer-events: none;
 }
-.scenes-on .statement__text::before { top: -110px; }
-.scenes-on :is(.statement .eyebrow, .journey .section__head .eyebrow) { color: #3F381F; }
-.scenes-on :is(.stat__label, .orgs__label, .journey .section__head p:not(.eyebrow)) { color: #33363C; }
-:root.scenes-on[data-theme="dark"] :is(.statement .eyebrow, .journey .section__head .eyebrow) { color: #EFE8D4; }
-:root.scenes-on[data-theme="dark"] :is(.stat__label, .orgs__label, .journey .section__head p:not(.eyebrow)) { color: #E2E1DD; }
-.scenes-on .orgs__label { width: fit-content; }
-.scenes-on .orgs__label::before { inset: -20px -36px; filter: blur(16px); }
-.scenes-on .journey .section__head { width: fit-content; max-width: 100%; }
+.scenes-on :is(.statement__text, .contact__title)::before { top: -110px; }
+.scenes-on :is(.orgs__label, .hero__scroll, .lab3d__count, .contact .lead)::before { inset: -20px -36px; filter: blur(16px); }
+.scenes-on .verb::before { inset: -30px -26px; border-radius: 50px; filter: blur(20px); }
+.scenes-on .skills .marquee + .container::before { inset: -56px -40px; }
+.scenes-on :is(.orgs__label, .section__head, .contact__title, .contact .lead) { width: fit-content; max-width: 100%; }
+.scenes-on .marquee { background: rgba(var(--hero-veil), 0.6); }
+.scenes-on :is(.statement .eyebrow, .journey .eyebrow, .works .eyebrow, .skills .eyebrow) { color: #3F381F; }
+:root.scenes-on[data-theme="dark"] :is(.statement .eyebrow, .journey .eyebrow, .works .eyebrow, .skills .eyebrow) { color: #EFE8D4; }
 /* small grey text needs more ink on top of a picture */
-:root.scenes-on:not([data-theme="dark"]) :is(.hero, .statement, .journey, .works, .skills) { --text-muted: #44474D; --accent: #5F5434; }
-:root.scenes-on[data-theme="dark"] :is(.hero, .statement, .journey, .works, .skills) { --text-muted: #C2C3C4; }
+:root.scenes-on:not([data-theme="dark"]) :is(.hero, .statement, .journey, .works, .skills) { --text-muted: #33363C; --accent: #5F5434; }
+:root.scenes-on[data-theme="dark"] :is(.hero, .statement, .journey, .works, .skills) { --text-muted: #E2E1DD; }
 @media (max-width: 800px) {
   .scenes__veil {
     background:

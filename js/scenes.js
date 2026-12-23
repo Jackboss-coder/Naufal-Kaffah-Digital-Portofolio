@@ -11,16 +11,17 @@
   "use strict";
 
   var BASE = "assets/bg/scenes/";
+  var VER = "?v=2"; // raise it after replacing a video or picture
   // veil: how much of the page colour covers the scene; side: extra veil on the left; x: focus of the crop
   // clear: the scene shows almost bare; the section's text brings its own backing (css/style.css)
   // dark: the section is a night chapter with its own dark veil and light text (css/style.css)
   var SCENES = [
-    { id: "top", name: "pelabuhan", veil: 0.14, side: 0.92, x: 0.7 },
+    { id: "top", name: "pelabuhan", veil: 0.06, side: 0.12, x: 0.7 },
     { id: "about", name: "belajar", veil: 0.1, side: 0.12, x: 0.7, clear: true },
     { id: "journey", name: "jalan", veil: 0.14, side: 0, x: 0.45, clear: true },
     { id: "projects", name: "meja", veil: 0, side: 0, x: 0.55, dark: true },
-    { id: "playbooks", name: "rak", veil: 0.8, side: 0, x: 0.3 },
-    { id: "skills", name: "gudang", veil: 0.82, side: 0, x: 0.5 },
+    { id: "playbooks", name: "rak", veil: 0.12, side: 0, x: 0.3, clear: true },
+    { id: "skills", name: "gudang", veil: 0.12, side: 0, x: 0.5, clear: true },
     { id: "contact", name: "senja", veil: 0, side: 0, x: 0.6, dark: true }
   ];
 
@@ -67,12 +68,12 @@
       request();
     };
     img.onerror = function () { if (!still) fetchVideo(s, 0); };
-    img.src = s.src + ".webp";
+    img.src = s.src + ".webp" + VER;
   }
 
   // Fetched whole, so looping never depends on the server answering range requests
   function fetchVideo(s, tries) {
-    fetch(s.src + ".mp4").then(function (res) {
+    fetch(s.src + ".mp4" + VER).then(function (res) {
       if (!res.ok) throw new Error(res.status);
       return res.blob();
     }).then(function (blob) {
