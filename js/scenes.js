@@ -12,11 +12,12 @@
 
   var BASE = "assets/bg/scenes/";
   // veil: how much of the page colour covers the scene; side: extra veil on the left; x: focus of the crop
+  // clear: the scene shows almost bare; the section's text brings its own backing (css/style.css)
   // dark: the section is a night chapter with its own dark veil and light text (css/style.css)
   var SCENES = [
     { id: "top", name: "pelabuhan", veil: 0.14, side: 0.92, x: 0.7 },
-    { id: "about", name: "belajar", veil: 0.52, side: 0.7, x: 0.7 },
-    { id: "journey", name: "jalan", veil: 0.66, side: 0, x: 0.45 },
+    { id: "about", name: "belajar", veil: 0.1, side: 0.12, x: 0.7, clear: true },
+    { id: "journey", name: "jalan", veil: 0.14, side: 0, x: 0.45, clear: true },
     { id: "projects", name: "meja", veil: 0, side: 0, x: 0.55, dark: true },
     { id: "playbooks", name: "rak", veil: 0.8, side: 0, x: 0.3 },
     { id: "skills", name: "gudang", veil: 0.82, side: 0, x: 0.5 },
@@ -29,7 +30,7 @@
   var still = saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var scenes = SCENES.map(function (s) {
-    return { el: document.getElementById(s.id), src: BASE + s.name + (small ? "-hp" : ""), veil: s.veil, side: s.side, x: s.x, dark: s.dark };
+    return { el: document.getElementById(s.id), src: BASE + s.name + (small ? "-hp" : ""), veil: s.veil, side: s.side, x: s.x, dark: s.dark, clear: s.clear };
   }).filter(function (s) { return s.el; });
   if (!scenes.length) return;
 
@@ -112,7 +113,9 @@
       if (r.top < vh * 2.5 && r.bottom > -vh) load(s);
       // Light sections keep their veil until their text has scrolled out from above a dark one
       // and spread it early when they follow one, so their dark text is never on a night picture
-      var e = s.dark ? clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1)
+      // Clear sections thin the veil only once the text above them has mostly left
+      var e = s.clear ? clamp((vh * 0.45 - r.top) / (vh * 0.35), 0, 1)
+        : s.dark ? clamp((vh * 0.35 - r.top) / (vh * 0.35), 0, 1)
         : i && scenes[i - 1].dark ? clamp((vh - r.top) / (vh * 0.25), 0, 1) : enter[i];
       v += (s.veil - v) * e;
       side += (s.side - side) * e;

@@ -1778,6 +1778,29 @@ html:not(.scenes-on) .scenes { display: none; }
     linear-gradient(rgba(31, 33, 39, 0.62), rgba(31, 33, 39, 0.62));
 }
 .scenes-on .stop--next .stop__card { background: color-mix(in srgb, var(--card) 82%, transparent); }
+/* About and Journey show their scene almost bare; a soft patch of page colour sits
+   only behind the text that has no card of its own */
+.scenes-on .statement { overflow-x: clip; }
+.scenes-on .statement .eyebrow { position: relative; z-index: 1; }
+.scenes-on :is(.statement__text, .stats, .orgs__label, .journey .section__head) { position: relative; isolation: isolate; }
+.scenes-on :is(.statement__text, .stats, .orgs__label, .journey .section__head)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -56px -72px;
+  border-radius: 90px;
+  background: rgba(var(--hero-veil), 0.74);
+  filter: blur(36px);
+  pointer-events: none;
+}
+.scenes-on .statement__text::before { top: -110px; }
+.scenes-on :is(.statement .eyebrow, .journey .section__head .eyebrow) { color: #3F381F; }
+.scenes-on :is(.stat__label, .orgs__label, .journey .section__head p:not(.eyebrow)) { color: #33363C; }
+:root.scenes-on[data-theme="dark"] :is(.statement .eyebrow, .journey .section__head .eyebrow) { color: #EFE8D4; }
+:root.scenes-on[data-theme="dark"] :is(.stat__label, .orgs__label, .journey .section__head p:not(.eyebrow)) { color: #E2E1DD; }
+.scenes-on .orgs__label { width: fit-content; }
+.scenes-on .orgs__label::before { inset: -20px -36px; filter: blur(16px); }
+.scenes-on .journey .section__head { width: fit-content; max-width: 100%; }
 /* small grey text needs more ink on top of a picture */
 :root.scenes-on:not([data-theme="dark"]) :is(.hero, .statement, .journey, .works, .skills) { --text-muted: #44474D; --accent: #5F5434; }
 :root.scenes-on[data-theme="dark"] :is(.hero, .statement, .journey, .works, .skills) { --text-muted: #C2C3C4; }
