@@ -152,9 +152,9 @@ window.I18N = {
       "lab.prev": "Proyek sebelumnya",
       "lab.next": "Proyek berikutnya",
       "works.eyebrow": "Playbook saya",
-      "works.title": "Lima belas playbook,<br>karya saya sendiri.",
+      "works.title": "Enam belas playbook,<br>karya saya sendiri.",
       "works.lead": "Panduan interaktif yang saya tulis dalam Bahasa Indonesia, dari marketing dan finance sampai HR dan operasi. Semuanya bisa dibuka di HP dan gratis dibaca.",
-      "works.all": "Lihat semua <b class=\"works__total\">673</b> materi",
+      "works.all": "Lihat semua <b class=\"works__total\">733</b> materi",
       "works.open": "Buka",
       "works.hint": "Arahkan ke sebuah buku untuk melihat isinya. Pilih untuk membuka.",
       // KARYA:MULAI (ditulis oleh playbooks/sinkron.py)
@@ -163,6 +163,7 @@ window.I18N = {
       "works.d.psikologi-digital": "Psikologi dasar, ekonomi perhatian, persuasi digital, dark patterns, dan kesejahteraan digital.",
       "works.d.ai": "Dari cara kerja LLM dan istilah penting sampai prompting, AI agent, multi-agent, keamanan, dan regulasi, dengan 8 alat interaktif.",
       "works.d.psikotes": "Persiapan tes CPNS, kedinasan, BUMN, dan perusahaan swasta: bank 5.000 soal dengan pembahasan, 5 simulasi berwaktu, Kraepelin digital, dan rencana belajar.",
+      "works.d.ielts": "3.000 kata band 5 sampai 8+ dengan suara British, IPA, dan kolokasi, ditambah kartu hafalan, kuis, strategi 4 skill, dan contoh jawaban Writing dan Speaking.",
       "works.d.strategi": "Strategi tingkat MBA untuk Indonesia: analisis industri, posisi bersaing, platform, dan eksekusi.",
       "works.d.berpikir-kritis": "Cara berpikir konsultan: MECE, pohon masalah, bias, dan memo satu halaman, dengan kasus latihan.",
       "works.d.leader-speaker": "Public speaking dan kepemimpinan, dengan alat latihan, diagnosa, dan program praktik 90 hari.",
@@ -177,6 +178,7 @@ window.I18N = {
       "works.u.bab": "bab",
       "works.u.subbab": "subbab",
       "works.u.bidang": "bidang",
+      "works.u.kata": "topik kata",
       "works.topics": "materi",
       // KARYA:SELESAI
       "lab.filters": "Saring proyek berdasarkan kategori",
