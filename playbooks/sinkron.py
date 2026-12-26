@@ -82,8 +82,8 @@ KARTU = {
         "Persiapan tes CPNS, kedinasan, BUMN, dan perusahaan swasta: bank 5.000 soal dengan pembahasan, 5 simulasi berwaktu, Kraepelin digital, dan rencana belajar.",
         "Prep for Indonesian civil service, state-owned and private company aptitude tests: a bank of 5,000 explained questions, 5 timed simulations, a digital Kraepelin test and study plans."),
     "ielts": ("IELTS",
-        "3.000 kata band 5 sampai 8+ dengan suara British, IPA, dan kolokasi, ditambah kartu hafalan, kuis, strategi 4 skill, dan contoh jawaban Writing dan Speaking.",
-        "3,000 words for band 5 to 8+ with British audio, IPA and collocations, plus flashcards, quizzes, strategies for all four skills and sample Writing and Speaking answers. Explained in Indonesian."),
+        "3.000 kata band 5 sampai 8+ dengan suara British, IPA, dan kolokasi, ditambah tata bahasa, 276 soal latihan, simulasi tes berwaktu, strategi 4 skill, dan contoh jawaban.",
+        "3,000 words for band 5 to 8+ with British audio, IPA and collocations, plus grammar, 276 practice questions, a timed mock test, strategies for all four skills and sample answers. Explained in Indonesian."),
     "strategi": ("Strategi Bisnis",
         "Strategi tingkat MBA untuk Indonesia: analisis industri, posisi bersaing, platform, dan eksekusi.",
         "MBA-level strategy for Indonesia: industry analysis, competitive position, platforms and execution."),
@@ -122,7 +122,7 @@ KELOMPOK = {
     "diagnosa": ("Diagnosa", "Diagnostics"), "lampiran": ("Lampiran", "Appendices"),
     "lainnya": ("Lainnya", "More"), "bidang": ("Bidang pekerjaan", "Fields of work"),
     "topik": ("Topik matematika", "Maths topics"),
-    "kata": ("Topik kata", "Word topics"), "panduan": ("Panduan", "Guides"),
+    "kata": ("Topik kata", "Word topics"), "panduan": ("Panduan", "Guides"), "tata": ("Tata bahasa", "Grammar"),
     "latihan": ("Latihan", "Practice sets"), "simulasi": ("Simulasi", "Timed simulations"),
 }
 
@@ -239,6 +239,10 @@ def materi(slug, soup):
             tambah("kata", str(n), t["n"], f"topik-{n:02d}")
         for e in soup.select("details.bab[id]"):
             tambah("panduan", "", re.sub(r"\s+", " ", e.find("summary").b.get_text(" ", strip=True)), e["id"])
+        for o in db["l"]:
+            kel = {"t": "tata", "w": "simulasi"}.get(o["id"][0], "latihan")
+            jenis = {"u": "Reading: ", "v": "Listening: "}.get(o["id"][0], "")
+            tambah(kel, "", jenis + o["j"], "l-" + o["id"])
         tambah("alat", "", "Kartu hafalan", "kartu")
         tambah("alat", "", "Kuis kosakata", "kuis")
     elif slug == "ai":
@@ -265,7 +269,7 @@ def materi(slug, soup):
                 tambah("alat", "", _teks(e), i)
             elif j.startswith("lampiran-") or j.startswith("lamp-"):
                 tambah("lampiran", "", _teks(e), i)
-    urutan = ["bab", "modul", "bidang", "topik", "kata", "panduan", "latihan", "simulasi", "diagnosa", "alat", "lampiran", "lainnya"]
+    urutan = ["bab", "modul", "bidang", "topik", "kata", "panduan", "tata", "latihan", "simulasi", "diagnosa", "alat", "lampiran", "lainnya"]
     return sorted(g.items(), key=lambda kv: -1 if isinstance(kv[0], tuple) else urutan.index(kv[0]))
 
 
