@@ -82,8 +82,8 @@ KARTU = {
         "Persiapan tes CPNS, kedinasan, BUMN, dan perusahaan swasta: bank 5.000 soal dengan pembahasan, 5 simulasi berwaktu, Kraepelin digital, dan rencana belajar.",
         "Prep for Indonesian civil service, state-owned and private company aptitude tests: a bank of 5,000 explained questions, 5 timed simulations, a digital Kraepelin test and study plans."),
     "ielts": ("IELTS",
-        "3.000 kata band 5 sampai 8+ dengan suara British, IPA, dan kolokasi, ditambah tata bahasa, 276 soal latihan, simulasi tes berwaktu, strategi 4 skill, dan contoh jawaban.",
-        "3,000 words for band 5 to 8+ with British audio, IPA and collocations, plus grammar, 276 practice questions, a timed mock test, strategies for all four skills and sample answers. Explained in Indonesian."),
+        "Jalur belajar 80 bab dari dasar bahasa Inggris sampai Writing dan Speaking IELTS, dengan 673 soal, simulasi tes berwaktu, dan 3.000 kata bersuara British.",
+        "An 80-chapter path from basic English to IELTS Writing and Speaking, with 673 questions, a timed mock test and 3,000 words with British audio. Explained in Indonesian."),
     "strategi": ("Strategi Bisnis",
         "Strategi tingkat MBA untuk Indonesia: analisis industri, posisi bersaing, platform, dan eksekusi.",
         "MBA-level strategy for Indonesia: industry analysis, competitive position, platforms and execution."),
@@ -122,7 +122,7 @@ KELOMPOK = {
     "diagnosa": ("Diagnosa", "Diagnostics"), "lampiran": ("Lampiran", "Appendices"),
     "lainnya": ("Lainnya", "More"), "bidang": ("Bidang pekerjaan", "Fields of work"),
     "topik": ("Topik matematika", "Maths topics"),
-    "kata": ("Topik kata", "Word topics"), "panduan": ("Panduan", "Guides"), "tata": ("Tata bahasa", "Grammar"),
+    "kata": ("Topik kata", "Word topics"), "panduan": ("Panduan", "Guides"), "dasar": ("Dasar bahasa Inggris", "English basics"), "ucap": ("Pengucapan", "Pronunciation"), "paham": ("Memahami bacaan dan ucapan", "Comprehension"), "tata": ("Tata bahasa untuk IELTS", "Grammar for IELTS"), "jenis": ("Jenis soal", "Question types"), "kriteria": ("Kriteria penilaian", "Band criteria"), "writing": ("Writing", "Writing"), "speaking": ("Speaking", "Speaking"),
     "latihan": ("Latihan", "Practice sets"), "simulasi": ("Simulasi", "Timed simulations"),
 }
 
@@ -240,7 +240,7 @@ def materi(slug, soup):
         for e in soup.select("details.bab[id]"):
             tambah("panduan", "", re.sub(r"\s+", " ", e.find("summary").b.get_text(" ", strip=True)), e["id"])
         for o in db["l"]:
-            kel = {"t": "tata", "w": "simulasi"}.get(o["id"][0], "latihan")
+            kel = {"a": "dasar", "b": "ucap", "c": "paham", "t": "tata", "d": "jenis", "e": "kriteria", "f": "writing", "g": "speaking", "w": "simulasi"}.get(o["id"][0], "latihan")
             jenis = {"u": "Reading: ", "v": "Listening: "}.get(o["id"][0], "")
             tambah(kel, "", jenis + o["j"], "l-" + o["id"])
         tambah("alat", "", "Kartu hafalan", "kartu")
@@ -269,7 +269,7 @@ def materi(slug, soup):
                 tambah("alat", "", _teks(e), i)
             elif j.startswith("lampiran-") or j.startswith("lamp-"):
                 tambah("lampiran", "", _teks(e), i)
-    urutan = ["bab", "modul", "bidang", "topik", "kata", "panduan", "tata", "latihan", "simulasi", "diagnosa", "alat", "lampiran", "lainnya"]
+    urutan = ["bab", "modul", "bidang", "topik", "dasar", "ucap", "paham", "tata", "jenis", "kriteria", "writing", "speaking", "latihan", "simulasi", "kata", "panduan", "diagnosa", "alat", "lampiran", "lainnya"]
     return sorted(g.items(), key=lambda kv: -1 if isinstance(kv[0], tuple) else urutan.index(kv[0]))
 
 
@@ -284,11 +284,16 @@ SATUAN = {"modul": ("modul", "modules"), "bab": ("bab", "chapters"),
           "kata": ("topik kata", "word topics")}
 
 
+TAHAP_IELTS = ("dasar", "ucap", "paham", "tata", "jenis", "kriteria", "writing", "speaking")
+
+
 def ringkas(daftar):
     """Jumlah isi utama playbook dan kunci satuannya (modul/bab/subbab/bidang)."""
     pertama = daftar[0][0]
     if isinstance(pertama, tuple):
         return sum(len(v) for k, v in daftar if isinstance(k, tuple)), "subbab"
+    if pertama == "dasar":  # IELTS: delapan tahap belajar dihitung sebagai bab
+        return sum(len(v) for k, v in daftar if k in TAHAP_IELTS), "bab"
     return len(daftar[0][1]), pertama
 
 
