@@ -79,6 +79,7 @@ details.lebih{background:var(--kertas);border-radius:10px;padding:12px 16px;marg
 .jawab .klip,.brs .klip{vertical-align:middle}.brs.rata span:first-child{flex:1}
 .papan .k.jd{font-size:26px;line-height:1.2}.tahap>div{border-top:1px solid var(--garis)}.tahap .ket{margin:0;padding:10px 16px}.tahap .lat{border-top:1px solid var(--garis)}
 .putar audio{width:100%;margin:4px 0 12px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.jm{font-size:15px;font-weight:400;color:var(--redup);margin-left:4px}.lat.semua{color:var(--taut)}
 </style></head><body>
 <header id="atas"><button type="button" id="kembali" aria-label="Kembali" hidden>‹</button><strong id="judul">Playbook IELTS</strong></header>
 <main>
@@ -3483,21 +3484,32 @@ R.beranda=function(){var sls=JL.filter(function(o){return X[o.id]&&X[o.id].b!=nu
  $('#h-beranda').innerHTML='<h1>Belajar bahasa Inggris sampai siap IELTS</h1>'+(lj?'<div class="papan"><div><p>'+(sls?'Lanjutkan':'Mulai dari sini')+' · Tahap '+(nt+1)+'</p><p class="k jd">'+esc(lj.j)+'</p><p>'+esc(lj.s)+'</p><div class="bunyi"><button type="button" class="tbl utama" data-lat="'+lj.id+'">'+(sls?'Lanjutkan':'Mulai')+'</button></div></div></div>':'<div class="kotak"><p class="hasil">Semua bab selesai</p><p>Lanjutkan dengan simulasi tes lengkap di menu Latihan.</p></div>')+
  '<p class="redup" style="margin:14px 0 0">'+sls+' dari '+JL.length+' bab selesai</p><div class="batang"><i style="width:'+sls/JL.length*100+'%"></i></div>'+
  TH.map(function(t,i){var a=JL.filter(function(o){return o.id[0]===t[0];}),n=a.filter(function(o){return X[o.id]&&X[o.id].b!=null;}).length;return '<details class="bab tahap"'+(i===nt?' open':'')+'><summary><b>'+(i+1)+'. '+t[1]+'</b><span>'+n+' dari '+a.length+' bab selesai</span></summary><div><p class="ket">'+t[2]+'</p>'+a.map(barisLat).join('')+'</div></details>';}).join('')+
- '<h2>Setelah itu</h2><div class="daftar"><button type="button" class="lat" data-tab="latihan"><span><b>Latihan dan simulasi tes</b><small>Bacaan dan rekaman panjang, lalu tes lengkap berwaktu</small></span></button><button type="button" class="lat" data-tab="topik"><span><b>Kosakata</b><small>'+W.length.toLocaleString('id')+' kata bersuara, untuk dicicil setiap hari</small></span></button><button type="button" class="lat" data-tab="kartu"><span><b>Kartu hafalan</b><small>'+(d?d+' kata perlu diulang hari ini':'10 kata baru setiap hari sudah cukup')+'</small></span></button><button type="button" class="lat" data-tab="panduan"><span><b>Panduan dan contoh jawaban</b><small>Format ujian, rencana belajar, esai, dan jawaban Speaking</small></span></button></div>'+
+ '<h2>Setelah itu</h2><div class="daftar"><button type="button" class="lat" data-tab="latihan"><span><b>Latihan dan simulasi tes</b><small>Bacaan dan rekaman panjang, lalu tes lengkap berwaktu</small></span></button><button type="button" class="lat" data-tab="topik"><span><b>Kosakata</b><small>'+W.length.toLocaleString('id')+' kata bersuara, dikelompokkan menurut kelas kata</small></span></button><button type="button" class="lat" data-tab="kartu"><span><b>Kartu hafalan</b><small>'+(d?d+' kata perlu diulang hari ini':'10 kata baru setiap hari sudah cukup')+'</small></span></button><button type="button" class="lat" data-tab="panduan"><span><b>Panduan dan contoh jawaban</b><small>Format ujian, rencana belajar, esai, dan jawaban Speaking</small></span></button></div>'+
  (bisaSimpan?'':'<p class="kotak awas" style="margin-top:12px">Aplikasi pembuka file ini tidak mengizinkan penyimpanan, jadi kemajuan belajar akan hilang saat ditutup. Buka file lewat Chrome atau Safari agar tersimpan.</p>');};
 var PL={n:'noun','n U':'noun, uncountable',v:'verb',adj:'adjective',adv:'adverb','n pl':'noun, plural','phr v':'phrasal verb',phr:'phrase',prep:'preposition',conj:'conjunction'};
 function rapi(s){return s.toLowerCase().replace(/[-\s]+/g,' ').replace(/[\u2018\u2019]/g,"'").trim();}
 function posL(p){return p.split(', ').map(function(x){return PL[x]||x;}).join(' / ');}
 function papan(w){return '<div class="papan"><div><p><span class="band">Band '+w.band+'</span> &nbsp;'+esc(posL(w.pos))+'</p><p class="k" lang="en">'+esc(w.k)+'</p><p class="ipa">/'+esc(w.ipa)+'/</p><p class="baca">'+esc(w.b)+'</p><div class="bunyi"><button type="button" class="tbl utama" data-bunyi="'+w.i+'">'+IK+' Dengar</button><button type="button" class="tbl" data-lambat="'+w.i+'">Pelan</button></div></div></div>';}
-var saring={q:'',t:'',b:''};
-R.topik=function(){var h=$('#h-topik');if(!h.innerHTML){h.innerHTML='<label for="cari" style="margin-top:0">Cari kata Inggris atau arti Indonesia</label><input type="search" id="cari" autocomplete="off" autocapitalize="none"><label for="top">Topik</label><select id="top"><option value="">Semua topik</option>'+T.map(function(t,i){return '<option value="'+i+'">'+esc(t.n)+'</option>';}).join('')+'</select><div class="saring" role="group" aria-label="Saring band">'+[['','Semua'],[5,'Band 5'],[6,'6'],[7,'7'],[8,'8+']].map(function(b){return '<button type="button" data-band="'+b[0]+'">'+b[1]+'</button>';}).join('')+'</div><p class="redup" id="jml"></p><div class="daftar" id="dft"></div><button type="button" class="tbl lebar" id="lagi" style="margin-top:12px">Tampilkan lebih banyak</button>';}
- daftar(kini.n||60);};
-function cocok(){var q=saring.q.toLowerCase().trim();var a=W.filter(function(w){return(saring.t===''||w.t===+saring.t)&&(saring.b===''||w.band===+saring.b)&&(!q||w.k.toLowerCase().indexOf(q)>=0||w.arti.toLowerCase().indexOf(q)>=0);});
+/* kelas kata; satu kata bisa masuk lebih dari satu kelompok, misalnya "n, v" */
+var KK=[['n','Noun','kata benda: orang, benda, tempat, gagasan',['n','n U','n pl']],['v','Verb','kata kerja: tindakan atau keadaan',['v']],['adj','Adjective','kata sifat: menjelaskan kata benda',['adj']],['adv','Adverb','kata keterangan: menjelaskan tindakan atau kalimat',['adv']],['pv','Phrasal verb','kata kerja + partikel, artinya sering berubah',['phr v']],['phr','Frasa dan idiom','dipelajari utuh, bukan kata per kata',['phr']],['pc','Lainnya','kata depan dan kata penghubung',['prep','conj']]],KI={};
+KK.forEach(function(k){KI[k[0]]=k;});
+W.forEach(function(w){var p=w.pos.split(', ');w.kk=KK.filter(function(k){return p.some(function(x){return k[3].indexOf(x)>=0;});}).map(function(k){return k[0];});});
+function dlm(w,k){return !k||w.kk.indexOf(k)>=0;}
+var saring={q:'',t:'',b:'',k:''};
+var OT='<option value="">Semua topik</option>'+T.map(function(t,i){return '<option value="'+i+'">'+esc(t.n)+'</option>';}).join(''),OB='<option value="">Semua band</option><option value="5">Band 5</option><option value="6">Band 6</option><option value="7">Band 7</option><option value="8">Band 8+</option>';
+R.topik=function(){var h=$('#h-topik');if(!h.innerHTML){h.innerHTML='<label for="cari" style="margin-top:0">Cari kata Inggris atau arti Indonesia</label><input type="search" id="cari" autocomplete="off" autocapitalize="none"><div class="saring" role="group" aria-label="Kelas kata">'+[['','Semua']].concat(KK).map(function(k){return '<button type="button" data-kelas="'+k[0]+'">'+k[1]+'</button>';}).join('')+'</div><div class="duo"><div><label for="top">Topik</label><select id="top">'+OT+'</select></div><div><label for="bnd">Band</label><select id="bnd">'+OB+'</select></div></div><div id="dft"></div><button type="button" class="tbl lebar" id="lagi" style="margin-top:12px">Tampilkan lebih banyak</button>';}
+ daftar(tampak);};
+function cocok(){var q=saring.q.toLowerCase().trim();var a=W.filter(function(w){return dlm(w,saring.k)&&(saring.t===''||w.t===+saring.t)&&(saring.b===''||w.band===+saring.b)&&(!q||w.k.toLowerCase().indexOf(q)>=0||w.arti.toLowerCase().indexOf(q)>=0);});
  a.sort(function(x,y){return(q?(y.k.toLowerCase().indexOf(q)===0)-(x.k.toLowerCase().indexOf(q)===0):0)||x.k.localeCompare(y.k);});return a;}
 var tampak=60;
-function daftar(n){tampak=n;var a=cocok();$('#jml').textContent=a.length?a.length+' kata':'Tidak ada kata yang cocok. Ubah pencarian atau saringannya.';
- $('#dft').innerHTML=a.slice(0,n).map(function(w){return '<div class="item"><button type="button" class="buka" data-kata="'+w.id+'"><b lang="en">'+esc(w.k)+'<i>'+esc(w.pos)+' · '+w.band+'</i></b><span>'+esc(w.arti)+'</span></button><button type="button" class="main" data-bunyi="'+w.i+'" aria-label="Dengar '+esc(w.k)+'">'+IK+'</button></div>';}).join('');
- $('#lagi').hidden=a.length<=n;$$('[data-band]').forEach(function(b){b.classList.toggle('aktif',b.getAttribute('data-band')===String(saring.b));});}
+function rb(n){return n.toLocaleString('id');}
+function brsKata(w){return '<div class="item"><button type="button" class="buka" data-kata="'+w.id+'"><b lang="en">'+esc(w.k)+'<i>'+esc(w.pos)+' · '+w.band+'</i></b><span>'+esc(w.arti)+'</span></button><button type="button" class="main" data-bunyi="'+w.i+'" aria-label="Dengar '+esc(w.k)+'">'+IK+'</button></div>';}
+/* "Semua" tampil per kelompok, enam kata pertama; satu kelas tampil sebagai daftar penuh */
+function daftar(n){tampak=n;var a=cocok(),k=KI[saring.k],kpl=function(k,n){return '<h2>'+k[1]+' <small class="jm">'+rb(n)+' kata</small></h2><p class="redup" style="margin-top:0">'+k[2].charAt(0).toUpperCase()+k[2].slice(1)+'</p>';},h='';
+ if(!a.length)h='<p class="kosong">Tidak ada kata yang cocok. Ubah pencarian atau saringannya.</p>';
+ else if(k)h=kpl(k,a.length)+'<div class="daftar">'+a.slice(0,n).map(brsKata).join('')+'</div>';
+ else KK.forEach(function(k){var b=a.filter(function(w){return dlm(w,k[0]);});if(b.length)h+=kpl(k,b.length)+'<div class="daftar">'+b.slice(0,6).map(brsKata).join('')+(b.length>6?'<button type="button" class="lat semua" data-kelas="'+k[0]+'" data-atas="1"><b>Lihat semua '+rb(b.length)+' kata</b></button>':'')+'</div>';});
+ $('#dft').innerHTML=h;$('#lagi').hidden=!k||a.length<=n;$$('.saring [data-kelas]').forEach(function(b){var y=b.getAttribute('data-kelas')===saring.k;b.classList.toggle('aktif',y);b.setAttribute('aria-pressed',y);});}
 function pil(s){return '<div class="pil" lang="en">'+s.split(/[;]/).map(function(x){return '<span>'+esc(x.trim())+'</span>';}).join('')+'</div>';}
 function tebal(w){return esc(w.ex).replace(/\*([^*]+)\*/g,'<b>$1</b>');}
 R.kata=function(i){var w=W[i],k=P[w.id];
@@ -3510,8 +3522,8 @@ R.kata=function(i){var w=W[i],k=P[w.id];
 
 /* kartu */
 var K=null;
-function pilihTopik(id){return '<label for="'+id+'">Topik</label><select id="'+id+'"><option value="">Semua topik</option>'+T.map(function(t,i){return '<option value="'+i+'">'+esc(t.n)+'</option>';}).join('')+'</select><label for="'+id+'b">Band</label><select id="'+id+'b"><option value="">Semua band</option><option value="5">Band 5</option><option value="6">Band 6</option><option value="7">Band 7</option><option value="8">Band 8+</option></select>';}
-function saringan(id){var t=$('#'+id).value,b=$('#'+id+'b').value;return W.filter(function(w){return(t===''||w.t===+t)&&(b===''||w.band===+b);});}
+function pilihTopik(id){return '<label for="'+id+'k">Kelas kata</label><select id="'+id+'k"><option value="">Semua kelas kata</option>'+KK.map(function(k){return '<option value="'+k[0]+'">'+k[1]+'</option>';}).join('')+'</select><div class="duo"><div><label for="'+id+'">Topik</label><select id="'+id+'">'+OT+'</select></div><div><label for="'+id+'b">Band</label><select id="'+id+'b">'+OB+'</select></div></div>';}
+function saringan(id){var t=$('#'+id).value,b=$('#'+id+'b').value,k=$('#'+id+'k').value;return W.filter(function(w){return dlm(w,k)&&(t===''||w.t===+t)&&(b===''||w.band===+b);});}
 function acak(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
 R.kartu=function(){if(K&&K.a.length){kartu();return;}var d=tempo().length;
  $('#h-kartu').innerHTML='<h1>Kartu hafalan</h1><p>Lihat katanya, ingat artinya, lalu buka kartu. Kata yang sulit muncul lagi lebih cepat, yang mudah makin jarang.</p><p class="redup">'+Object.keys(P).length+' kata sudah dipelajari, '+W.filter(function(w){return P[w.id]&&P[w.id][0]>=4;}).length+' hafal.</p>'+(d?'<button type="button" class="tbl utama lebar" id="k-ulang">Ulang '+d+' kata hari ini</button>':'<p class="kotak">Tidak ada kata yang perlu diulang hari ini.</p>')+'<h2>Pelajari 10 kata baru</h2>'+pilihTopik('kt')+'<button type="button" class="tbl lebar'+(d?'':' utama')+'" id="k-baru" style="margin-top:14px">Mulai kata baru</button><p id="k-info" class="redup" role="status"></p>';};
@@ -3546,10 +3558,10 @@ var klik={
  'lagi':function(){daftar(tampak+60);},
  'tambah':function(b){var w=W[+b.getAttribute('data-i')];P[w.id]=[0,hari()];simpan();b.disabled=true;b.textContent='Sudah ada di kartu hafalan';},
  'k-ulang':function(){mulai(acak(tempo()).slice(0,30));},
- 'k-baru':function(){var a=acak(saringan('kt').filter(function(w){return !P[w.id];})).slice(0,10);if(a.length)mulai(a);else $('#k-info').textContent='Semua kata di pilihan ini sudah Anda pelajari. Pilih topik atau band lain.';},
+ 'k-baru':function(){var a=acak(saringan('kt').filter(function(w){return !P[w.id];})).slice(0,10);if(a.length)mulai(a);else $('#k-info').textContent='Semua kata di pilihan ini sudah Anda pelajari. Pilih kelas kata, topik, atau band lain.';},
  'k-buka':function(){K.buka=true;kartu();},
  'k-tutup':function(){K=null;R.kartu();window.scrollTo(0,0);},
- 'q-mulai':function(){var j=$('#qj').value,a=acak(saringan('qt')).slice(0,10),JS=['arti','rumpang','dikte'];if(!a.length){$('#q-info').textContent='Belum ada kata di pilihan ini. Pilih topik atau band lain.';return;}
+ 'q-mulai':function(){var j=$('#qj').value,a=acak(saringan('qt')).slice(0,10),JS=['arti','rumpang','dikte'];if(!a.length){$('#q-info').textContent='Belum ada kata di pilihan ini. Pilih kelas kata, topik, atau band lain.';return;}
   Q={n:0,b:0,s:[],a:a.map(function(w,i){return{w:w,j:j==='campur'?JS[i%3]:j,o:acak([w].concat(pengecoh(w)))};})};kuis();window.scrollTo(0,0);},
  'q-cek':function(){var v=$('#q-ket').value;if(!v.trim())return;Q.a[Q.n].isi=v;jawab(rapi(v)===rapi(Q.a[Q.n].w.k),0);},
  'q-lanjut':function(){Q.n++;kuis();window.scrollTo(0,0);},
@@ -3619,17 +3631,18 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
  if(g('jam'))return jamTombol(b);
  if(g('rekam')){if(A)A.pause();A=new Audio(rekaman(g('rekam')));var pr=A.play();if(pr&&pr.catch)pr.catch(function(){});return;}
  if(g('kata'))return buka('kata',ID[g('kata')].i);
- if(g('band')!=null){saring.b=g('band');return daftar(60);}
+ if(g('kelas')!=null){saring.k=g('kelas');daftar(60);if(g('atas'))window.scrollTo(0,0);return;}
  if(g('nilai')!=null){var w=K.a.shift(),n=+g('nilai');catat(w,n);if(n===0)K.a.push(w);else K.s++;K.buka=false;kartu();window.scrollTo(0,0);return;}
  if(g('opsi')!=null){var s=Q.a[Q.n],i=+g('opsi');return jawab(s.o[i]===s.w,i);}
 });
 document.addEventListener('input',function(e){if(e.target.id==='cari'){saring.q=e.target.value;daftar(60);}});
-document.addEventListener('change',function(e){if(e.target.id==='top'){saring.t=e.target.value;daftar(60);}});
+document.addEventListener('change',function(e){if(e.target.id==='top'){saring.t=e.target.value;daftar(60);}if(e.target.id==='bnd'){saring.b=e.target.value;daftar(60);}});
 document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='q-ket')klik['q-cek']();});
 buka('beranda');
 /* tautan langsung dari rak: #topik-01, #p-<panduan>, #kartu, #kuis */
 function dariAlamat(){var h=location.hash.slice(1),m=h.match(/^topik-(\d+)$/),d;
- if(m&&T[+m[1]-1]){saring.t=String(+m[1]-1);buka('topik');$('#top').value=saring.t;}
+ if(m&&T[+m[1]-1]){saring.t=String(+m[1]-1);saring.k='';buka('topik');$('#top').value=saring.t;}
+ else if((m=h.match(/^kelas-(\w+)$/))&&KI[m[1]]){saring.k=m[1];saring.t='';buka('topik');$('#top').value='';}
  else if(/^(beranda|kartu|kuis|latihan|topik)$/.test(h))buka(h);
  else if(/^l-/.test(h)&&LI[h.slice(2)])buka('soal',h.slice(2));
  else if(/^p-/.test(h)&&(d=document.getElementById(h))){buka('panduan');d.open=true;window.scrollTo(0,d.getBoundingClientRect().top+window.pageYOffset-70);}}

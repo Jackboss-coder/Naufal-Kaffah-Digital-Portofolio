@@ -154,7 +154,7 @@ window.I18N = {
       "works.eyebrow": "Playbook saya",
       "works.title": "Enam belas playbook,<br>karya saya sendiri.",
       "works.lead": "Panduan interaktif yang saya tulis dalam Bahasa Indonesia, dari marketing dan finance sampai HR dan operasi. Semuanya bisa dibuka di HP dan gratis dibaca.",
-      "works.all": "Lihat semua <b class=\"works__total\">824</b> materi",
+      "works.all": "Lihat semua <b class=\"works__total\">831</b> materi",
       "works.open": "Buka",
       "works.hint": "Arahkan ke sebuah buku untuk melihat isinya. Pilih untuk membuka.",
       // KARYA:MULAI (ditulis oleh playbooks/sinkron.py)

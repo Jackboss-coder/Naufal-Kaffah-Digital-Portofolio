@@ -122,7 +122,7 @@ KELOMPOK = {
     "diagnosa": ("Diagnosa", "Diagnostics"), "lampiran": ("Lampiran", "Appendices"),
     "lainnya": ("Lainnya", "More"), "bidang": ("Bidang pekerjaan", "Fields of work"),
     "topik": ("Topik matematika", "Maths topics"),
-    "kata": ("Topik kata", "Word topics"), "panduan": ("Panduan", "Guides"), "dasar": ("Dasar bahasa Inggris", "English basics"), "ucap": ("Pengucapan", "Pronunciation"), "paham": ("Memahami bacaan dan ucapan", "Comprehension"), "tata": ("Tata bahasa untuk IELTS", "Grammar for IELTS"), "jenis": ("Jenis soal", "Question types"), "kriteria": ("Kriteria penilaian", "Band criteria"), "writing": ("Writing", "Writing"), "speaking": ("Speaking", "Speaking"),
+    "kelas": ("Kelas kata", "Parts of speech"), "kata": ("Topik kata", "Word topics"), "panduan": ("Panduan", "Guides"), "dasar": ("Dasar bahasa Inggris", "English basics"), "ucap": ("Pengucapan", "Pronunciation"), "paham": ("Memahami bacaan dan ucapan", "Comprehension"), "tata": ("Tata bahasa untuk IELTS", "Grammar for IELTS"), "jenis": ("Jenis soal", "Question types"), "kriteria": ("Kriteria penilaian", "Band criteria"), "writing": ("Writing", "Writing"), "speaking": ("Speaking", "Speaking"),
     "latihan": ("Latihan", "Practice sets"), "simulasi": ("Simulasi", "Timed simulations"),
 }
 
@@ -235,6 +235,9 @@ def materi(slug, soup):
                 tambah("lampiran", "", judul, i)
     elif slug == "ielts":
         db = json.loads(soup.find("script", id="db").string)
+        for k, t in (("n", "Noun"), ("v", "Verb"), ("adj", "Adjective"), ("adv", "Adverb"), ("pv", "Phrasal verb"),
+                     ("phr", "Frasa dan idiom"), ("pc", "Kata depan dan penghubung")):
+            tambah("kelas", "", t, "kelas-" + k)
         for n, t in enumerate(db["t"], 1):
             tambah("kata", str(n), t["n"], f"topik-{n:02d}")
         for e in soup.select("details.bab[id]"):
@@ -269,7 +272,7 @@ def materi(slug, soup):
                 tambah("alat", "", _teks(e), i)
             elif j.startswith("lampiran-") or j.startswith("lamp-"):
                 tambah("lampiran", "", _teks(e), i)
-    urutan = ["bab", "modul", "bidang", "topik", "dasar", "ucap", "paham", "tata", "jenis", "kriteria", "writing", "speaking", "latihan", "simulasi", "kata", "panduan", "diagnosa", "alat", "lampiran", "lainnya"]
+    urutan = ["bab", "modul", "bidang", "topik", "dasar", "ucap", "paham", "tata", "jenis", "kriteria", "writing", "speaking", "latihan", "simulasi", "kelas", "kata", "panduan", "diagnosa", "alat", "lampiran", "lainnya"]
     return sorted(g.items(), key=lambda kv: -1 if isinstance(kv[0], tuple) else urutan.index(kv[0]))
 
 
