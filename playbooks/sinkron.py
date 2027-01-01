@@ -4,9 +4,9 @@ lalu tulis ulang rak di playbooks/index.html (kartu dan daftar materi).
 Jalankan ulang setiap kali sebuah playbook diperbarui (butuh beautifulsoup4):
     python playbooks/sinkron.py
 
-Lima playbook berbasis lipatan (details) tidak membaca #bab saat dibuka,
+Enam playbook berbasis lipatan (details) tidak membaca #bab saat dibuka,
 jadi skrip ini menyisipkan pembantu kecil yang "menekan" tautan daftar isi
-milik playbook itu sendiri. Tujuh playbook lain sudah mendukung #bab sendiri.
+milik playbook itu sendiri. Playbook lain sudah mendukung #bab sendiri.
 File sumber tidak diubah.
 """
 import html
@@ -37,6 +37,7 @@ PLAYBOOK = {
     "ai": ("Playbook-AI.html", False),
     "psikotes": ("Playbook-Psikotes.html", False),
     "ielts": ("Playbook-IELTS.html", False),
+    "data": ("Playbook-Data.html", True),
 }
 
 PEMBANTU = """<script>/* Rak Playbook portofolio: buka langsung bab dari #id */
@@ -78,6 +79,9 @@ KARTU = {
     "ai": ("AI untuk Profesional",
         "Dari cara kerja LLM dan istilah penting sampai prompting, AI agent, multi-agent, keamanan, dan regulasi, dengan 8 alat interaktif.",
         "From how LLMs work and key terms to prompting, AI agents, multi-agent systems, security and regulation, with 8 interactive tools."),
+    "data": ("Data: 3 Jalur Karier",
+        "Data Analyst, Data Scientist, dan Data Engineer dari pemula sampai expert: SQL, Python, statistik, machine learning, dan pipeline, dengan 97 bab, 7 alat interaktif, dan file latihan.",
+        "Data Analyst, Data Scientist and Data Engineer paths from beginner to expert: SQL, Python, statistics, machine learning and pipelines, with 97 chapters, 7 interactive tools and practice files. Written in Indonesian."),
     "psikotes": ("Psikotes",
         "Persiapan tes CPNS, kedinasan, BUMN, dan perusahaan swasta: bank 5.000 soal dengan pembahasan, 5 simulasi berwaktu, Kraepelin digital, dan rencana belajar.",
         "Prep for Indonesian civil service, state-owned and private company aptitude tests: a bank of 5,000 explained questions, 5 timed simulations, a digital Kraepelin test and study plans."),
@@ -248,6 +252,23 @@ def materi(slug, soup):
             tambah(kel, "", jenis + o["j"], "l-" + o["id"])
         tambah("alat", "", "Kartu hafalan", "kartu")
         tambah("alat", "", "Kuis kosakata", "kuis")
+    elif slug == "data":
+        tingkat = {"Pemula": "Beginner", "Menengah": "Intermediate", "Mahir": "Advanced", "Expert": "Expert"}
+        inggris = {"Bagian 0. Pembuka": "Part 0. Introduction", "Bagian 1. Fondasi bersama": "Part 1. Shared foundations",
+                   "Bagian 5. Praktik dan karier": "Part 5. Practice and career"}
+        for s in soup.select("#daftar section.bagian"):
+            nama = s.h3.get_text(" ", strip=True)
+            peran, _, lv = nama.partition(" · ")
+            kel = (nama, f"{peran} · {tingkat[lv]}" if lv else inggris[nama])
+            for a in s.select("a.bab-l"):
+                no, judul = (x.get_text(" ", strip=True) for x in a.find_all("span", recursive=False))
+                tambah(kel, no, judul, a["data-ke"])
+        for e in _halaman(soup, "details", "hal"):
+            i, judul = e["id"], e.find("summary").get_text(" ", strip=True)
+            if i.startswith("alat-") or i == "diagnosa":
+                tambah("alat", "", judul, i)
+            elif i in ("unduhan", "glosarium", "contekan-sql", "contekan-python", "sumber"):
+                tambah("lampiran", "", judul, i)
     elif slug == "ai":
         for e in _halaman(soup, "details", "hal"):
             i = e["id"]
@@ -294,7 +315,8 @@ def ringkas(daftar):
     """Jumlah isi utama playbook dan kunci satuannya (modul/bab/subbab/bidang)."""
     pertama = daftar[0][0]
     if isinstance(pertama, tuple):
-        return sum(len(v) for k, v in daftar if isinstance(k, tuple)), "subbab"
+        satuan = "bab" if pertama[0].startswith("Bagian 0") else "subbab"  # Playbook Data: bab per jalur
+        return sum(len(v) for k, v in daftar if isinstance(k, tuple)), satuan
     if pertama == "dasar":  # IELTS: delapan tahap belajar dihitung sebagai bab
         return sum(len(v) for k, v in daftar if k in TAHAP_IELTS), "bab"
     return len(daftar[0][1]), pertama
