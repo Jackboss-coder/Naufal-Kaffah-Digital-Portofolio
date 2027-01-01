@@ -79,7 +79,7 @@ KARTU = {
     "ai": ("AI untuk Profesional",
         "Dari cara kerja LLM dan istilah penting sampai prompting, AI agent, multi-agent, keamanan, dan regulasi, dengan 8 alat interaktif.",
         "From how LLMs work and key terms to prompting, AI agents, multi-agent systems, security and regulation, with 8 interactive tools."),
-    "data": ("Data: 3 Jalur Karier",
+    "data": ("Data",
         "Data Analyst, Data Scientist, dan Data Engineer dari pemula sampai expert: SQL, Python, statistik, machine learning, dan pipeline, dengan 97 bab, 7 alat interaktif, dan file latihan.",
         "Data Analyst, Data Scientist and Data Engineer paths from beginner to expert: SQL, Python, statistics, machine learning and pipelines, with 97 chapters, 7 interactive tools and practice files. Written in Indonesian."),
     "psikotes": ("Psikotes",
